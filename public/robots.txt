@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://towinggrowth.com/sitemap-index.xml

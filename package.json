@@ -1,0 +1,9 @@
+{
+  "name": "towinggrowth",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": { "astro": "^5.0.0", "@astrojs/sitemap": "^3.2.0" },
+  "devDependencies": { "@fontsource-variable/bricolage-grotesque": "*", "@fontsource/instrument-serif": "*" }
+}

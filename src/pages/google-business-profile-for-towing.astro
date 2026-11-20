@@ -1,0 +1,324 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import StepStack from '../components/StepStack.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import FAQ from '../components/FAQ.astro';
+
+const title = 'Google Business Profile for Towing Companies | TowingGrowth';
+const description = "Google Business Profile optimization for towing companies. Rank in the map pack for 'towing near me', show as open 24/7 and turn profile views into calls.";
+const SITE = 'https://towinggrowth.com/';
+const URL_ = `${SITE}google-business-profile-for-towing/`;
+
+const problems = [
+  ['tag', 'Wrong primary or secondary categories', 'Your primary category tells Google what you are. Set it to a near-miss and you can fall out of "towing near me" results.', 'Secondary categories for roadside, lockout or heavy-duty work are often missing, so those searches go elsewhere.'],
+  ['route', "Service area that doesn't match your radius", 'Some profiles list half the state; others list one ZIP code. Neither matches where your trucks actually go.', 'Google weighs distance from the searcher, so a vague service area wastes the reach you do have.'],
+  ['clock', 'Hours that hide your 24/7 dispatch', 'You run calls all night, but the profile says "Closes 6 PM" or shows no hours at all.', 'At 2 a.m. the driver sees "Closed" and taps the next company that says "Open 24 hours."'],
+  ['camera', 'Too few, unbranded truck photos', 'A handful of old phone shots, or stock images, tells a stranded driver nothing about who is coming.', 'Real photos of your marked trucks, yard and crew show you exist and that you run the equipment they need.'],
+  ['star', 'Few reviews, none answered', 'A thin review count next to competitors with hundreds makes the choice easy, and not in your favor.', 'Unanswered reviews, especially the angry impound ones, are read by the next driver deciding whom to call.'],
+  ['flag', 'Spam listings crowding the map pack', 'Towing maps are full of fake listings: keyword-stuffed names, virtual addresses and lead-gen call centers.', 'Every fake profile in the top three is a spot your real trucks should hold.'],
+];
+
+const steps = [
+  ['01', 'Audit + competitor map pack check', 'We search the way drivers do, from different points across your service area, and record who holds the top three. Then we go through your profile line by line and compare it with theirs. You see exactly where you stand and what is holding you back.'],
+  ['02', 'Categories, services and service areas', 'We set the primary category to "Towing service" [VERIFY in GBP] and add secondary categories only where they match work you really do, such as roadside assistance or heavy-duty towing [VERIFY in GBP]. Services are listed one by one, and service areas are drawn to your real radius, not the whole state.'],
+  ['03', 'Hours, attributes and description', "If you dispatch around the clock, your hours say so. We set holiday hours ahead of time and the attributes that apply to you. The description says what you tow, where you go and how to reach dispatch, in plain words and without keyword stuffing."],
+  ['04', 'Photos and branded truck images', 'We build a photo plan around your marked trucks, flatbeds, wreckers, yard and crew, then add new photos on a steady schedule. Real equipment photos beat stock images, and they help the driver trust the truck that shows up.'],
+  ['05', 'Review system + response templates', 'A simple text after each job asks happy customers for a review while the tow is fresh. We write reply templates for the common cases, including impound and private-property tows, so every review gets a calm, professional answer.'],
+  ['06', 'Ongoing updates and spam reporting', 'Each month we post updates, keep services and photos current and watch for edits Google or the public make to your listing. When fake listings sit in your map pack, we report them through the channels Google provides.'],
+  ['07', 'Call tracking + monthly report in calls', "We track calls, direction requests and website clicks from the profile, plus your map pack position across the service area. The monthly report is short and plain: what we did, what moved and what we're doing next."],
+];
+
+const included = [
+  'Full profile audit and competitor map pack check',
+  'Primary and secondary category setup',
+  'Services list matched to the work you actually do',
+  'Service areas drawn to your real radius',
+  '24/7, holiday and special hours',
+  'Attributes and business description',
+  'Branded truck, yard and crew photo plan',
+  'Regular Google posts and profile updates',
+  'Review request flow + reply templates',
+  'Q&A monitoring and answers',
+  'Duplicate listing and NAP cleanup',
+  'Spam listing reports in your map pack',
+  'Call and action tracking from the profile',
+  'Monthly report in calls and map pack positions',
+];
+
+const never = [
+  ['No fake reviews', 'No buying reviews, no review swaps, no staff posing as customers. They get removed, and they put the whole profile at risk.'],
+  ['No keyword-stuffed business name', '"Best Cheap 24/7 Towing Dallas" is not a business name. Your name on Google matches your real name, signage and paperwork.'],
+  ['No fake addresses', 'No virtual offices, mailbox stores or borrowed addresses to look closer to a city. They are a common reason profiles get suspended.'],
+];
+
+const results = [
+  ['chart-up', 'Map pack position for "towing near me"', 'Before and after, across the service area'],
+  ['phone', 'Calls from Google Business Profile', 'Monthly, from Google profile performance'],
+  ['route', 'Direction requests + website clicks', 'Monthly, from Google profile performance'],
+];
+
+const faqs = [
+  ['How long until my towing company shows in the map pack?', 'There is no fixed timeline, and anyone who promises one is guessing. It depends on your distance to the searcher, how strong the top three are and how much your profile needs fixing. Category, hours and service-area fixes can move positions sooner than website work. Your audit shows your starting point and the gap to close.'],
+  ['Should I hide my address as a service-area business?', "If customers don't come to your yard, Google's guidelines say to hide your address and set a service area instead. If you run an impound lot or storage yard where people pick up vehicles during posted hours, showing the address can be correct. We check how you actually operate before changing anything."],
+  ['Can I add multiple cities?', "Yes. You can set service areas for the towns you really cover. Listing a city doesn't make you rank there, though: Google still weighs how close you are to the searcher. For towns farther out, city pages on your website and, if needed, ads do more of the work than a longer service-area list."],
+  ['Will you need access to my profile?', 'Yes, but only manager access, which you grant from your own Google account. You stay the owner, keep full control and can remove us at any time. We never ask for your Google password, and we never move ownership of your profile to us.'],
+  ['Do reviews really affect map rankings?', 'Yes. Google says review count and review score factor into local ranking. Reviews also decide whether a driver calls you or the company listed next to you. A steady flow of new reviews, plus a reply to each one, helps both your map pack position and how many searchers call.'],
+  ['What if my profile gets suspended?', "Don't create a new profile; duplicates usually make it worse. We find the likely cause, such as a virtual address, a keyword-stuffed name or a service-area mismatch, fix it, and help you file a reinstatement request with proof of your business [CONFIRM SERVICE]. Google makes the final decision, so nobody can guarantee the outcome."],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${URL_}#service` } },
+    { '@type': 'Service', '@id': `${URL_}#service`, name: 'Google Business Profile Optimization for Towing Companies', serviceType: 'Google Business Profile optimization', url: URL_, areaServed: 'US', provider: { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE } },
+    { '@type': 'FAQPage', '@id': `${URL_}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+import RankCta from '../components/RankCta.astro';
+---
+<Base {title} {description} {schema}>
+
+  <PageHero crumb="Google Business Profile" labelledby="h-hero" wide>
+    <span class="eyebrow">Google Business Profile</span>
+    <h1 id="h-hero" class="display-l">
+      <span class="line"><span style="--l:0">Google Business Profile</span></span>
+      <span class="line"><span style="--l:1">built for <span class="acc">towing calls</span></span></span>
+    </h1>
+    <p class="body-l muted">A Google Business Profile for towing companies has one job: make the phone ring. We fix your categories, service area, hours, photos and reviews so you show in the map pack for "towing near me" and drivers tap Call on you, not the truck down the road.</p>
+    <div class="hero-ctas">
+      <Button href="/free-audit/">Get your free map pack audit</Button>
+      <a class="tlink" href="#how-we-optimize">See how we optimize</a>
+    </div>
+    <figure slot="aside" class="gbp-fig">
+      <div class="gp" aria-hidden="true">
+        <div class="gp-map">
+          <svg viewBox="0 0 300 96" preserveAspectRatio="xMidYMid slice"><path d="M0 24h300M0 62h300M50 0v96M140 0v96M228 0v96M0 8 300 80" stroke="currentColor" stroke-width="5" fill="none"/></svg>
+          <span class="gp-pin"><Icon name="pin" /></span>
+        </div>
+        <div class="gp-body">
+          <b class="gp-name">Your Towing Co.</b>
+          <span class="gp-rate"><em>4.9</em><span class="gp-st">★★★★★</span><small>(reviews)</small></span>
+          <span class="gp-cat">Towing service</span>
+          <span class="gp-open"><i></i>Open 24 hours</span>
+          <div class="gp-acts">
+            <span class="call"><Icon name="phone" />Call<i class="gp-ring"></i></span>
+            <span><Icon name="route" />Directions</span>
+            <span><Icon name="globe" />Website</span>
+          </div>
+          <div class="gp-area">
+            <small>Service area</small>
+            <div class="chips"><span>Your City</span><span>North Suburb</span><span>County Line</span><span>Interstate corridor</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="small muted">Illustration of a towing Google Business Profile. Not a real listing.</figcaption>
+    </figure>
+  </PageHero>
+
+  <section id="what-is" class="sec" data-theme="cream" aria-labelledby="h-what">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Why it matters</span>
+        <h2 id="h-what" class="h2">Why your Google Business Profile decides who gets the tow</h2>
+        <p class="body-l answer">Your Google Business Profile is the listing that shows in the Google Maps pack when a driver searches "towing near me." On urgent towing searches, many drivers call one of the top three profiles straight from the map, without opening a website. If your profile isn't in that top three, the tow usually goes to someone else.</p>
+        <p class="muted">That's why every <a class="ulink" href="/">towing SEO</a> plan we run starts with the profile. Website rankings matter, but for a driver stuck on the shoulder, the map pack is often the whole decision.</p>
+      </div>
+      <div class="tiles t3">
+        <article class="tile" data-reveal style="--i:0">
+          <span class="ico"><Icon name="pin" /></span>
+          <h3 class="h4">Map pack vs your website</h3>
+          <p>On a phone, a "towing near me" search usually shows the map and three businesses before any website link. Your site still matters: it backs up your profile and wins searches like heavy-duty or long-distance towing. But for the urgent call, the profile is the storefront.</p>
+        </article>
+        <article class="tile" data-reveal style="--i:1">
+          <span class="ico"><Icon name="phone" /></span>
+          <h3 class="h4">The Call button beats the click</h3>
+          <p>A driver with a dead car doesn't compare websites. They look at the name, the stars, the "Open 24 hours" line, and tap Call. A website visit is a maybe. A call from the profile is a job your dispatcher can price and book right now, with no motor-club cut.</p>
+        </article>
+        <article class="tile" data-reveal style="--i:2">
+          <span class="ico"><Icon name="clock" /></span>
+          <h3 class="h4">After-hours searches</h3>
+          <p>Breakdowns, accidents and lockouts don't keep business hours. At night, profiles showing "Closed" lose the call even when the owner answers the phone 24/7. Correct hours, a real service area and fresh reviews are what win the 2 a.m. search.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="common-problems" class="sec" data-theme="forest" aria-labelledby="h-prob">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Common problems</span>
+        <h2 id="h-prob" class="h2">Six towing profile mistakes that <span class="acc">cost calls</span></h2>
+        <p class="body-l muted">We see these on most towing profiles we audit. Each one is fixable, and each one hands calls to a competitor until it is.</p>
+      </div>
+      <div class="pgrid6">
+        {problems.map(([icon, h, a, b], i) => (
+          <article class="bcard" data-reveal data-glow style={`--i:${i % 3}`}>
+            <span class="ico pico"><Icon name={icon} /></span>
+            <h3 class="h4">{h}</h3>
+            <p>{a}</p>
+            <p>{b}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="how-we-optimize" class="sec flush" data-theme="forest" aria-labelledby="h-how">
+    <div class="wrap steps-grid gsteps">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">How we optimize</span>
+        <h2 id="h-how" class="h2">Seven steps to a profile that <span class="acc">rings</span></h2>
+        <p class="body-l muted">Fastest fixes first, then the steady work that keeps you in the top three.</p>
+        <Button href="/free-audit/">Get your free map pack audit</Button>
+      </div>
+      <StepStack {steps} />
+    </div>
+  </section>
+
+  <section id="whats-included" class="sec" data-theme="cream" aria-labelledby="h-inc">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">What's included</span>
+        <h2 id="h-inc" class="h2">Everything your towing profile needs, every month</h2>
+      </div>
+      <ul class="checks inc2" data-reveal>
+        {included.map((t) => <li>{t}</li>)}
+      </ul>
+      <div class="never" data-reveal>
+        <h3 class="h3">What we never do</h3>
+        <div class="tiles t3">
+          {never.map(([h, p]) => (
+            <article class="tile dash"><span class="ico"><Icon name="close" /></span><h4 class="h4">{h}</h4><p>{p}</p></article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="suspension" class="sec" data-theme="forest" aria-labelledby="h-sus">
+    <div class="wrap split sus">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Suspension risk</span>
+        <h2 id="h-sus" class="h2">Towing is a high-risk category. <span class="acc">Stay clean.</span></h2>
+      </div>
+      <div class="sus-copy" data-reveal style="--i:1">
+        <p class="body-l">Because spam is so common in towing, Google watches these profiles closely. New and edited towing profiles can be asked for extra verification, such as a video of your trucks, signage and business documents, and listings that break the guidelines can be suspended without warning.</p>
+        <p class="muted">A clean, compliant profile is your best protection: real name, real location, real service area and real reviews. Every change we make follows Google's guidelines. If you're already suspended, we help find the cause, fix it and prepare your reinstatement request [CONFIRM SERVICE]. Google makes the final decision, and we don't promise otherwise.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="sec flush" data-theme="forest" aria-labelledby="h-res">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Results</span>
+        <h2 id="h-res" class="h2">What we report, in <span class="acc">calls</span></h2>
+        <p class="body-l muted">Google Business Profile results from client work will be shown here with permission. Until then, see our <a class="ulink" href="/#results">Hawk Towing organic case study</a>.</p>
+      </div>
+      <div class="tiles t3">
+        {results.map(([icon, h, s], i) => (
+          <article class="tile dash" data-reveal style={`--i:${i}`}>
+            <span class="ico"><Icon name={icon} /></span>
+            <p class="ph res-ph">[REAL RESULT NEEDED]</p>
+            <h3 class="h4">{h}</h3>
+            <p class="small">{s}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="related" class="sec" data-theme="cream" aria-labelledby="h-rel">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Related services</span>
+        <h2 id="h-rel" class="h2">Pair your profile with</h2>
+      </div>
+      <div class="rel">
+        <ServiceCard icon="chart-up" tag="Core retainer" title="Towing SEO" href="/"><p>Profile, website, citations and reviews in one retainer. Map pack first, then organic rankings.</p></ServiceCard>
+        <ServiceCard icon="star" tag="Add-on" title="Review growth" href="/towing-review-management/"><p>A text-after-the-job system that brings in more reviews and helps you answer every one.</p></ServiceCard>
+        <ServiceCard icon="phone" tag="Add-on" title="LSA for instant calls" href="/local-services-ads-for-towing/"><p>Local Services Ads put you at the top for calls this month while your profile climbs.</p></ServiceCard>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="sec" data-theme="forest" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="sec-head center" data-reveal><span class="eyebrow">FAQ</span><h2 id="h-faq" class="h2">Google Business Profile questions towing owners ask</h2></div>
+      <FAQ items={faqs} />
+    </div>
+  </section>
+
+  <RankCta>
+    <h2 id="h-cta" class="display-l">See exactly where you rank on <span class="acc">Google Maps</span></h2>
+  </RankCta>
+</Base>
+
+<style>
+
+/* hero GBP mockup */
+.gbp-fig{display:grid;gap:var(--space-3);justify-items:center}
+.gp{width:100%;max-width:420px;border-radius:var(--radius-lg);overflow:hidden;background:var(--forest-950);border:1px solid var(--border-strong);box-shadow:var(--shadow-card)}
+.gp-map{position:relative;height:110px;background:var(--forest-900);color:var(--forest-700)}
+.gp-map svg{position:absolute;inset:0;width:100%;height:100%}
+.gp-pin{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-24px 0 0 -18px;color:var(--gold-400);animation:gpdrop var(--dur-slow) var(--ease-snap) .6s both}
+.gp-pin :global(svg){width:100%;height:100%;fill:var(--forest-950)}
+@keyframes gpdrop{from{opacity:0;transform:translateY(-20px)}}
+.gp-body{display:grid;gap:10px;padding:var(--space-5)}
+.gp-name{font-size:22px;line-height:1.2}
+.gp-rate{display:flex;gap:8px;align-items:center;font-size:14px}
+.gp-rate em{font-style:normal;font-weight:700}
+.gp-st{color:var(--gold-400);letter-spacing:2px}
+.gp-rate small,.gp-area small{color:var(--text-muted);font-size:13px}
+.gp-cat{font-size:14px;color:var(--sage-300)}
+.gp-open{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#9fe09f}
+.gp-open i{width:8px;height:8px;border-radius:50%;background:#7fd17f;animation:gppulse 2s ease-in-out infinite}
+@keyframes gppulse{50%{opacity:.35}}
+.gp-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.gp-acts span{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;padding:10px 6px;border-radius:var(--radius-pill);border:1px solid var(--border-strong)}
+.gp-acts :global(svg){width:15px;height:15px}
+.gp-acts .call{background:var(--gold-400);color:var(--forest-950);border-color:var(--gold-400)}
+.gp-ring{position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--gold-400);animation:gpring 2.2s var(--ease-out-quart) 1.4s infinite;opacity:0}
+@keyframes gpring{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.25,1.6)}}
+.gp-area{display:grid;gap:4px;padding-top:var(--space-3);border-top:1px solid var(--border)}
+.gbp-fig figcaption{text-align:center}
+
+/* problems */
+.pgrid6{display:grid;gap:var(--space-4)}
+@media(min-width:640px){.pgrid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.pgrid6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pgrid6 .bcard{gap:var(--space-3)}
+.pico{color:var(--gold-400);margin-bottom:var(--space-2)}
+
+/* 7 sticky steps: stagger offsets */
+.gsteps :global(.step:nth-child(5)){top:170px}
+.gsteps :global(.step:nth-child(6)){top:180px}
+.gsteps :global(.step:nth-child(7)){top:190px}
+.gsteps :global(.step:nth-child(8)){top:200px}
+.gsteps .sec-head{justify-items:start}
+
+/* included */
+.inc2{margin-bottom:var(--space-9)}
+@media(min-width:768px){.inc2{grid-template-columns:1fr 1fr;gap:var(--space-3) var(--space-7)}}
+.inc2 li{font-size:17px}
+.never{display:grid;gap:var(--space-5)}
+.never .ico{color:var(--accent-text)}
+
+/* suspension */
+.sus{align-items:start}
+.sus .sec-head{margin-bottom:0}
+.sus-copy{display:grid;gap:var(--space-4);max-width:62ch}
+@media(min-width:1024px){.sus{grid-template-columns:5fr 7fr}}
+
+/* results placeholders */
+.res-ph{font-weight:700;font-size:20px;color:var(--text);justify-self:start}
+
+/* related */
+.rel{display:grid;gap:var(--space-4)}
+@media(min-width:900px){.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(prefers-reduced-motion:reduce){.gp-pin,.gp-open i{animation:none}.gp-ring{display:none}}
+</style>

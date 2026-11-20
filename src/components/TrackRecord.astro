@@ -1,0 +1,96 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import localImg from '../assets/img/proof/organic-growth-local-service.png';
+import ecomImg from '../assets/img/proof/organic-revenue-ecommerce.png';
+import contentImg from '../assets/img/proof/content-score-towing-page.png';
+import speedImg from '../assets/img/proof/pagespeed-client-site.png';
+// Real client data, names withheld at the clients' request. Images watermarked.
+const items = [
+  {
+    img: localImg,
+    tag: 'Local service business',
+    title: 'More organic traffic, more phone calls',
+    period: 'Aug 2022 – Jul 2023 vs the year before · Google Analytics',
+    stats: [['+61.7%', 'organic users', '25,941 vs 16,042'], ['+69.6%', 'phone-call conversions', '2,929 vs 1,727']],
+    alt: 'Google Analytics organic traffic report for a local service business: users up 61.71% and phone-call goal completions up 69.60% year over year. Watermarked, client name private.',
+  },
+  {
+    img: ecomImg,
+    tag: 'Ecommerce brand',
+    title: 'Organic search at national scale',
+    period: '12-month organic report shown · Google Analytics',
+    stats: [['14.47M', 'organic users', '14.08M of them new'], ['$22.49M', 'organic revenue', '357,874 transactions']],
+    alt: 'Google Analytics organic traffic report for an ecommerce brand: 14,465,335 organic users and $22,492,870.78 organic revenue. Watermarked, client name private.',
+  },
+  {
+    id: 'proof-content',
+    img: contentImg,
+    tag: 'Towing client · Canada',
+    title: 'A towing page that out-scores the pages already ranking',
+    period: 'Surfer SEO content editor',
+    stats: [['72/100', 'content score', 'competitor average 62'], ['66', 'top-ranking page', 'ours scored 6 points higher']],
+    alt: 'Surfer SEO content editor for a towing page in Canada showing a content score of 72 out of 100, against a competitor average of 62 and a top score of 66. Page text blurred, watermarked, client name private.',
+  },
+  {
+    id: 'proof-speed',
+    img: speedImg,
+    tag: 'Technical SEO',
+    title: 'A client site built fast and clean',
+    period: 'Google PageSpeed Insights, desktop',
+    stats: [['99', 'performance', 'desktop test'], ['100', 'SEO, accessibility, best practices', 'all three at 100']],
+    alt: 'Google PageSpeed Insights desktop report for a client site: 99 performance, 100 accessibility, 100 best practices, 100 SEO. Watermarked, client name private.',
+  },
+];
+const full = await Promise.all(items.map((i) => getImage({ src: i.img, format: 'webp', width: i.img.width })));
+---
+<div class="track" data-reveal>
+  <div class="tr-head">
+    <h3 class="h3">More proof from client work</h3>
+    <p class="muted">Traffic, calls, content and speed from other client accounts. Names are private at their request, so every screenshot is watermarked.</p>
+  </div>
+  <div class="tr-grid">
+    {items.map((it, i) => (
+      <article class="tr-card" id={it.id} style={`--k:${i % 2}`}>
+        <a class="tr-shot" href={full[i].src} target="_blank" rel="noopener">
+          <Image src={it.img} alt={it.alt} widths={[600, 900, 1300]} sizes="(min-width:1024px) 600px, 100vw" loading="lazy" />
+          <span class="tr-zoom"><Icon name="search" />View full size</span>
+        </a>
+        <div class="tr-body">
+          <span class="tr-tag">{it.tag}</span>
+          <h4 class="h4">{it.title}</h4>
+          <dl class="tr-stats">
+            {it.stats.map(([v, l, s]) => (<div><dt>{l}</dt><dd><b>{v}</b><span>{s}</span></dd></div>))}
+          </dl>
+          <p class="tr-period small muted"><Icon name="clock" />{it.period}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+.track{margin-top:var(--space-9);display:grid;gap:var(--space-6)}
+.tr-head p{margin-top:var(--space-2);max-width:60ch}
+.tr-grid{display:grid;gap:var(--space-5)}
+@media(min-width:900px){.tr-grid{grid-template-columns:1fr 1fr}}
+.tr-card:target{outline:2px solid var(--gold-400);outline-offset:4px}
+.tr-card{scroll-margin-top:110px;display:grid;align-content:start;border-radius:var(--radius-lg);background:var(--forest-900);color:var(--cream-50);overflow:hidden;box-shadow:var(--shadow-card);opacity:0;transform:translateY(24px);transition:opacity var(--dur-reveal) var(--ease-out-expo),transform var(--dur-reveal) var(--ease-out-expo);transition-delay:calc(var(--k)*120ms + .15s)}
+.track.in .tr-card,:global(.no-js) .tr-card{opacity:1;transform:none}
+.tr-shot{position:relative;display:block;background:#fff;border-bottom:1px solid rgba(229,205,130,.35);overflow:hidden}
+.tr-shot :global(img){display:block;width:100%;height:auto;transition:transform var(--dur-slow) var(--ease-out-expo)}
+.tr-shot:hover :global(img){transform:scale(1.03)}
+.tr-zoom{position:absolute;left:12px;bottom:12px;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:6px 12px;border-radius:var(--radius-pill);background:var(--forest-950);color:var(--cream-50)}
+.tr-zoom :global(svg){width:14px;height:14px;color:var(--gold-400)}
+.tr-body{display:grid;gap:var(--space-4);padding:var(--space-6)}
+.tr-tag{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950)}
+.tr-stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);margin:0}
+.tr-stats div{display:flex;flex-direction:column-reverse;gap:4px;padding:var(--space-4);border-radius:var(--radius-md);background:var(--forest-800);border:1px solid rgba(255,251,234,.12)}
+.tr-stats dt{font-size:13px;color:var(--sage-300)}
+.tr-stats dd{margin:0;display:grid;gap:2px}
+.tr-stats b{font-size:clamp(28px,3.4vw,40px);line-height:1;letter-spacing:-.03em;color:var(--gold-400)}
+.tr-stats span{font-size:12px;color:var(--sage-300)}
+.tr-period{display:flex;gap:8px;align-items:center;color:var(--sage-300)}
+.tr-period :global(svg){width:15px;height:15px}
+@media(prefers-reduced-motion:reduce){.tr-card{opacity:1;transform:none;transition:none}.tr-shot :global(img){transition:none}}
+</style>

@@ -1,0 +1,29 @@
+---
+interface Props { title: string; description: string; canonical?: string; ogImage?: string; schema?: object | object[]; noindex?: boolean; }
+const { title, description, canonical, ogImage = '/og-default.png', schema, noindex = false } = Astro.props;
+const url = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+const img = new URL(ogImage, Astro.site).href;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex,follow" />}
+<link rel="canonical" href={url} />
+<meta name="theme-color" content="#0A1C06" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TowingGrowth" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={img} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={img} />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

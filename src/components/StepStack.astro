@@ -1,0 +1,14 @@
+---
+import LaneLine from './LaneLine.astro';
+const { steps = [
+  ['01', 'Map pack first', 'Google Business Profile optimization for "towing near me" searches. Fastest wins, so we start here.'],
+  ['02', 'Website rankings', 'Service and city pages built for your real service radius. They rank, and they get the phone to ring.'],
+  ['03', 'Ads for instant calls (optional)', 'Google Ads or Local Services Ads for calls this month while SEO builds.'],
+] } = Astro.props;
+---
+<div class="steps-list">
+  <LaneLine />
+  {steps.map(([n, t, d]) => (
+    <article class="step"><span class="num" aria-hidden="true">{n}</span><div><h3 class="h3">{t}</h3><p>{d}</p></div></article>
+  ))}
+</div>

@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import AuditForm from '../../components/AuditForm.astro';
+import Icon from '../../components/Icon.astro';
+import StepStack from '../../components/StepStack.astro';
+import FAQ from '../../components/FAQ.astro';
+
+const title = 'Free Towing SEO Audit: Map Pack + Website | TowingGrowth';
+const description = "Get a free towing SEO audit. See where you rank on Google Maps, what's holding you back, and the fixes that bring more calls. No contract.";
+const SITE = 'https://towinggrowth.com/';
+const URL_ = `${SITE}free-audit/`;
+
+const items = [
+  ['chart-up', 'Map pack position', 'Where you show in the top 3 for your top towing searches, like "towing near me" and "tow truck" plus your city.'],
+  ['pin', 'Google Business Profile gaps', 'Categories, service area, hours and photos checked against what wins towing searches.'],
+  ['star', 'Reviews vs. the top 3', 'Your review count, rating and how fast new reviews come in, next to the companies above you.'],
+  ['globe', 'Website basics', 'Speed, mobile layout and whether you have real service and city pages Google can rank.'],
+  ['shield', 'Citations and NAP', 'Whether your name, address and phone match across the directories Google checks.'],
+  ['route', 'A prioritized fix list', 'What to fix first, ranked by how fast it can move calls. Yours to keep.'],
+];
+
+const steps = [
+  ['01', 'Send your details', 'Your business name as it shows on Google, your city and an email. Add your phone and website if you want them checked too.'],
+  ['02', 'We check your map pack and site', 'We search the way drivers do across your service area, then go through your profile, reviews, citations and website.'],
+  ['03', 'You get your audit and fix list', 'A clear video or PDF walkthrough [CONFIRM FORMAT] plus a fix list ranked by impact.'],
+];
+
+const faqs = [
+  ['Is the towing SEO audit really free?', 'Yes. There is no fee, no card and no contract. We run the audit because it is the fastest way to show you where you stand on Google Maps and what is holding you back. If you want help fixing it, we can talk about that after. If not, the fix list is yours to keep.'],
+  ['What do I need to send?', 'Only your business name as it appears on Google, the city you work from and an email address. A phone number and website are optional but help us check more. We do not need logins, passwords, call logs or anything from your dispatch software to run the audit.'],
+  ['How long does the audit take?', 'You get it within [CONFIRM TURNAROUND] of sending your details. Larger service areas or multi-yard companies can take a little longer because we check rankings in more places. If anything will slow it down, we email you and say so, rather than leaving you waiting.'],
+  ['Will you try to sell me something?', 'We will show you what we would fix and, if you ask, what it costs for us to do it. There is no pushy follow-up sequence and no pressure to sign. If you take the fix list and do the work in-house, that is fine with us too.'],
+  ['Do you need my Google login?', 'No. We run the audit from the outside, the same way a driver searching for a tow sees your business. We never ask for your Google Business Profile login or password for the audit. If you later hire us, we request manager access through Google, and you stay the owner.'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${URL_}#service` } },
+    { '@type': 'Service', '@id': `${URL_}#service`, name: 'Free Towing SEO Audit', serviceType: 'Towing SEO audit', url: URL_, areaServed: 'US', provider: { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: URL_ } },
+    { '@type': 'FAQPage', '@id': `${URL_}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+import RankCta from '../../components/RankCta.astro';
+---
+<Base {title} {description} {schema} mcta={false}>
+
+  <PageHero crumb="Free audit" labelledby="h-hero">
+    <span class="eyebrow">Free towing SEO audit</span>
+    <h1 id="h-hero" class="display-l">
+      <span class="line"><span style="--l:0">Free towing SEO audit</span></span>
+      <span class="line"><span style="--l:1">for your <span class="acc">map pack</span></span></span>
+    </h1>
+    <p class="body-l muted">See where you show on Google Maps for the searches that bring tow calls, what's holding you back, and what to fix first.</p>
+    <p class="small muted trust">Free · No contract · Delivered in [CONFIRM TURNAROUND]</p>
+    <div slot="aside" class="form-card"><AuditForm id="audit" full /></div>
+  </PageHero>
+
+  <section class="sec" data-theme="cream" aria-labelledby="h-inc">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">What's in the audit</span>
+        <h2 id="h-inc" class="h2">Six checks that decide who gets the call</h2>
+        <p class="body-l muted answer">It's the same review we run before any <a class="ulink" href="/">towing SEO</a> work starts. Plain language, no jargon, and every finding tied to calls.</p>
+      </div>
+      <div class="tiles t3">
+        {items.map(([icon, h, p], i) => (
+          <article class="tile" data-reveal style={`--i:${i % 3}`}><span class="ico"><Icon name={icon} /></span><h3 class="h4">{h}</h3><p>{p}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-theme="forest" aria-labelledby="h-how">
+    <div class="wrap steps-grid">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">How it works</span>
+        <h2 id="h-how" class="h2">Three steps, <span class="acc">zero</span> logins</h2>
+        <p class="body-l muted">You send a few details. We do the digging.</p>
+      </div>
+      <StepStack {steps} />
+    </div>
+  </section>
+
+  <section class="sec" data-theme="cream" aria-labelledby="h-who">
+    <div class="wrap split who">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Who it's for</span>
+        <h2 id="h-who" class="h2">Towing owners who want more direct calls</h2>
+        <p class="body-l muted answer">If motor-club rates set too much of your month and the phone is quiet when the map pack goes to someone else, this audit shows you why and what to change.</p>
+      </div>
+      <ul class="types" data-reveal style="--i:1">
+        <li><Icon name="truck" /><span><strong>Light-duty towing</strong> Cars, pickups and SUVs, local and long-distance.</span></li>
+        <li><Icon name="truck" /><span><strong>Heavy-duty and wrecker</strong> Semis, buses and commercial recovery.</span></li>
+        <li><Icon name="clock" /><span><strong>Roadside assistance</strong> Jump-starts, lockouts, tire changes and fuel.</span></li>
+        <li><Icon name="shield" /><span><strong>Impound and private property</strong> Police rotation and lot towing.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="sec" data-theme="forest" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="sec-head center" data-reveal><span class="eyebrow">FAQ</span><h2 id="h-faq" class="h2">Free audit questions</h2></div>
+      <FAQ items={faqs} />
+    </div>
+  </section>
+
+  <RankCta full>
+    <h2 id="h-cta" class="display-l">Find out where you rank on <span class="acc">Google Maps</span></h2>
+  </RankCta>
+</Base>
+
+<style>
+.trust{letter-spacing:.02em}
+.form-card{padding:var(--space-6);border-radius:var(--radius-lg);background:rgba(10,28,6,.55);border:1px solid var(--border-strong)}
+@media(max-width:639px){.form-card{padding:var(--space-5) var(--space-4)}}
+.who{align-items:start}
+.types{display:grid;gap:var(--space-3)}
+.types li{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-5);border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-raised)}
+.types :global(svg){width:24px;height:24px;flex:none;color:var(--accent-text);margin-top:2px}
+.types span{color:var(--text-muted);font-size:16px}
+.types strong{display:block;color:var(--text);font-size:18px}
+</style>

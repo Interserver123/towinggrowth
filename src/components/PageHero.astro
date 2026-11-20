@@ -1,0 +1,28 @@
+---
+// Inner-page hero: forest boxed panel + breadcrumbs. Slots: default (copy), aside (form/visual), after (full-width row).
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { crumb: string; labelledby: string; wide?: boolean; trail?: [string, string][] }
+const { crumb, labelledby, wide = false, trail = [] } = Astro.props;
+const aside = Astro.slots.has('aside');
+---
+<div class="hero-wrap">
+  <section class="panel grain guides phero" data-theme="forest" data-hero aria-labelledby={labelledby}>
+    <div class="wrap">
+      <Breadcrumbs items={[['Home', '/'], ...trail, [crumb]]} />
+      <div class={aside ? `pgrid two${wide ? ' r75' : ''}` : 'pgrid'}>
+        <div class="pcopy"><slot /></div>
+        {aside && <div class="paside"><slot name="aside" /></div>}
+      </div>
+      <slot name="after" />
+    </div>
+  </section>
+</div>
+
+<style>
+.phero{padding-block:calc(var(--space-9) + 40px) var(--space-9)}
+.phero .wrap{position:relative;z-index:2}
+.pgrid{display:grid;gap:var(--space-7);align-items:center;margin-top:var(--space-6)}
+.pcopy{display:grid;gap:var(--space-5);justify-items:start;max-width:780px}
+@media(min-width:1024px){.pgrid.two{grid-template-columns:6fr 5fr;gap:var(--space-9)}.pgrid.r75{grid-template-columns:7fr 5fr}}
+@media(max-width:639px){.phero{padding-block:calc(var(--space-7) + 56px) var(--space-8)}.pgrid{margin-top:var(--space-4);gap:var(--space-6)}}
+</style>

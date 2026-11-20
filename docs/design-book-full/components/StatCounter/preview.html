@@ -1,0 +1,32 @@
+<!-- @dsCard group="Data" height=250 subtitle="M3 · odometer digits" -->
+<!doctype html><html data-theme="forest"><head><link rel="stylesheet" href="../../tokens.css"><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-display);-webkit-font-smoothing:antialiased;padding:28px}
+.acc{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--accent-text);font-size:1.04em;letter-spacing:-.01em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-text)}
+.replay{position:absolute;top:12px;right:12px;font:500 12px var(--font-display);background:var(--bg-raised);color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer}
+.replay:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{position:relative;background:var(--bg-raised);border:1px solid var(--border);border-radius:24px;padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.num{font:600 72px/.9 var(--font-display);letter-spacing:-.05em;color:var(--accent-text);display:flex;font-variant-numeric:tabular-nums}
+.d{display:inline-block;height:.9em;overflow:clip}
+.d>span{display:flex;flex-direction:column;transition:transform var(--dur-count) var(--ease-out-expo)}
+.d>span>i{font-style:normal;height:.9em;line-height:.9}
+.lbl{font:500 14px/1.4 var(--font-display);color:var(--text-muted)}
+</style></head><body>
+<button class="replay" id="r">Replay</button>
+<div class="grid">
+ <div class="tile"><div class="num" data-v="48">48</div><div class="lbl">Hour audit turnaround</div></div>
+ <div class="tile"><div class="num" data-v="#1" >#1</div><div class="lbl">Map-pack target for "towing near me"</div></div>
+ <div class="tile"><div class="num" data-v="100%">100%</div><div class="lbl">Towing-focused</div></div>
+</div>
+<script>
+function run(){document.querySelectorAll('.num').forEach(n=>{const v=n.dataset.v;n.innerHTML='';[...v].forEach((ch,i,a)=>{if(/\d/.test(ch)){const d=document.createElement('span');d.className='d';const s=document.createElement('span');for(let k=0;k<=9;k++){const x=document.createElement('i');x.textContent=k;s.appendChild(x)}d.appendChild(s);n.appendChild(d);s.style.transitionDelay=(a.length-i)*60+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.transform=`translateY(-${+ch*0.9}em)`}))}else{const t=document.createElement('span');t.textContent=ch;n.appendChild(t)}});n.setAttribute('aria-label',v)})}
+run();document.getElementById('r').onclick=run;
+</script>
+</body></html>

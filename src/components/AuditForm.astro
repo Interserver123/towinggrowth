@@ -1,0 +1,28 @@
+---
+// full = adds optional phone + website and a 2-column layout (for /free-audit/).
+import Icon from './Icon.astro';
+const { id = 'audit', full = false } = Astro.props;
+---
+<form class={full ? 'aform full' : 'aform'} id={id} action="/api/audit" method="post" novalidate data-form data-next="/free-audit/thanks/" data-busy="Checking…">
+  <div class="fields">
+    <div><label class="sr-only" for={`${id}-b`}>Business name on Google</label><input id={`${id}-b`} name="business" placeholder="Business name on Google" autocomplete="organization" maxlength="200" required /><p class="err" id={`${id}-be`} role="alert"></p></div>
+    <div><label class="sr-only" for={`${id}-c`}>City</label><input id={`${id}-c`} name="city" placeholder="City" autocomplete="address-level2" maxlength="120" required /><p class="err" id={`${id}-ce`} role="alert"></p></div>
+    <div><label class="sr-only" for={`${id}-e`}>Email</label><input id={`${id}-e`} name="email" type="email" placeholder="Email" autocomplete="email" maxlength="200" required /><p class="err" id={`${id}-ee`} role="alert"></p></div>
+    {full && <>
+      <div><label class="sr-only" for={`${id}-p`}>Phone (optional)</label><input id={`${id}-p`} name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel" maxlength="40" /><p class="err" id={`${id}-pe`} role="alert"></p></div>
+      <div><label class="sr-only" for={`${id}-w`}>Website (optional)</label><input id={`${id}-w`} name="website" inputmode="url" placeholder="Website (optional)" autocomplete="url" maxlength="200" /><p class="err" id={`${id}-we`} role="alert"></p></div>
+    </>}
+    <button class="btn" type="submit" data-magnetic><span>Get my audit</span><span class="ar"><Icon name="arrow-up-right" /><Icon name="arrow-up-right" /></span></button>
+  </div>
+  <div class="cf-turnstile" data-sitekey="TURNSTILE_SITE_KEY_NEEDED" data-theme="dark"></div>
+  <p class="fine">Free. No contract. We only use your details to send the audit.</p>
+  <p role="status" class="ok" hidden></p>
+</form>
+
+<style>
+@media(min-width:600px){
+  .full .fields{grid-template-columns:1fr 1fr;align-items:start}
+  .full .fields>div:first-child,.full .btn{grid-column:1/-1}
+}
+.full .btn{width:100%}
+</style>

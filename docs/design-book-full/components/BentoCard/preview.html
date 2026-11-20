@@ -1,0 +1,32 @@
+<!-- @dsCard group="Cards" height=330 subtitle="Glow-follow (M8) + mini UI" -->
+<!doctype html><html data-theme="forest"><head><link rel="stylesheet" href="../../tokens.css"><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-display);-webkit-font-smoothing:antialiased;padding:28px}
+.acc{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--accent-text);font-size:1.04em;letter-spacing:-.01em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-text)}
+.replay{position:absolute;top:12px;right:12px;font:500 12px var(--font-display);background:var(--bg-raised);color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer}
+.replay:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+.bento{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.card{position:relative;overflow:hidden;background:var(--bg-raised);border:1px solid var(--border);border-radius:24px;padding:28px;min-height:250px;transition:transform var(--dur-slow) var(--ease-out-expo),border-color var(--dur-fast) var(--ease-out-quart)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--x,-999px) var(--y,-999px),rgba(229,205,130,.12),transparent 60%);pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:var(--border-strong)}
+.feat:hover{box-shadow:var(--shadow-glow)}
+h3{font:600 26px/1.15 var(--font-display);letter-spacing:-.02em;margin:0 0 8px}
+p{margin:0;color:var(--text-muted);font:400 15px/1.55 var(--font-display);max-width:36ch}
+.chart{display:flex;align-items:flex-end;gap:10px;height:96px;margin-top:26px}
+.bar{flex:1;background:var(--forest-700);border-radius:8px 8px 4px 4px}
+.bar.hi{background:var(--accent)}
+.ico{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;color:var(--accent-text);margin-bottom:22px}
+</style></head><body>
+<div class="bento">
+ <article class="card feat" data-glow><h3>Rank tracking you can read</h3><p>Weekly map-pack positions for every city you tow in.</p>
+  <div class="chart" aria-hidden="true"><div class="bar" style="height:30%"></div><div class="bar" style="height:42%"></div><div class="bar" style="height:38%"></div><div class="bar" style="height:58%"></div><div class="bar" style="height:71%"></div><div class="bar hi" style="height:96%"></div></div></article>
+ <article class="card" data-glow><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>GBP built for dispatch</h3><p>Categories, service areas and hours that match how you tow.</p></article>
+</div>
+<script>document.querySelectorAll('[data-glow]').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}))</script>
+</body></html>

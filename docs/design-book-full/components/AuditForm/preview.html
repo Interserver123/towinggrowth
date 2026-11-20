@@ -1,0 +1,36 @@
+<!-- @dsCard group="Forms" height=250 subtitle="Hero / final-CTA lead form" -->
+<!doctype html><html data-theme="forest"><head><link rel="stylesheet" href="../../tokens.css"><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-display);-webkit-font-smoothing:antialiased;padding:28px}
+.acc{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--accent-text);font-size:1.04em;letter-spacing:-.01em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-text)}
+.replay{position:absolute;top:12px;right:12px;font:500 12px var(--font-display);background:var(--bg-raised);color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer}
+.replay:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+form{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:10px;padding:10px;background:var(--bg-raised);border:1px solid var(--border);border-radius:24px;max-width:900px}
+label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input{height:52px;width:100%;padding:0 16px;font:400 16px var(--font-display);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:14px;transition:border-color var(--dur-fast) var(--ease-out-quart)}
+input::placeholder{color:var(--text-muted)}
+input:focus{border-color:var(--border-strong)}
+button{height:52px;padding:0 22px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:600 16px var(--font-display);cursor:pointer;white-space:nowrap;transition:background var(--dur-fast) var(--ease-out-quart),box-shadow var(--dur-fast) var(--ease-out-quart)}
+button:hover{background:var(--accent-hover);box-shadow:var(--shadow-glow)}
+.help{font:500 14px var(--font-display);color:var(--text-muted);margin:12px 4px 0}
+.ok{display:none;padding:22px 24px;background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:24px;max-width:900px;font:500 17px/1.5 var(--font-display)}
+.sent form,.sent .help{display:none}.sent .ok{display:block}
+@media (max-width:760px){form{grid-template-columns:1fr}}
+</style></head><body>
+<div id="w">
+<form onsubmit="event.preventDefault();const b=this.querySelector('button');b.textContent='Checking…';setTimeout(()=>document.getElementById('w').classList.add('sent'),900)">
+ <label for="b">Business name</label><input id="b" placeholder="Business name on Google" required autocomplete="organization">
+ <label for="c">City</label><input id="c" placeholder="City" required autocomplete="address-level2">
+ <label for="e">Email</label><input id="e" type="email" placeholder="Email" required autocomplete="email">
+ <button type="submit">Get my free audit</button>
+</form>
+<p class="help">Free · No contract · Your audit lands within 48 hours</p>
+<div class="ok" role="status"><span style="color:var(--accent-text)">✓</span> Got it. Your map pack audit lands in your inbox within 48 hours.</div>
+</div>
+</body></html>

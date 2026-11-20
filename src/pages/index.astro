@@ -1,0 +1,264 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import MapPackClimb from '../components/MapPackClimb.astro';
+import Marquee from '../components/Marquee.astro';
+import StepStack from '../components/StepStack.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Results from '../components/Results.astro';
+import TrackRecord from '../components/TrackRecord.astro';
+import FAQ from '../components/FAQ.astro';
+import WhatIsTowingSeo from '../components/WhatIsTowingSeo.astro';
+import Timeline from '../components/Timeline.astro';
+import { Image } from 'astro:assets';
+import strandedImg from '../assets/img/stranded-driver.jpg';
+import flatbedImg from '../assets/img/flatbed.jpg';
+import truckImg from '../assets/img/tow-truck-route66.jpg';
+import ratulImg from '../assets/img/ratul-roy.webp';
+
+const title = 'Towing SEO Agency for Towing Companies | TowingGrowth';
+const description = 'Towing SEO that gets your trucks into the Google Maps pack. More direct calls, less motor-club dependence. Get a free map pack audit.';
+const SITE = 'https://towinggrowth.com/';
+
+const faqs = [
+  ['What is towing SEO?', 'Towing SEO is local search optimization built for tow companies. It gets your Google Business Profile into the map pack and your website ranking for searches like "towing near me" and "tow truck" plus your city. The goal is simple: more direct calls from drivers who need a tow now, without paying for every click.'],
+  ['How long does towing SEO take?', 'It depends on how competitive your city is and where your profile starts. Fixing categories, service areas and profile errors often moves map pack positions sooner than website rankings, which take longer to build. We show you the starting point in the audit and report progress every month in calls and positions.'],
+  ['How much does towing SEO cost?', 'Price depends on how many cities you want to rank in, how competitive those markets are and how much cleanup your profile and website need. A single-city operator costs less than a multi-yard company covering a metro. Current pricing: [CONFIRM PRICING]. The free map pack audit tells you which scope fits.'],
+  ['What is the difference between the map pack and organic results?', 'The map pack is the block of three businesses with a map, shown near the top for most "towing near me" searches. Organic results are the website links below it. The map pack drives most urgent calls, so we start there. Organic rankings support it and win searches the map pack misses.'],
+  ['Do I need a new website for towing SEO?', 'Not always. If your site loads fast, shows your services and service area clearly, and can host city and service pages, we build on it. If it blocks rankings or calls, we tell you straight and show what has to change before you spend money on anything new.'],
+  ['Can you rank my towing company in multiple cities?', 'Yes, within reason. Google weighs distance from the searcher, so you rank best near your yard and inside your real service area. We build a page for each city you actually cover and set your profile service areas to match. We never use fake addresses or virtual offices; they get profiles suspended.'],
+  ['Does towing SEO reduce motor-club dependence?', 'It can. Every direct call from Google is a job you price yourself instead of accepting a club rate. Most owners keep their motor-club work and add direct calls on top, so one contract change or rate cut no longer decides the month. We track direct calls so you can see the shift.'],
+  ['Do you require a contract? [CONFIRM TERMS]', 'Contract terms are [CONFIRM TERMS]. Whatever the final terms, you will know exactly what we do each month, what it costs and how results are measured in calls and map pack positions before you sign anything. Ask us about terms during your free audit review.'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE, logo: `${SITE}favicon.svg`, email: 'hello@towinggrowth.com', founder: { '@type': 'Person', '@id': `${SITE}about/#ratul-roy`, name: 'Ratul Roy', jobTitle: 'Founder, Local SEO Specialist', url: `${SITE}about/` } },
+    { '@type': 'WebSite', '@id': `${SITE}#website`, url: SITE, name: 'TowingGrowth', publisher: { '@id': `${SITE}#org` } },
+    { '@type': 'ProfessionalService', '@id': `${SITE}#agency`, name: 'TowingGrowth', url: SITE, email: 'hello@towinggrowth.com', serviceType: 'Local SEO for towing companies', areaServed: 'US', parentOrganization: { '@id': `${SITE}#org` } },
+    { '@type': 'Service', '@id': `${SITE}#towing-seo`, name: 'Towing SEO', serviceType: 'Local SEO for towing companies', provider: { '@id': `${SITE}#org` }, areaServed: 'US', url: SITE },
+    { '@type': 'FAQPage', '@id': `${SITE}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+import RankCta from '../components/RankCta.astro';
+---
+<Base {title} {description} {schema}>
+
+  <div class="hero-wrap">
+    <section class="panel grain hero guides" data-theme="forest" data-hero aria-labelledby="h-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+          <g class="hb-topo" fill="none">
+            <path d="M977 380C980 383 983 387 982 389C981 392 976 394 972 396C969 398 965 400 963 401C960 403 958 406 955 407C952 408 948 408 944 408C941 408 937 407 934 407C931 406 928 407 926 406C923 406 921 405 918 404C915 404 912 403 908 404C904 404 896 406 892 405C887 404 882 402 881 399C880 396 883 391 884 388C885 385 888 383 889 380C890 377 891 375 893 373C894 371 897 370 898 368C899 365 899 363 900 361C901 358 902 355 905 353C908 352 912 352 915 352C919 351 922 351 925 349C928 348 932 345 936 344C940 344 944 345 947 347C950 348 951 353 953 355C955 358 956 360 957 362C958 364 959 366 960 368C962 370 963 372 966 374C968 375 975 377 977 380Z"/>
+            <path d="M1011 380C1016 384 1018 391 1016 396C1014 400 1006 404 1000 407C995 410 989 413 984 415C978 417 972 418 967 419C961 420 955 419 950 420C945 420 942 423 937 425C933 426 927 428 922 427C917 427 914 423 909 421C904 420 899 421 892 421C885 421 873 423 867 421C860 419 855 414 853 410C851 405 854 399 855 394C857 389 859 384 862 380C865 376 871 373 875 370C878 367 881 365 881 361C882 357 877 351 878 346C879 342 882 336 886 333C891 331 899 332 905 331C911 330 916 329 921 328C927 327 933 324 939 325C945 325 951 328 955 331C960 333 964 337 968 340C971 343 975 346 977 349C979 353 977 358 979 361C981 364 984 366 989 369C994 372 1007 376 1011 380Z"/>
+            <path d="M1049 380C1054 386 1054 395 1052 402C1049 409 1041 415 1033 420C1026 425 1017 429 1008 431C998 432 985 429 977 430C968 430 962 428 956 431C951 434 947 443 941 447C935 450 925 453 918 453C911 452 904 447 896 445C888 444 879 445 870 444C861 442 849 442 841 438C834 434 830 426 827 420C823 414 821 406 822 400C823 393 826 386 831 380C837 374 851 371 856 367C861 362 861 360 861 353C860 347 852 336 852 329C853 322 859 315 865 311C872 307 883 307 891 305C900 304 909 302 917 302C926 302 934 304 942 307C950 309 956 314 963 316C970 319 979 318 985 321C992 324 998 329 1001 334C1004 339 1000 347 1003 352C1007 357 1013 359 1021 363C1029 368 1044 374 1049 380Z"/>
+            <path class="ix" d="M1087 380C1090 389 1088 399 1086 408C1083 417 1080 428 1071 434C1062 441 1047 446 1033 447C1019 448 998 440 986 440C975 440 971 441 964 446C957 452 954 466 945 472C937 477 924 480 913 481C902 482 891 480 879 478C868 477 854 477 843 472C833 468 825 460 818 453C811 446 808 437 802 429C797 422 786 414 786 406C785 398 791 387 799 380C806 373 825 368 831 362C836 356 833 351 832 342C831 334 823 321 825 311C827 302 835 294 843 287C851 281 863 275 875 273C886 270 901 269 912 272C924 275 935 286 945 291C954 296 960 300 970 302C980 304 995 298 1004 301C1014 303 1022 310 1028 316C1034 322 1032 332 1038 338C1044 345 1056 349 1064 356C1072 363 1083 371 1087 380Z"/>
+            <path d="M1122 380C1122 391 1121 403 1119 414C1116 426 1119 441 1109 449C1098 457 1074 461 1056 462C1038 463 1013 454 1000 455C986 455 984 461 975 468C967 475 960 489 949 497C938 504 923 509 908 513C893 517 873 522 858 521C842 519 823 514 813 505C803 496 802 478 796 467C791 456 785 448 778 439C770 430 754 422 752 412C750 403 759 390 766 380C773 370 789 364 793 355C798 346 792 337 793 327C794 317 793 305 798 294C802 283 810 272 820 263C829 253 841 239 855 235C870 232 892 235 907 242C923 249 935 269 947 276C959 283 967 284 979 284C992 285 1010 279 1023 281C1036 283 1047 290 1058 297C1068 303 1077 311 1087 319C1097 327 1112 336 1118 346C1123 356 1122 369 1122 380Z"/>
+            <path d="M1157 380C1153 394 1155 407 1152 420C1149 434 1152 452 1140 461C1127 470 1097 474 1078 476C1058 479 1036 474 1022 478C1007 481 1002 490 991 498C979 505 968 513 953 522C939 531 922 542 902 550C882 558 852 571 832 569C813 567 792 552 783 537C773 523 778 497 773 482C768 468 759 460 751 449C743 438 728 429 725 417C721 406 730 392 732 380C735 368 737 357 739 345C740 333 739 320 744 308C749 297 762 288 770 276C779 264 784 249 795 236C806 223 819 202 837 199C854 195 884 205 903 214C922 223 936 246 951 254C966 262 976 260 991 262C1006 263 1024 260 1041 262C1057 264 1074 269 1092 274C1111 280 1137 284 1151 295C1165 305 1176 321 1177 335C1178 349 1161 366 1157 380Z"/>
+            <path d="M1198 380C1189 397 1192 412 1185 426C1179 441 1173 458 1159 468C1144 479 1117 483 1100 491C1082 498 1069 505 1054 512C1039 520 1026 528 1010 535C994 541 977 542 958 551C939 561 920 582 895 593C870 604 832 621 808 617C785 613 765 587 754 568C743 549 748 520 743 502C737 484 728 474 722 460C716 447 711 434 706 421C701 407 698 395 692 380C685 365 668 348 667 332C667 317 677 300 689 287C701 274 726 269 739 255C752 242 755 222 768 208C782 193 800 172 821 169C843 166 876 181 899 189C921 198 938 214 956 221C974 228 989 229 1006 233C1023 237 1036 241 1058 244C1079 246 1107 243 1134 247C1162 251 1206 254 1223 267C1240 280 1241 305 1237 324C1233 343 1206 363 1198 380Z"/>
+            <path class="ix" d="M1250 380C1236 400 1230 417 1216 432C1202 447 1181 458 1166 471C1151 484 1138 493 1126 508C1114 522 1111 545 1095 556C1080 568 1054 573 1032 578C1010 584 989 580 965 591C941 601 916 629 887 640C858 651 815 662 788 655C762 647 742 617 728 596C713 575 709 549 703 528C697 508 693 490 691 472C689 455 698 439 689 424C681 408 657 398 640 380C623 362 590 337 588 318C586 299 611 279 629 264C648 249 679 242 698 228C716 214 723 192 742 180C761 167 787 155 813 152C838 150 869 160 894 164C920 168 942 170 964 176C985 182 1004 191 1023 199C1043 206 1053 218 1080 220C1107 223 1149 211 1184 214C1220 217 1273 224 1292 240C1311 257 1303 290 1296 314C1289 337 1263 360 1250 380Z"/>
+            <path d="M1313 380C1295 402 1266 421 1242 437C1218 452 1183 457 1169 472C1155 488 1165 508 1161 530C1156 552 1158 588 1141 605C1124 621 1086 622 1058 629C1031 636 1004 637 974 647C944 656 912 682 879 688C846 693 806 690 776 679C746 668 722 643 702 623C682 603 662 583 654 560C647 537 657 507 659 485C660 463 677 446 663 428C649 411 602 401 577 380C552 359 515 328 513 304C511 281 544 258 566 239C588 221 618 207 644 193C669 179 691 163 719 155C747 147 781 150 810 147C838 143 863 140 890 136C917 132 947 119 972 123C998 126 1021 147 1045 157C1068 168 1081 181 1114 184C1146 187 1201 172 1240 178C1279 183 1328 198 1347 219C1366 240 1358 276 1353 303C1347 330 1332 358 1313 380Z"/>
+            <path d="M1380 380C1356 405 1298 424 1265 441C1232 457 1194 458 1183 478C1173 498 1204 530 1204 558C1204 587 1203 629 1184 651C1165 672 1123 679 1090 690C1057 702 1022 713 986 720C950 726 908 734 872 730C836 725 803 704 770 691C737 678 703 668 676 651C648 635 615 617 605 592C596 566 618 526 619 500C620 474 631 458 612 438C593 418 532 404 505 380C479 356 452 321 451 293C449 265 476 236 497 213C519 189 546 165 580 152C614 139 663 137 701 135C739 134 778 149 808 144C839 138 855 114 884 101C913 89 950 68 981 69C1013 69 1041 96 1071 106C1102 116 1127 124 1165 130C1202 136 1259 129 1296 141C1333 154 1365 179 1384 205C1403 230 1410 264 1409 293C1408 322 1404 355 1380 380Z"/>
+            <path d="M1438 380C1410 407 1330 427 1294 446C1259 465 1231 470 1224 494C1217 518 1252 557 1252 590C1252 623 1243 662 1222 691C1201 720 1164 743 1127 762C1090 781 1043 803 1000 803C956 804 906 781 867 764C828 746 801 714 765 699C729 685 684 692 650 678C617 665 578 645 563 619C549 593 571 549 565 521C558 494 548 477 526 453C505 430 454 408 434 380C413 352 405 317 403 284C401 252 405 214 425 185C444 156 474 122 517 111C561 100 638 116 685 119C733 123 770 141 802 132C834 122 847 82 878 63C909 45 951 24 989 20C1027 16 1065 33 1106 39C1146 45 1192 46 1232 58C1272 70 1316 86 1346 109C1375 132 1388 167 1407 196C1427 225 1457 253 1463 283C1468 314 1466 353 1438 380Z"/>
+            <path class="ix" d="M1476 380C1449 410 1373 431 1343 455C1313 479 1305 494 1298 522C1291 550 1309 588 1302 622C1295 657 1279 692 1257 729C1235 765 1209 816 1168 842C1127 868 1064 892 1013 884C962 876 905 821 862 793C819 765 796 731 757 716C718 701 666 714 629 701C591 688 556 665 532 640C508 615 506 579 485 552C465 524 430 503 410 474C390 446 374 413 366 380C358 347 363 314 361 277C360 240 337 191 355 158C373 125 415 88 467 78C519 69 614 96 667 99C720 103 751 112 785 99C820 87 836 46 871 25C907 4 950 -13 997 -24C1043 -36 1097 -45 1149 -44C1201 -44 1268 -44 1308 -23C1347 -2 1368 46 1388 81C1408 116 1409 155 1428 188C1448 220 1497 244 1505 276C1513 308 1503 350 1476 380Z"/>
+            <path d="M1495 380C1477 413 1438 439 1423 469C1407 500 1414 531 1402 562C1391 594 1372 622 1354 656C1336 691 1320 726 1296 770C1272 814 1254 890 1208 920C1163 949 1082 963 1024 948C965 932 903 861 856 828C809 794 781 766 741 748C700 729 654 732 615 716C575 701 544 678 505 657C466 636 418 619 380 593C342 566 291 534 278 498C264 463 293 418 299 380C305 342 314 309 314 268C315 228 281 172 301 137C322 102 382 71 438 59C493 47 583 69 636 66C689 64 718 57 757 43C795 30 824 6 865 -13C907 -32 949 -50 1004 -71C1060 -92 1135 -134 1197 -139C1260 -144 1341 -132 1380 -99C1418 -67 1416 9 1429 55C1442 101 1441 140 1458 176C1474 212 1521 238 1527 272C1534 306 1512 347 1495 380Z"/>
+            <path d="M1507 380C1508 416 1531 451 1534 490C1537 528 1542 574 1523 609C1503 643 1446 661 1416 697C1386 733 1374 775 1345 823C1316 870 1292 954 1240 981C1187 1009 1095 1005 1030 988C965 970 901 908 848 876C796 844 757 820 716 795C676 770 646 746 605 727C564 707 529 694 471 679C413 665 311 666 257 640C204 614 154 565 148 522C143 478 204 424 222 380C240 336 245 300 254 257C263 215 247 162 276 127C304 93 374 70 426 51C478 32 538 28 587 14C636 1 673 -20 718 -32C763 -43 809 -40 858 -56C907 -73 950 -102 1014 -131C1079 -160 1174 -226 1245 -231C1315 -236 1399 -203 1437 -161C1476 -118 1466 -30 1477 24C1487 77 1492 118 1500 160C1508 201 1524 235 1525 272C1526 309 1505 344 1507 380Z"/>
+            <path d="M1533 380C1559 420 1645 467 1664 513C1683 559 1673 617 1646 656C1618 696 1540 713 1500 751C1459 790 1445 842 1405 886C1364 930 1319 994 1257 1014C1195 1034 1103 1019 1033 1007C963 994 895 966 838 941C780 915 728 885 687 852C645 819 635 766 590 743C545 720 492 724 417 715C342 705 202 715 138 686C75 657 40 593 38 542C35 491 98 430 123 380C147 330 157 286 184 245C210 203 242 162 282 130C321 97 380 78 420 47C460 17 481 -27 523 -54C565 -81 620 -106 674 -117C728 -128 789 -103 848 -119C907 -134 955 -180 1027 -211C1100 -242 1207 -304 1282 -303C1357 -302 1433 -250 1476 -202C1519 -154 1526 -74 1539 -17C1551 40 1556 91 1551 140C1546 189 1511 235 1508 275C1505 315 1507 340 1533 380Z"/>
+            <path class="ix" d="M1593 380C1641 423 1762 482 1790 536C1819 590 1793 654 1763 702C1733 750 1661 783 1612 825C1563 867 1528 922 1469 954C1410 986 1331 1007 1259 1018C1186 1028 1107 1017 1035 1016C963 1016 889 1032 825 1014C762 997 701 952 655 913C610 874 607 805 554 781C501 756 422 776 337 767C252 757 109 757 44 722C-20 687 -44 615 -51 558C-58 501 -28 434 -1 380C27 326 63 272 114 232C165 192 257 171 305 138C353 106 379 81 403 37C428 -8 416 -88 453 -129C490 -169 565 -192 628 -206C691 -221 763 -198 832 -215C901 -231 965 -285 1043 -307C1122 -328 1227 -357 1303 -343C1379 -330 1447 -273 1499 -226C1550 -180 1593 -122 1611 -64C1628 -6 1619 64 1601 121C1583 177 1504 233 1503 276C1501 319 1545 337 1593 380Z"/>
+          </g>
+          <path class="hb-comet" pathLength="1" fill="none" d="M1198 380C1189 397 1192 412 1185 426C1179 441 1173 458 1159 468C1144 479 1117 483 1100 491C1082 498 1069 505 1054 512C1039 520 1026 528 1010 535C994 541 977 542 958 551C939 561 920 582 895 593C870 604 832 621 808 617C785 613 765 587 754 568C743 549 748 520 743 502C737 484 728 474 722 460C716 447 711 434 706 421C701 407 698 395 692 380C685 365 668 348 667 332C667 317 677 300 689 287C701 274 726 269 739 255C752 242 755 222 768 208C782 193 800 172 821 169C843 166 876 181 899 189C921 198 938 214 956 221C974 228 989 229 1006 233C1023 237 1036 241 1058 244C1079 246 1107 243 1134 247C1162 251 1206 254 1223 267C1240 280 1241 305 1237 324C1233 343 1206 363 1198 380Z"/>
+          <path class="hb-comet hb-comet2" pathLength="1" fill="none" d="M1476 380C1449 410 1373 431 1343 455C1313 479 1305 494 1298 522C1291 550 1309 588 1302 622C1295 657 1279 692 1257 729C1235 765 1209 816 1168 842C1127 868 1064 892 1013 884C962 876 905 821 862 793C819 765 796 731 757 716C718 701 666 714 629 701C591 688 556 665 532 640C508 615 506 579 485 552C465 524 430 503 410 474C390 446 374 413 366 380C358 347 363 314 361 277C360 240 337 191 355 158C373 125 415 88 467 78C519 69 614 96 667 99C720 103 751 112 785 99C820 87 836 46 871 25C907 4 950 -13 997 -24C1043 -36 1097 -45 1149 -44C1201 -44 1268 -44 1308 -23C1347 -2 1368 46 1388 81C1408 116 1409 155 1428 188C1448 220 1497 244 1505 276C1513 308 1503 350 1476 380Z"/>
+        </svg>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Towing SEO agency</span>
+          <h1 id="h-hero" class="display-xl">
+            <span class="line"><span style="--l:0">Towing SEO that puts</span></span>
+            <span class="line"><span style="--l:1">your trucks at the</span></span>
+            <span class="line"><span style="--l:2">top of <span class="acc">Google Maps</span></span></span>
+          </h1>
+          <p class="body-l">We're a towing SEO agency that works only with towing companies. More direct calls from the map pack, less dependence on motor clubs.</p>
+          <div class="hero-ctas">
+            <Button href="/free-audit/">Get your free map pack audit</Button>
+            <a class="tlink" href="/#how-it-works">See how towing SEO works</a>
+          </div>
+          <p class="small muted">Towing-only · Founder-led · <a class="ulink" href="#results">#1 on Google for "beaumont towing service"</a></p>
+        </div>
+        <MapPackClimb />
+      </div>
+    </section>
+  </div>
+
+  <Marquee />
+
+  <section class="sec problem" data-theme="cream" aria-labelledby="h-problem">
+    <div class="wrap split">
+      <div class="split-copy">
+        <span class="eyebrow" data-reveal>The problem</span>
+        <h2 id="h-problem" class="display-l" data-reveal style="--i:1">Your trucks are ready. <mark>Your phone stays quiet.</mark></h2>
+        <ul class="pain" data-reveal style="--i:2">
+          <li><Icon name="truck" /><p><strong>Motor-club rates squeeze margins.</strong> You run the job, they set the price.</p></li>
+          <li><Icon name="clock" /><p><strong>After-hours calls go to whoever shows first.</strong> The driver stuck at 2 a.m. doesn't scroll past the map pack.</p></li>
+          <li><Icon name="search" /><p><strong>Most towing profiles aren't built to win.</strong> Wrong categories, thin service areas, few reviews.</p></li>
+        </ul>
+      </div>
+      <figure class="photo" data-reveal style="--i:2">
+        <Image src={strandedImg} alt="Stressed driver on the phone inside a broken-down car, looking for help" widths={[480, 800, 1200]} sizes="(min-width:1024px) 560px, 100vw" loading="lazy" />
+        <figcaption><Icon name="phone" />This is your customer. They call one of the top 3 on Google Maps.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <WhatIsTowingSeo />
+
+  <section class="sec flush" data-theme="forest" aria-labelledby="h-steps">
+    <div class="wrap steps-grid">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">The promise</span>
+        <h2 id="h-steps" class="h2">The order that gets towing companies <span class="acc">calls</span></h2>
+        <p class="body-l muted">Fastest wins first. Each step builds on the last.</p>
+        <a class="tlink" href="/#how-it-works">How towing SEO works</a>
+      </div>
+      <StepStack />
+    </div>
+  </section>
+
+  <HowItWorks />
+
+  <Timeline />
+
+  <section id="seo-vs-ads" class="sec" data-theme="forest" aria-labelledby="h-vs">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Compare</span>
+        <h2 id="h-vs" class="h2">Towing SEO vs Google Ads and <span class="acc">LSA</span></h2>
+        <p class="body-l muted answer">Ads buy calls today. SEO builds an asset that keeps bringing calls. For most towing companies, SEO is the core and ads are a short-term add-on while rankings build.</p>
+      </div>
+      <div class="cmp" data-reveal>
+        <table>
+          <caption class="sr-only">Towing SEO compared with Google Ads and Local Services Ads on speed, cost over time and ownership</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Factor</span></th><th scope="col" class="us">Towing SEO</th><th scope="col">Google Ads</th><th scope="col">Local Services Ads</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Speed</th><td class="us" data-label="Towing SEO">Builds over time. The map pack often moves before website rankings.</td><td data-label="Google Ads">Calls can start as soon as campaigns go live.</td><td data-label="Local Services Ads">Leads can start after you pass Google's screening.</td></tr>
+            <tr><th scope="row">Cost over time</th><td class="us" data-label="Towing SEO">Fixed monthly retainer. No fee per click or per call.</td><td data-label="Google Ads">You pay for every click. Calls stop when the budget stops.</td><td data-label="Local Services Ads">You pay per lead. Leads stop when the budget stops.</td></tr>
+            <tr><th scope="row">Ownership</th><td class="us" data-label="Towing SEO">Rankings, profile strength and pages stay yours.</td><td data-label="Google Ads">Nothing compounds after you stop.</td><td data-label="Local Services Ads">Nothing compounds after you stop.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="vs-note" data-reveal>Our take: use <a class="ulink" href="/towing-google-ads/">Google Ads for towing</a> or <a class="ulink" href="/local-services-ads-for-towing/">Local Services Ads</a> as a 30-day quick win while SEO builds, or to cover a city you don't rank in yet. Not as the whole plan.</p>
+    </div>
+  </section>
+
+  <section id="services" class="sec" data-theme="cream" aria-labelledby="h-svc">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">What we do</span>
+        <h2 id="h-svc" class="h2">Services, SEO first</h2>
+      </div>
+      <div class="svc">
+        <ServiceCard featured icon="chart-up" tag="Core retainer" title="Towing SEO" href="/#how-it-works">
+          <p>Local SEO, Google Business Profile, on-page, citations and reviews in one retainer. Built to win the map pack first, then your website.</p>
+          <ul class="checks">
+            <li>Google Business Profile optimization</li>
+            <li>Service + city pages for your radius</li>
+            <li>Citations and NAP cleanup</li>
+            <li>Review growth system</li>
+            <li>Monthly report in calls and rankings</li>
+          </ul>
+          <Image class="card-img" src={flatbedImg} alt="Flatbed tow truck carrying a sedan, sides marked lockout, jumpstart, 24 hour and recovery" widths={[400, 700, 1000]} sizes="(min-width:1024px) 460px, 100vw" loading="lazy" />
+        </ServiceCard>
+        <ServiceCard icon="pin" tag="Map pack" title="Google Business Profile" href="/google-business-profile-for-towing/">
+          <p>Categories, service areas, photos and posts built for "towing near me."</p>
+          <div class="mini gbp-mini" aria-hidden="true">
+            <div class="row"><span class="dot"></span><b>Your Towing Co.</b></div>
+            <div class="stars sm">{[0, 1, 2, 3, 4].map(() => <Icon name="star" />)}</div>
+            <div class="row muted">Towing service · Open 24 hours</div>
+            <div class="chips"><span><Icon name="phone" />Call</span><span><Icon name="route" />Directions</span></div>
+          </div>
+          <ul class="checks">
+            <li>Category and service audit</li>
+            <li>Service-area setup</li>
+            <li>Photos, posts and Q&amp;A</li>
+            <li>Spam and duplicate cleanup</li>
+          </ul>
+        </ServiceCard>
+        <div class="addons">
+          <ServiceCard addon icon="megaphone" title="Google Ads" href="/towing-google-ads/"><p>A 30-day quick win while SEO builds.</p></ServiceCard>
+          <ServiceCard addon icon="phone" title="Local Services Ads" href="/local-services-ads-for-towing/"><p>Pay per lead, at the top.</p></ServiceCard>
+          <ServiceCard addon icon="globe" title="Website design" href="/towing-website-design/"><p>Fast sites built to rank.</p></ServiceCard>
+          <ServiceCard addon icon="star" title="Reviews" href="/towing-review-management/"><p>More reviews after every job.</p></ServiceCard>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="sec" data-theme="forest" aria-labelledby="h-price">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Pricing</span>
+        <h2 id="h-price" class="h2">Towing SEO <span class="acc">pricing</span></h2>
+        <p class="body-l muted answer">Towing SEO is priced by scope, not by a one-size package. Three things set the scope: how many cities you want to win, how hard those markets are, and how much cleanup your profile and site need first.</p>
+      </div>
+      <div class="drivers">
+        <article data-reveal style="--i:0"><span class="ico"><Icon name="route" /></span><h3 class="h4">Cities you cover</h3><p>One yard and one town is a smaller job than a metro with several suburbs. Each city needs its own page and service-area work.</p></article>
+        <article data-reveal style="--i:1"><span class="ico"><Icon name="chart-up" /></span><h3 class="h4">Competition</h3><p>A market with a handful of towing profiles moves with less work than one where dozens of companies already have strong reviews.</p></article>
+        <article data-reveal style="--i:2"><span class="ico"><Icon name="shield" /></span><h3 class="h4">Starting point</h3><p>A suspended profile, duplicate listings or a slow site take cleanup before growth work starts.</p></article>
+      </div>
+      <div class="price-box" data-reveal>
+        <div><span class="ph-tag">[CONFIRM PRICING]</span><p class="h4">Monthly retainer, scoped after your audit.</p><p class="muted">The free map pack audit shows where you rank today and which scope fits. No obligation.</p></div>
+        <Button href="/free-audit/">Get your free map pack audit</Button>
+      </div>
+    </div>
+  </section>
+
+  <Results />
+
+  <section class="sec" data-theme="forest" aria-labelledby="h-why" style="padding-top:0">
+    <div class="wrap why">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Why us</span>
+        <h2 id="h-why" class="h2">Why a <span class="acc">towing-only</span> specialist</h2>
+        <p class="body-l muted">General agencies treat towing like plumbing. It isn't. Calls are urgent, local and won in minutes.</p>
+        <Button href="/free-audit/">Get your free map pack audit</Button>
+        <Image class="why-img" src={truckImg} alt="Vintage red tow truck parked at a roadside gas station" widths={[400, 700]} sizes="(min-width:1024px) 420px, 100vw" loading="lazy" />
+      </div>
+      <ol>
+        <li data-reveal style="--i:0"><span class="n">01</span><div><h3 class="h4">We know dispatch and motor-club economics</h3><p>Direct calls pay better than club jobs. We build for calls you keep the margin on.</p></div></li>
+        <li data-reveal style="--i:1"><span class="n">02</span><div><h3 class="h4">GBP categories and service areas done right</h3><p>Towing, roadside, lockout and heavy-duty set up so you show for the searches that pay.</p></div></li>
+        <li data-reveal style="--i:2"><span class="n">03</span><div><h3 class="h4">City pages for your real service radius</h3><p>One page per town you actually cover. No fake locations, no doorway pages.</p></div></li>
+        <li data-reveal style="--i:3"><span class="n">04</span><div><h3 class="h4">Reporting in calls, not vanity metrics</h3><p>Map pack position, calls and jobs. Not impressions you can't bank.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" data-theme="cream" aria-labelledby="h-founder">
+    <div class="wrap founder">
+      <figure class="portrait pimg" data-reveal><Image src={ratulImg} alt="Ratul Roy, founder of TowingGrowth and local SEO specialist" widths={[400, 600, 880]} sizes="(min-width:1024px) 440px, 100vw" loading="lazy" /></figure>
+      <div data-reveal style="--i:1">
+        <span class="eyebrow">Founder</span>
+        <h2 id="h-founder" class="h2" style="margin-top:var(--space-4)">Built by a local SEO specialist</h2>
+        <p class="body-l" style="margin-top:var(--space-4)"><strong>Ratul Roy</strong>, Founder. 5+ years in local SEO, 50+ local business projects.</p>
+        <blockquote><p class="h3">"Towing owners don't need more reports. They need the phone to ring, <span class="acc">starting with the map.</span>" <span class="small muted">[CONFIRM QUOTE]</span></p></blockquote>
+        <a class="tlink" href="/about/">About Ratul</a>
+      </div>
+    </div>
+    <div class="wrap"><TrackRecord /></div>
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', '@id': `${SITE}about/#ratul-roy`, name: 'Ratul Roy', jobTitle: 'Founder, Local SEO Specialist', worksFor: { '@id': `${SITE}#org` }, url: `${SITE}about/`, sameAs: ['https://ratulroy.com/', 'https://www.linkedin.com/in/freelancerratulroy/'] })} />
+  </section>
+
+  <section id="faq" class="sec" data-theme="forest" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="sec-head center" data-reveal><span class="eyebrow">FAQ</span><h2 id="h-faq" class="h2">Towing SEO questions owners ask</h2></div>
+      <FAQ items={faqs} />
+    </div>
+  </section>
+
+  <RankCta>
+    <h2 id="h-cta" class="display-l">Find out where you rank on <span class="acc">Google Maps</span></h2>
+  </RankCta>
+</Base>

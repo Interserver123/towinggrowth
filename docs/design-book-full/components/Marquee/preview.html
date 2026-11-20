@@ -1,0 +1,27 @@
+<!-- @dsCard group="Motion" height=150 subtitle="M7 · service-type marquee" -->
+<!doctype html><html data-theme="forest"><head><link rel="stylesheet" href="../../tokens.css"><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-display);-webkit-font-smoothing:antialiased;padding:28px}
+.acc{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--accent-text);font-size:1.04em;letter-spacing:-.01em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-text)}
+.replay{position:absolute;top:12px;right:12px;font:500 12px var(--font-display);background:var(--bg-raised);color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer}
+.replay:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);border-block:1px solid var(--border);padding:22px 0}
+.track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq:hover .track{animation-play-state:paused}
+.track span{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font:600 28px/1 var(--font-display);letter-spacing:-.02em;color:var(--text);white-space:nowrap}
+.track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.track span:nth-child(3n+2){font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--accent-text)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto}}
+</style></head><body>
+<div class="mq" aria-hidden="true"><div class="track">
+<span>Light-duty</span><span>Heavy-duty</span><span>Flatbed</span><span>Roadside</span><span>Lockouts</span><span>Winch-outs</span><span>Impound</span><span>Accident recovery</span>
+<span>Light-duty</span><span>Heavy-duty</span><span>Flatbed</span><span>Roadside</span><span>Lockouts</span><span>Winch-outs</span><span>Impound</span><span>Accident recovery</span>
+</div></div>
+</body></html>

@@ -1,0 +1,7 @@
+---
+const { href, variant = 'primary', class: cls = '' } = Astro.props;
+import Icon from './Icon.astro';
+---
+{variant === 'primary'
+  ? <a href={href} class={`btn ${cls}`} data-magnetic><span><slot /></span><span class="ar"><Icon name="arrow-up-right" /><Icon name="arrow-up-right" /></span></a>
+  : <a href={href} class={`btn btn-2 ${cls}`}><slot /></a>}

@@ -1,0 +1,16 @@
+---
+const items = ['Light-duty', 'Heavy-duty', 'Flatbed', 'Roadside', 'Lockouts', 'Winch-outs', 'Impound', 'Accident recovery'];
+---
+<section data-theme="forest" aria-label="Towing services we market">
+  <div class="mq">
+    <ul class="sr-only">{items.map((i) => <li>{i}</li>)}</ul>
+    <div class="mq-wrap" aria-hidden="true" data-mq>
+      <div class="mq-track">
+        {[0, 1].map(() => (
+          <div class="mq-grp">{items.map((i, k) => <span>{(k + 1) % 3 === 0 ? <span class="acc" style="padding:0">{i}</span> : i}</span>)}</div>
+        ))}
+      </div>
+    </div>
+    <p class="mq-static" aria-hidden="true">{items.join(' · ')}</p>
+  </div>
+</section>

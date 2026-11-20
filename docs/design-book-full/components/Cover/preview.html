@@ -1,0 +1,32 @@
+<!-- @dsCard height=352 -->
+<!doctype html><html data-theme="forest"><head><link rel="stylesheet" href="../../tokens.css"><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0}
+body{width:960px;height:352px;position:relative;background:var(--bg);overflow:hidden;font-family:var(--font-display)}
+svg{position:absolute;left:48px;top:32px}
+.slab{fill:var(--forest-900)}.gold{fill:var(--gold-400)}.cream{fill:var(--cream-200)}.sage{fill:var(--sage-500)}.deep{fill:var(--forest-800)}
+.r-lg{rx:var(--radius-lg)}.r-md{rx:var(--radius-md)}
+.lane{stroke:var(--gold-400);stroke-width:4;stroke-dasharray:24 16;stroke-linecap:butt}
+.pin{fill:var(--gold-400)}.pin-hole{fill:var(--forest-900)}
+.txt{position:absolute;left:48px;bottom:40px;max-width:440px}
+h1{margin:0;font-weight:600;font-size:64px;line-height:.95;letter-spacing:-.04em;color:var(--text)}
+p{margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--text-muted)}
+</style></head><body>
+<svg width="864" height="104" viewBox="0 0 864 104" aria-hidden="true">
+<!-- blocks: forest-900 slab 384w, gold-400 216w, cream-200 128w, sage-500 64w, forest-800 48w; all 104h (space-9 + space-2), gaps space-2 -->
+<!-- arrangement: top-band skeleton, a strip of unequal bands weighted brand green > gold > cream > sage, because the name is too wide for the 440px zone -->
+<!-- pattern: literal motif row, the road lane: one dashed gold lane line (dash 24 / gap 16 = space-5 / space-4) across the green slab ending in a map pin built from a disc; "the climb to #1 on Google Maps" chose it -->
+<!-- scales: gaps space-2 (8px); corners radius-lg on the outer bands, radius-md inside; pin disc r = radius-md -->
+<rect class="slab r-lg" x="0" y="0" width="384" height="104"/>
+<line class="lane" x1="24" y1="52" x2="304" y2="52"/>
+<path class="pin" d="M336 18c-13.3 0-24 10.7-24 24 0 18 24 42 24 42s24-24 24-42c0-13.3-10.7-24-24-24z"/>
+<circle class="pin-hole" cx="336" cy="42" r="8"/>
+<rect class="gold r-md" x="392" y="0" width="216" height="104"/>
+<rect class="cream r-md" x="616" y="0" width="128" height="104"/>
+<rect class="sage r-md" x="752" y="0" width="64" height="104"/>
+<rect class="deep r-lg" x="824" y="0" width="40" height="104"/>
+</svg>
+<div class="txt"><h1>TowingGrowth Design Book</h1><p>Forest &amp; Gold: the design, motion and interaction rules for towinggrowth.com.</p></div>
+</body></html>

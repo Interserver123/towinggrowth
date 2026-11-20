@@ -1,0 +1,340 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import StepStack from '../components/StepStack.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import FAQ from '../components/FAQ.astro';
+import AuditForm from '../components/AuditForm.astro';
+
+const title = 'Google Ads for Towing Companies | Towing PPC | TowingGrowth';
+const description = 'Google Ads for towing companies, built for calls, not clicks. Tight service-area targeting and no wasted spend on job seekers. A fast win while SEO builds.';
+const SITE = 'https://towinggrowth.com/';
+const URL_ = `${SITE}towing-google-ads/`;
+
+const cases = [
+  ['pin', 'New business or new city', "You have no reviews and no rankings yet, so the map pack is out of reach for now. Ads put your number in front of drivers in your service area while the profile and website get built."],
+  ['truck', 'Slow season or spare capacity', 'Trucks and drivers sit idle after a mild winter or a quiet month. Ads aimed at the job types you want, in the hours you want, can fill that gap without a long-term commitment.'],
+  ['chart-up', 'Covering the months while SEO builds', "Map pack and website rankings take time to build. Ads cover that stretch, and the calls they bring show you which services and areas turn into real jobs."],
+];
+
+const waste = [
+  ['search', 'Clicks from job seekers', 'Searches like "tow truck driver jobs" look close to yours. Without negative keywords, you pay for people who want a paycheck, not a tow.', 'We block job, hiring and training terms before launch, then keep checking the search terms report.'],
+  ['tag', 'Buyers, not stranded drivers', '"Tow truck for sale" and "used wrecker" are shoppers. They click, they never call, and the click still costs you.', 'Equipment, parts and rental searches go on the negative list from day one.'],
+  ['globe', 'Hobby and research searches', 'Terms like "towing capacity" and "how to tow a trailer" come from people who own a truck and have a question, not a breakdown.', 'We build keyword groups around urgent job types and filter out the how-to crowd.'],
+  ['route', 'A radius wider than your trucks', 'Targeting "people interested in" your city can show ads to someone two counties away, and the call is one you cannot serve.', 'We target people physically in your real service radius, not people who just searched about it.'],
+  ['clock', 'Ads running when nobody answers', 'An ad that rings an empty office at 3 a.m. pays for the click and loses the call to the next number the driver tries.', 'The ad schedule follows your dispatch hours, or routes after-hours calls to wherever someone actually picks up.'],
+  ['phone', 'No call tracking', 'If you cannot tell which calls came from ads, you cannot tell what ads are worth, and every report turns into a guess.', 'Every campaign gets call tracking, and we review the calls themselves, not just the count.'],
+];
+
+const steps = [
+  ['01', 'Service-radius geo targeting', 'We draw your targeting around where your trucks really go, and we set it to people located there, not the wider "presence or interest" option that can show ads to people who only searched about your area.'],
+  ['02', 'Call-focused campaigns and call assets', 'Towing is a call business, so campaigns are built to produce phone calls. Call assets and click-to-call put your number in the ad, and your 24/7 line shows up front. The landing page, if used, has one job: a tap to call.'],
+  ['03', 'Keyword groups by job type', 'We split keywords into light-duty towing, heavy-duty towing, roadside assistance, lockouts and winch-outs [CONFIRM SERVICES]. Each job type gets its own ads, so a driver searching for a lockout does not see a message about semi recovery.'],
+  ['04', 'A negative keyword list built for towing', 'We start with a list that cuts job seekers, buyers, parts, rentals and how-to searches. Then we read the actual search terms each week and add to it. This is where most towing ad budgets are saved or lost.'],
+  ['05', 'Ad schedule matched to dispatch hours', 'We run ads when someone can answer. If you dispatch around the clock, the schedule says so. If nights are covered by an answering service or a single driver, we set bids and hours to match what you can actually handle.'],
+  ['06', 'Call tracking and call quality review', 'Every call is tracked back to the campaign and keyword group. We listen for missed calls, wrong-area calls and unanswered rings, so you can fix the problem on your side instead of paying for it again.'],
+  ['07', 'Weekly optimization, monthly report in calls', 'Each week we trim wasted searches and adjust bids and schedules. Each month you get a short, plain report: calls, cost per call and what we changed. No click counts for their own sake.'],
+];
+
+const compare = [
+  ['Speed to first call', 'Calls can start soon after campaigns are approved and live.', 'Leads can start once your business passes Google\'s screening and verification.', 'Builds over time. The map pack often moves before website rankings.'],
+  ['How you pay', 'Per click, plus our management fee [CONFIRM MGMT FEE]. Calls stop when the budget stops.', 'Per lead, not per click. Leads stop when the budget stops.', 'A fixed monthly retainer. No fee per click or per call.'],
+  ['Who controls the ad', 'You own the Google Ads account. We run it, and you can see everything.', 'Google sets the ad format and lead rules. You set budget, hours and service areas.', 'You own your profile, pages and rankings. Nobody can switch them off for non-payment of clicks.'],
+  ['Long-term value', 'Nothing compounds after you stop. Strong for short-term calls and for covering gaps.', 'Nothing compounds after you stop. Useful where you qualify and want fast leads.', 'Compounds. Rankings and reviews keep bringing calls while you grow.'],
+];
+
+const included = [
+  'Google Ads account audit, or a clean new setup',
+  'Service-radius geo targeting, set to physical presence',
+  'Call-focused campaigns and call assets',
+  'Keyword groups by job type',
+  'A towing-specific negative keyword list, updated weekly',
+  'Ad schedule matched to your dispatch hours',
+  'Call tracking and call recordings review [CONFIRM RECORDING]',
+  'Weekly search-term cleanup and bid adjustments',
+  'Invalid click monitoring and refund requests where they apply',
+  'Monthly report in calls and cost per call',
+];
+
+const never = [
+  ['No lock-in to our ad account', 'You own your Google Ads account. We work inside it as a manager. If we part ways, the campaigns, history and data stay with you.'],
+  ['No hidden markup on ad spend [CONFIRM]', 'Your ad budget goes to Google. Our fee is a separate, stated number, so you can see what you pay for clicks and what you pay for management.'],
+  ['No vanity click reports', 'Clicks and impressions do not pay for fuel. We report calls, cost per call and what we changed, and we say so when something is not working.'],
+];
+
+const results = [
+  ['phone', 'Calls from Google Ads', 'Monthly, from call tracking'],
+  ['chart-up', 'Cost per call', 'Monthly, before and after cleanup'],
+  ['shield', 'Wasted spend removed', 'Search terms blocked after audit'],
+];
+
+const faqs = [
+  ['How fast can Google Ads bring towing calls?', "Often faster than SEO, since ads can run as soon as campaigns are approved and live. How many calls you get depends on your area, your competition, your budget and whether someone answers the phone. We can't promise a number, but we set up call tracking first so you can see what comes in."],
+  ["What's the minimum budget?", "The minimum depends on your city and how competitive towing is there. The current starting point is [CONFIRM MIN BUDGET] for ad spend and [CONFIRM MGMT FEE] for management. Too small a budget in a busy city can run dry before it brings useful data. We tell you honestly if yours is too low."],
+  ['Google Ads or Local Services Ads: which first?', 'It depends on whether you qualify for Local Services Ads and whether you want pay-per-lead or pay-per-click. Some owners run both. If you pass Google\'s screening, LSAs can be a strong first move. Google Ads gives more control over keywords and job types. The audit shows which fits your market.'],
+  ['Who owns the ad account?', 'You do. We set up or take over the account under your Google login or as a manager on it, and your card is billed by Google directly. If we ever stop working together, the account, campaigns and history stay yours. We never hold your ad account hostage.'],
+  ['How do you stop wasted clicks and invalid clicks?', "Waste from the wrong searches is stopped with negative keywords, tight geo targeting and an ad schedule. Invalid clicks are filtered by Google, and we monitor and ask for credits where they apply. No one can remove every bad click, but we cut the avoidable ones every week."],
+  ['Should I stop ads once SEO works?', "Not always, and not on a fixed date. As your map pack and website rankings build, we look at how many calls come from each source and what each call costs. Many owners lower ad spend, or keep ads for hard-to-rank cities and busy seasons. We recommend based on your calls, not ours."],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${URL_}#service` } },
+    { '@type': 'Service', '@id': `${URL_}#service`, name: 'Google Ads Management for Towing Companies', serviceType: 'Google Ads management', url: URL_, areaServed: 'US', provider: { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE } },
+    { '@type': 'FAQPage', '@id': `${URL_}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base {title} {description} {schema}>
+
+  <PageHero crumb="Google Ads" trail={[['Services', '/#services']]} labelledby="h-hero" wide>
+    <span class="eyebrow">Towing PPC · Add-on</span>
+    <h1 id="h-hero" class="display-l">
+      <span class="line"><span style="--l:0">Google Ads for towing companies</span></span>
+      <span class="line"><span style="--l:1">that bring <span class="acc">calls, not clicks</span></span></span>
+    </h1>
+    <p class="body-l muted">Calls from day one while your <a class="ulink" href="/">towing SEO</a> builds. We run towing PPC with tight service-area targeting and no budget wasted on job seekers, buyers or drivers you can't reach.</p>
+    <div class="hero-ctas">
+      <Button href="/free-audit/">Get your free map pack audit</Button>
+      <a class="tlink" href="/#how-it-works">How towing SEO works</a>
+    </div>
+    <figure slot="aside" class="ad-fig">
+      <div class="serp" aria-hidden="true">
+        <div class="s-bar"><Icon name="search" /><span>tow truck near me</span></div>
+        <div class="s-ad">
+          <div class="s-top"><b class="s-sp">Sponsored</b><span>yourtowingco.com</span></div>
+          <p class="s-h">Your Towing Co. | 24/7 Tow Truck in Your City</p>
+          <p class="s-d">Fast dispatch across Your City and nearby. Flatbed, roadside and lockout help. Call now.</p>
+          <div class="s-meta"><span class="s-open"><i></i>Open 24 hours</span><span><Icon name="pin" />Serving Your City</span></div>
+          <span class="s-call"><Icon name="phone" />Call now<i class="s-ring"></i></span>
+        </div>
+        <div class="s-org"><small>competitor.com</small><b>Towing Service</b><i></i><i class="sh"></i></div>
+        <div class="s-org"><small>another-tow.com</small><b>Tow Truck Near You</b><i></i><i class="sh"></i></div>
+      </div>
+      <figcaption class="small muted">Illustration of a Google search ad. Not a real ad.</figcaption>
+    </figure>
+  </PageHero>
+
+  <section id="when-ads-make-sense" class="sec" data-theme="cream" aria-labelledby="h-when">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">When ads make sense</span>
+        <h2 id="h-when" class="h2">When Google Ads make sense for a towing company</h2>
+        <p class="body-l answer">Google Ads make sense for a towing company when you need calls before rankings exist: a new business, a new city, a slow season, or the months while your map pack position builds. Ads buy calls today and stop when the budget stops, so we treat them as a short-term add-on to towing SEO, not a replacement.</p>
+      </div>
+      <div class="tiles t3">
+        {cases.map(([icon, h, p], i) => (
+          <article class="tile" data-reveal style={`--i:${i}`}><span class="ico"><Icon name={icon} /></span><h3 class="h4">{h}</h3><p>{p}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="why-towing-ads-fail" class="sec" data-theme="forest" aria-labelledby="h-fail">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Where the money leaks</span>
+        <h2 id="h-fail" class="h2">Why most towing ads <span class="acc">waste spend</span></h2>
+      </div>
+      <div class="wgrid">
+        {waste.map(([icon, h, a, b], i) => (
+          <article class="bcard" data-reveal data-glow style={`--i:${i % 3}`}>
+            <span class="ico pico"><Icon name={icon} /></span>
+            <h3 class="h4">{h}</h3>
+            <p>{a}</p>
+            <p>{b}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="how-we-run-ads" class="sec flush" data-theme="forest" aria-labelledby="h-how">
+    <div class="wrap steps-grid gsteps">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">How we run ads</span>
+        <h2 id="h-how" class="h2">Seven steps to ads that make the <span class="acc">phone ring</span></h2>
+        <Button href="/free-audit/">Get your free map pack audit</Button>
+      </div>
+      <StepStack {steps} />
+    </div>
+  </section>
+
+  <section id="ads-vs-lsa-vs-seo" class="sec" data-theme="cream" aria-labelledby="h-cmp">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Compare</span>
+        <h2 id="h-cmp" class="h2">Google Ads vs Local Services Ads vs towing SEO</h2>
+        <p class="body-l muted answer">Each one buys calls in a different way. Ads and LSAs are fast but rented. SEO is slower but yours to keep.</p>
+      </div>
+      <div class="cmp cmp-c" data-reveal>
+        <table>
+          <caption class="sr-only">Google Ads compared with Local Services Ads and towing SEO on speed to first call, how you pay, who controls the ad and long-term value</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Factor</span></th><th scope="col" class="us">Google Ads</th><th scope="col">Local Services Ads</th><th scope="col">Towing SEO</th></tr></thead>
+          <tbody>
+            {compare.map(([r, a, b, c]) => (
+              <tr><th scope="row">{r}</th><td class="us" data-label="Google Ads">{a}</td><td data-label="Local Services Ads">{b}</td><td data-label="Towing SEO">{c}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="vs-note" data-reveal>Our take: use ads to cover the gap while rankings build. See <a class="ulink" href="/local-services-ads-for-towing/">Local Services Ads</a> for the pay-per-lead option, and <a class="ulink" href="/">towing SEO</a> for the part that keeps paying after the ads stop.</p>
+    </div>
+  </section>
+
+  <section id="whats-included" class="sec" data-theme="forest" aria-labelledby="h-inc">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">What's included</span>
+        <h2 id="h-inc" class="h2">Everything we run inside your <span class="acc">ad account</span></h2>
+      </div>
+      <ul class="checks inc2" data-reveal>
+        {included.map((t) => <li>{t}</li>)}
+      </ul>
+      <div class="never" data-reveal>
+        <h3 class="h3">What we never do</h3>
+        <div class="tiles t3">
+          {never.map(([h, p]) => (
+            <article class="tile dash"><span class="ico"><Icon name="close" /></span><h4 class="h4">{h}</h4><p>{p}</p></article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="budget" class="sec" data-theme="cream" aria-labelledby="h-bud">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Budget</span>
+        <h2 id="h-bud" class="h2">How much should a towing company spend on Google Ads?</h2>
+        <p class="body-l answer">There's no single right number. The budget that works depends on your city, how many towing companies bid there, which jobs you want and which hours you can answer. We won't quote a figure from memory. The free audit shows what your market looks like first.</p>
+      </div>
+      <div class="tiles t3">
+        <article class="tile" data-reveal style="--i:0"><span class="ico"><Icon name="pin" /></span><h3 class="h4">City size</h3><p>A metro with several suburbs needs more reach than a single town. More area to cover means more budget to cover it well.</p></article>
+        <article class="tile" data-reveal style="--i:1"><span class="ico"><Icon name="chart-up" /></span><h3 class="h4">Competition</h3><p>Where many companies bid for "tow truck near me," each click costs more. A quiet market can do more with less.</p></article>
+        <article class="tile" data-reveal style="--i:2"><span class="ico"><Icon name="truck" /></span><h3 class="h4">Job types and hours</h3><p>Heavy-duty recovery, lockouts and night calls each have their own demand. Fewer job types and tighter hours stretch the budget further.</p></article>
+      </div>
+      <div class="price-box" data-reveal>
+        <div>
+          <p class="h4">Ad spend and management fee, scoped after your audit.</p>
+          <p class="muted"><span class="ph">[CONFIRM MIN BUDGET]</span> minimum ad spend · <span class="ph">[CONFIRM MGMT FEE]</span> management fee. Ad spend is paid to Google directly.</p>
+        </div>
+        <Button href="/free-audit/">Get your free map pack audit</Button>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="sec" data-theme="forest" aria-labelledby="h-res">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Results</span>
+        <h2 id="h-res" class="h2">What we report, in <span class="acc">calls</span></h2>
+      </div>
+      <div class="tiles t3">
+        {results.map(([icon, h, s], i) => (
+          <article class="tile dash" data-reveal style={`--i:${i}`}>
+            <span class="ico"><Icon name={icon} /></span>
+            <p class="ph res-ph">[REAL RESULT NEEDED]</p>
+            <h3 class="h4">{h}</h3>
+            <p class="small">{s}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="related" class="sec" data-theme="cream" aria-labelledby="h-rel">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Related services</span>
+        <h2 id="h-rel" class="h2">Pair ads with</h2>
+      </div>
+      <div class="rel">
+        <ServiceCard icon="chart-up" tag="Core retainer" title="Towing SEO" href="/"><p>The long-term plan: profile, website, citations and reviews that keep bringing calls after ads stop.</p></ServiceCard>
+        <ServiceCard icon="pin" tag="Map pack" title="Google Business Profile" href="/google-business-profile-for-towing/"><p>The fastest SEO win, and the listing drivers tap when they see you in the map pack.</p></ServiceCard>
+        <ServiceCard icon="phone" tag="Add-on" title="Local Services Ads" href="/local-services-ads-for-towing/"><p>Pay per lead, at the top of the page, once you pass Google's screening.</p></ServiceCard>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="sec" data-theme="forest" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="sec-head center" data-reveal><span class="eyebrow">FAQ</span><h2 id="h-faq" class="h2">Google Ads questions towing owners ask</h2></div>
+      <FAQ items={faqs} />
+    </div>
+  </section>
+
+  <div class="panel-wrap">
+    <section class="panel grain cta-panel" data-theme="forest" aria-labelledby="h-cta">
+      <h2 id="h-cta" class="display-l">Get calls now. Build <span class="acc">rankings</span> for later.</h2>
+      <div class="cta-lane" aria-hidden="true"></div>
+      <AuditForm id="audit-final" />
+    </section>
+  </div>
+</Base>
+
+<style>
+.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--space-5);align-items:center}
+
+/* hero search-ad mockup */
+.ad-fig{display:grid;gap:var(--space-3);justify-items:center}
+.serp{width:100%;max-width:440px;display:grid;gap:var(--space-3);padding:var(--space-5);border-radius:var(--radius-lg);background:var(--forest-950);border:1px solid var(--border-strong);box-shadow:var(--shadow-card)}
+.s-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:var(--radius-pill);background:var(--cream-50);color:var(--forest-900);font-size:14px;font-weight:500}
+.s-bar :global(svg){width:16px;height:16px;flex:none}
+.s-ad{display:grid;gap:8px;padding:var(--space-4);border-radius:var(--radius-md);background:var(--forest-800);border:1px solid var(--gold-400)}
+.s-top{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--text-muted)}
+.s-sp{font-size:12px;font-weight:700;color:var(--text)}
+.s-h{font-size:18px;line-height:1.25;font-weight:600;color:var(--gold-400)}
+.s-d{font-size:14px;color:var(--text-muted)}
+.s-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--sage-300)}
+.s-meta span{display:inline-flex;gap:6px;align-items:center}
+.s-meta :global(svg){width:14px;height:14px}
+.s-open{color:#9fe09f}
+.s-open i{width:8px;height:8px;border-radius:50%;background:#7fd17f;animation:spulse 2s ease-in-out infinite}
+@keyframes spulse{50%{opacity:.35}}
+.s-call{position:relative;justify-self:start;display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:700;padding:10px 20px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950);margin-top:4px}
+.s-call :global(svg){width:16px;height:16px}
+.s-ring{position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--gold-400);opacity:0;animation:sring 2.2s var(--ease-out-quart) 1.2s infinite}
+@keyframes sring{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.25,1.6)}}
+.s-org{display:grid;gap:4px;padding:var(--space-3) var(--space-4);opacity:.55}
+.s-org small{font-size:11px;color:var(--text-muted)}
+.s-org b{font-size:14px;font-weight:600;color:var(--sage-300)}
+.s-org i{display:block;height:5px;border-radius:3px;background:var(--forest-800)}
+.s-org i.sh{width:65%}
+.ad-fig figcaption{text-align:center}
+
+/* waste cards */
+.wgrid{display:grid;gap:var(--space-4)}
+@media(min-width:640px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wgrid .bcard{gap:var(--space-3)}
+.pico{color:var(--gold-400);margin-bottom:var(--space-2)}
+
+/* 7 sticky steps */
+.gsteps :global(.step:nth-child(5)){top:170px}
+.gsteps :global(.step:nth-child(6)){top:180px}
+.gsteps :global(.step:nth-child(7)){top:190px}
+.gsteps :global(.step:nth-child(8)){top:200px}
+
+/* comparison table on cream */
+.cmp-c{background:var(--bg-raised)}
+.cmp-c :global(td.us){color:var(--text);background:rgba(21,55,13,.06)}
+.cmp-c :global(thead th.us){color:var(--accent-text)}
+.cmp-c :global(td::before){color:var(--text-muted)}
+.cmp-c :global(td.us::before){color:var(--accent-text)}
+
+/* included */
+.inc2{margin-bottom:var(--space-9)}
+@media(min-width:768px){.inc2{grid-template-columns:1fr 1fr;gap:var(--space-3) var(--space-7)}}
+.inc2 li{font-size:17px}
+.never{display:grid;gap:var(--space-5)}
+
+.res-ph{font-weight:700;font-size:20px;color:var(--text);justify-self:start}
+.rel{display:grid;gap:var(--space-4)}
+@media(min-width:900px){.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(prefers-reduced-motion:reduce){.s-open i{animation:none}.s-ring{display:none}}
+</style>

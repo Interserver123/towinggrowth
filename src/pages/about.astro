@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
+import ratulImg from '../assets/img/ratul-roy.webp';
+
+const title = 'About TowingGrowth: Towing-Only SEO Specialists';
+const description = 'TowingGrowth is a towing-only SEO agency founded by local SEO specialist Ratul Roy. Built to get towing companies more calls from Google Maps.';
+const SITE = 'https://towinggrowth.com/';
+const URL_ = `${SITE}about/`;
+const LINKEDIN = 'https://www.linkedin.com/in/freelancerratulroy/';
+const WEBSITE = 'https://ratulroy.com/';
+
+const principles = [
+  ['01', 'Map pack first', 'Your Google Business Profile is usually the fastest lever for calls, so it gets fixed before anything else.'],
+  ['02', 'Reporting in calls, not vanity metrics', 'Each month you see map pack positions across your area and calls from Google. Not impressions you can\'t bank.'],
+  ['03', 'No long lock-ins [CONFIRM]', 'The work should earn the next month. Terms: [CONFIRM TERMS].'],
+  ['04', 'One niche, deep expertise', 'Towing only. Dispatch, after-hours calls, police rotation, heavy-duty and impound are the daily vocabulary, not a learning curve.'],
+];
+
+const donts = [
+  ['No fake reviews', 'They break Google\'s rules and put your profile at risk of suspension. We build real reviews from real jobs.'],
+  ['No keyword-stuffed city spam', 'One useful page per town you actually cover. No copy-paste doorway pages, no fake addresses.'],
+  ['No guaranteed #1 rankings', 'Nobody controls Google. Anyone who guarantees a spot is guessing or gaming it. We show you the work and the numbers.'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'AboutPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${SITE}#org` }, mainEntity: { '@id': `${SITE}#org` } },
+    { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE, logo: `${SITE}brand/svg/symbol/tg-symbol-forest.svg`, email: 'hello@towinggrowth.com', founder: { '@id': `${URL_}#ratul-roy` } },
+    { '@type': 'Person', '@id': `${URL_}#ratul-roy`, name: 'Ratul Roy', jobTitle: 'Founder', url: URL_, worksFor: { '@id': `${SITE}#org` }, knowsAbout: ['Local SEO', 'Google Business Profile', 'Towing SEO'], sameAs: [WEBSITE, LINKEDIN], image: new URL(ratulImg.src, SITE).href },
+  ],
+};
+---
+<Base {title} {description} {schema}>
+
+  <PageHero crumb="About" labelledby="h-hero">
+    <span class="eyebrow">About TowingGrowth</span>
+    <h1 id="h-hero" class="display-l">
+      <span class="line"><span style="--l:0">Built only for</span></span>
+      <span class="line"><span style="--l:1"><span class="acc">towing companies</span></span></span>
+    </h1>
+    <p class="body-l muted">Motor clubs set the rate on the jobs they send you. The Google Maps pack decides who gets the direct calls. TowingGrowth is a <a class="ulink" href="/">towing SEO</a> agency built to win you those direct calls, and we work with towing companies only.</p>
+    <Button href="/free-audit/">Get your free map pack audit</Button>
+  </PageHero>
+
+  <section class="sec" data-theme="cream" aria-labelledby="h-founder">
+    <div class="wrap founder">
+      <figure class="portrait pimg" data-reveal><Image src={ratulImg} alt="Ratul Roy, founder of TowingGrowth and local SEO specialist" widths={[400, 600, 880]} sizes="(min-width:1024px) 440px, 100vw" loading="lazy" /></figure>
+      <div class="f-copy" data-reveal style="--i:1">
+        <span class="eyebrow">Founder</span>
+        <h2 id="h-founder" class="h2">Meet the founder</h2>
+        <p class="body-l"><strong>Ratul Roy</strong> is a local SEO specialist with 5+ years in local search and 50+ local business SEO projects. He leads SEO teams for agency clients and built TowingGrowth to bring that work to one industry: towing.</p>
+        <p>Ratul started testing why some businesses show up on Google and others don't while he was still in school, at 16. He went on to spend two years as an SEO strategist at Netmark before running his own local SEO practice, where the work is judged by calls and revenue, not rankings alone. TowingGrowth takes that same approach to one trade: towing.</p>
+        <p class="f-links"><a class="tlink" href={WEBSITE} target="_blank" rel="noopener me">ratulroy.com<span class="sr-only"> (opens in a new tab)</span></a><a class="tlink" href={LINKEDIN} target="_blank" rel="noopener me">Ratul Roy on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-theme="forest" aria-labelledby="h-how">
+    <div class="wrap why">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">How we work</span>
+        <h2 id="h-how" class="h2">Four rules we <span class="acc">don't bend</span></h2>
+        <p class="body-l muted answer">We fix what moves calls first, report in calls, and stick to towing so every hour goes into what wins your market.</p>
+      </div>
+      <ol>
+        {principles.map(([n, h, p], i) => (
+          <li data-reveal style={`--i:${i}`}><span class="n">{n}</span><div><h3 class="h4">{h}</h3><p>{p}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" data-theme="cream" aria-labelledby="h-dont">
+    <div class="wrap split dont">
+      <div class="dont-l">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow">What we don't do</span>
+          <h2 id="h-dont" class="h2">Shortcuts that get towing profiles suspended</h2>
+        </div>
+        <figure class="susp" data-reveal style="--i:1">
+          <div class="s-card" aria-hidden="true">
+            <div class="s-bar"><Icon name="search" /><span>Your Towing Co.</span></div>
+            <div class="s-alert"><span class="s-ico">!</span><div><b>Profile suspended</b><span>This Business Profile doesn't follow Google's guidelines. It no longer shows on Google Maps or Search.</span></div></div>
+            <div class="s-body">
+              <div class="s-name"><b>Your Towing Co.</b><span class="s-pill">Suspended</span></div>
+              <div class="stars sm">{[0, 1, 2, 3, 4].map(() => <Icon name="star" />)}</div>
+              <span class="s-muted">Towing service · Open 24 hours</span>
+              <div class="chips"><span><Icon name="phone" />Call</span><span><Icon name="route" />Directions</span><span><Icon name="globe" />Website</span></div>
+              <div class="s-stats"><span>Calls from profile<b>—</b></span><span>Map views<b>—</b></span></div>
+            </div>
+          </div>
+          <figcaption class="small muted">Illustration: a suspended profile drops out of the map pack, and the calls stop with it.</figcaption>
+        </figure>
+      </div>
+      <ul class="donts">
+        {donts.map(([h, p], i) => (
+          <li data-reveal style={`--i:${i}`}><span class="x"><Icon name="close" /></span><div><h3 class="h4">{h}</h3><p>{p}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" data-theme="forest" aria-labelledby="h-res">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Results</span>
+        <h2 id="h-res" class="h2">Results, straight from <span class="acc">Google</span></h2>
+      </div>
+      <div class="tiles t3">
+        <article class="tile res" data-reveal>
+          <span class="ico"><Icon name="chart-up" /></span>
+          <h3 class="h4">Hawk Towing &amp; Auto, Beaumont, TX</h3>
+          <p>9 keywords at #1 organic. Clicks from Google up from 34 to 204 vs. the previous 3 months (Google Search Console).</p>
+          <a class="tlink" href="/#results">See the case study</a>
+        </article>
+        <div class="tile dash" data-reveal style="--i:1"><span class="ph-tag">[REAL RESULT NEEDED]</span><p>Next verified client result: before/after map pack position or calls.</p></div>
+        <div class="tile dash" data-reveal style="--i:2"><span class="ph-tag">[REAL RESULT NEEDED]</span><p>Next verified client result: before/after map pack position or calls.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel-wrap">
+    <section class="panel grain cta-panel" data-theme="forest" aria-labelledby="h-cta">
+      <h2 id="h-cta" class="display-l">See where you rank on <span class="acc">Google Maps</span></h2>
+      <p class="body-l muted">Free map pack audit. No contract, no login needed.</p>
+      <Button href="/free-audit/">Get your free map pack audit</Button>
+    </section>
+  </div>
+</Base>
+
+<style>
+.f-copy{display:grid;gap:var(--space-4);justify-items:start}
+.f-links{display:flex;flex-wrap:wrap;gap:var(--space-5)}
+.ph-block{padding:var(--space-4) var(--space-5);border:1px dashed var(--border-strong);border-radius:var(--radius-md);color:var(--text-muted)}
+.dont{align-items:start}
+.dont-l{display:grid;gap:var(--space-6)}
+.dont-l .sec-head{margin-bottom:0}
+.susp{display:grid;gap:var(--space-3);max-width:520px}
+.s-card{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-raised);overflow:hidden;box-shadow:0 24px 48px -32px rgba(21,55,13,.45);transform:rotate(-1.5deg)}
+.s-bar{display:flex;align-items:center;gap:var(--space-2);margin:var(--space-4);padding:10px var(--space-4);border-radius:var(--radius-pill);background:var(--cream-50);border:1px solid var(--border);font-size:14px;color:var(--text-muted)}
+.s-bar :global(svg){width:16px;height:16px}
+.s-alert{display:flex;gap:var(--space-3);align-items:flex-start;margin:0 var(--space-4);padding:var(--space-4);border-radius:var(--radius-md);background:#FCE8E6;border:1px solid #F4B7B1;color:#5C1A14;font-size:14px;line-height:1.45}
+.s-alert b{display:block;font-size:16px;color:#B3261E}
+.s-ico{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:#B3261E;color:#fff;font-weight:700;font-size:15px}
+.s-body{display:grid;gap:var(--space-2);padding:var(--space-4) var(--space-5) var(--space-5);opacity:.55;filter:grayscale(1)}
+.s-name{display:flex;align-items:center;gap:var(--space-3);font-size:18px}
+.s-pill{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:var(--radius-pill);border:1px solid currentColor}
+.s-muted{font-size:14px;color:var(--text-muted)}
+.s-body .chips span{text-decoration:line-through}
+.s-stats{display:flex;gap:var(--space-5);margin-top:var(--space-2);padding-top:var(--space-3);border-top:1px solid var(--border);font-size:13px;color:var(--text-muted)}
+.s-stats b{display:block;font-size:22px;color:var(--text)}
+@media(prefers-reduced-motion:reduce){.s-card{transform:none}}
+.donts{display:grid;gap:var(--space-3)}
+.donts li{display:grid;grid-template-columns:auto 1fr;gap:var(--space-4);padding:var(--space-5);border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--bg-raised)}
+.donts p{color:var(--text-muted);font-size:16px;margin-top:var(--space-1)}
+.x{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border-strong);color:var(--accent-text)}
+.x :global(svg){width:18px;height:18px}
+.tile.res{border-color:var(--gold-400);box-shadow:var(--shadow-glow)}
+.tile.dash .ph-tag{justify-self:start}
+@media(min-width:1024px){.founder{grid-template-columns:5fr 7fr;gap:var(--space-9)}}
+</style>

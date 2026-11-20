@@ -1,0 +1,17 @@
+---
+const cols = [
+  ['Services', [['Towing SEO', '/'], ['Google Business Profile', '/google-business-profile-for-towing/'], ['Google Ads', '/towing-google-ads/'], ['Local Services Ads', '/local-services-ads-for-towing/'], ['Website design', '/towing-website-design/'], ['Review management', '/towing-review-management/']]],
+  ['Company', [['About', '/about/'], ['Contact', '/contact/'], ['Free audit', '/free-audit/']]],
+  ['Resources', [['Blog', '/blog/'], ['Free map pack audit', '/free-audit/']]],
+];
+---
+<footer class="footer" data-theme="forest" style="background:var(--forest-950)">
+  <div class="wrap">
+    <div class="fcols">
+      {cols.map(([h, links]) => (<div><h2>{h}</h2><ul>{links.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></div>))}
+      <div><h2>Contact</h2><ul><li><a href="mailto:hello@towinggrowth.com">hello@towinggrowth.com</a></li></ul></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">TowingGrowth</div>
+    <div class="copy"><span>© {new Date().getFullYear()} TowingGrowth. All rights reserved.</span><span>Towing SEO by Ratul Roy.</span></div>
+  </div>
+</footer>

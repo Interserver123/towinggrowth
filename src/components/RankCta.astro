@@ -1,0 +1,109 @@
+---
+// Final CTA: "where do you rank?" map scene + audit form. Heading goes in the default slot (h2#h-cta).
+import AuditForm from './AuditForm.astro';
+import Icon from './Icon.astro';
+interface Props { full?: boolean; query?: string }
+const { full = false, query = 'tow truck near me' } = Astro.props;
+const pins = [
+  { r: '1', x: '13%', y: '26%', c: 'p1' },
+  { r: '2', x: '86%', y: '22%', c: 'p2' },
+  { r: '3', x: '80%', y: '70%', c: 'p3' },
+];
+---
+<div class="panel-wrap">
+  <section class={`panel grain cta-panel rcta${full ? ' full' : ''}`} data-theme="forest" aria-labelledby="h-cta">
+    <div class="rc-map" data-reveal aria-hidden="true">
+      <svg class="roads" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice">
+        <g class="rd">
+          <path d="M-40 440C200 390 380 490 600 445S1000 360 1240 410"/>
+          <path d="M170-20C230 200 130 400 270 660"/>
+          <path d="M990-20C940 190 1070 380 1000 660"/>
+          <path d="M-40 150C300 180 500 95 760 135S1100 215 1240 175"/>
+          <path d="M420-20C470 120 390 260 470 660"/>
+          <path d="M720-20C700 160 790 330 740 660"/>
+          <path d="M-40 560C260 540 420 600 700 575S1060 520 1240 560"/>
+        </g>
+        <g class="cl">
+          <path d="M-40 440C200 390 380 490 600 445S1000 360 1240 410"/>
+          <path d="M170-20C230 200 130 400 270 660"/>
+          <path d="M990-20C940 190 1070 380 1000 660"/>
+        </g>
+      </svg>
+      {pins.map((p, i) => (
+        <span class={`pin ${p.c}`} style={`--x:${p.x};--y:${p.y};--i:${i}`}><b>{p.r}</b></span>
+      ))}
+      <span class="you" style="--x:14%;--y:80%;--i:3">
+        <span class="radius"></span>
+        <span class="ping"></span><span class="ping late"></span>
+        <span class="pin gold"><b>?</b></span>
+        <span class="tag">Your Towing Co. <em>Rank ?</em></span>
+      </span>
+    </div>
+
+    <div class="rc-body">
+      <div class="search" data-reveal><Icon name="search" /><span>{query}</span><span class="tab">Maps</span></div>
+      <div data-reveal style="--i:1"><slot /></div>
+      <p class="body-l muted sub" data-reveal style="--i:2">Your trucks are somewhere on this map. The audit shows where, who's above you, and what moves you into the top 3.</p>
+      <div class="cta-lane" aria-hidden="true"></div>
+      <div class="formwrap" data-reveal style="--i:3"><AuditForm id="audit-final" {full} /></div>
+    </div>
+  </section>
+</div>
+
+<style>
+.rcta{position:relative;isolation:isolate}
+.rc-body{position:relative;z-index:2;display:grid;gap:var(--space-6);justify-items:center;width:100%}
+.rc-body :global(.display-l){max-width:16ch;margin-inline:auto}
+.sub{max-width:48ch}
+.formwrap{width:100%;display:grid;justify-items:center}
+.full .formwrap :global(.aform){max-width:640px}
+
+/* search pill */
+.search{display:inline-flex;align-items:center;gap:var(--space-3);padding:10px 10px 10px var(--space-5);border-radius:var(--radius-pill);background:var(--cream-50);color:var(--forest-900);font-size:16px;font-weight:500;box-shadow:var(--shadow-card)}
+.search :global(svg){width:18px;height:18px;color:var(--sage-700)}
+.search .tab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:var(--radius-pill);background:var(--forest-900);color:var(--gold-400)}
+
+/* map scene */
+.rc-map{position:absolute;inset:0;z-index:0;pointer-events:none}
+.roads{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 52%,transparent 35%,#000 85%);mask-image:radial-gradient(ellipse 46% 52% at 50% 52%,transparent 35%,#000 85%)}
+.rd path{fill:none;stroke:rgba(255,251,234,.06);stroke-width:18;stroke-linecap:round}
+.cl path{fill:none;stroke:var(--gold-400);stroke-opacity:.35;stroke-width:1.5;stroke-dasharray:24 16}
+
+.pin,.you{position:absolute;left:var(--x);top:var(--y)}
+.pin{width:40px;height:40px;margin:-40px 0 0 -20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;background:var(--sage-500);border:2px solid var(--forest-950);box-shadow:0 10px 20px -8px rgba(0,0,0,.6)}
+.pin b{transform:rotate(45deg);font-size:15px;font-weight:700;color:var(--forest-950)}
+.pin.gold{position:relative;left:auto;top:auto;margin:0;background:var(--gold-cta);width:48px;height:48px}
+.pin.gold b{font-size:20px}
+
+.you{width:0;height:0}
+.you>.pin{position:absolute;left:-24px;top:-48px}
+.radius{position:absolute;left:-100px;top:-100px;width:200px;height:200px;border-radius:50%;border:1.5px dashed rgba(229,205,130,.45);background:radial-gradient(circle,rgba(235,197,94,.10),transparent 70%)}
+.ping{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;border:2px solid var(--gold-cta);opacity:0}
+.tag{position:absolute;left:0;top:14px;translate:-50% 0;white-space:nowrap;padding:6px 12px;border-radius:var(--radius-pill);background:var(--forest-950);border:1px solid var(--border-strong);font-size:13px;font-weight:600;color:var(--cream-50)}
+.tag em{font-style:normal;color:var(--gold-400);margin-left:6px}
+
+/* drop-in on reveal (M2 timing), then ping loop */
+.rc-map .pin,.rc-map .tag,.radius{opacity:0;transition:opacity var(--dur-slow) var(--ease-out-expo),transform var(--dur-slow) var(--ease-snap);transition-delay:calc(var(--i,0)*120ms + 200ms)}
+.rc-map .pin{transform:rotate(-45deg) translate(-12px,-12px)}
+.radius{transform:scale(.6)}
+.rc-map.in .pin,.rc-map.in .tag,.rc-map.in .radius,:global(.no-js) .rc-map .pin,:global(.no-js) .rc-map .tag,:global(.no-js) .radius{opacity:1}
+.rc-map.in .pin,:global(.no-js) .rc-map .pin{transform:rotate(-45deg)}
+.rc-map.in .radius,:global(.no-js) .radius{transform:none}
+.you .pin,.you .tag,.you .radius{transition-delay:calc(var(--i)*120ms + 200ms)}
+.rc-map.in .ping{animation:ping 2.4s var(--ease-out-quart) 1s infinite}
+.rc-map.in .ping.late{animation-delay:2.2s}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+
+@media(max-width:899px){
+  .roads{-webkit-mask-image:linear-gradient(#000 0,transparent 30%,transparent 80%,#000);mask-image:linear-gradient(#000 0,transparent 30%,transparent 80%,#000)}
+  .p3,.radius,.tag{display:none}
+  .p1{--x:12%!important;--y:60px!important}
+  .p2{--x:88%!important;--y:52px!important}
+  .you{--x:78%!important;--y:96%!important}
+  .rcta{padding-bottom:calc(var(--space-9) + 24px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .rc-map .pin,.rc-map .tag,.radius{transition:none}
+  .rc-map.in .ping{animation:none}
+}
+</style>

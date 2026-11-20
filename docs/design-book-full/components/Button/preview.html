@@ -1,0 +1,39 @@
+<!-- @dsCard group="Actions" height=200 subtitle="Primary, secondary, text link" -->
+<!doctype html><html data-theme="forest"><head><link rel="stylesheet" href="../../tokens.css"><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-display);-webkit-font-smoothing:antialiased;padding:28px}
+.acc{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var(--accent-text);font-size:1.04em;letter-spacing:-.01em}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent-text)}
+.replay{position:absolute;top:12px;right:12px;font:500 12px var(--font-display);background:var(--bg-raised);color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer}
+.replay:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{--h:52px;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 8px 0 24px;border-radius:999px;font:600 16px/1 var(--font-display);letter-spacing:-.005em;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background var(--dur-fast) var(--ease-out-quart),box-shadow var(--dur-fast) var(--ease-out-quart),border-color var(--dur-fast) var(--ease-out-quart),transform var(--dur-instant) var(--ease-out-quart)}
+.btn:active{transform:scale(.98)}
+.primary{background:var(--accent);color:var(--on-accent)}
+.primary:hover{background:var(--accent-hover);box-shadow:var(--shadow-glow)}
+.ic{position:relative;width:36px;height:36px;border-radius:50%;background:var(--on-accent);color:var(--accent);overflow:hidden;display:grid;place-items:center}
+.ic svg{position:absolute;transition:transform var(--dur-base) var(--ease-out-expo)}
+.ic svg+svg{transform:translate(-150%,150%)}
+.btn:hover .ic svg:first-child{transform:translate(150%,-150%)}
+.btn:hover .ic svg+svg{transform:none}
+.secondary{background:transparent;color:var(--text);border-color:var(--border-strong);padding:0 24px}
+.secondary:hover{border-color:var(--accent);background:var(--bg-raised)}
+.link{color:var(--accent-text);font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:background-size var(--dur-base) var(--ease-out-expo)}
+.link:hover{background-size:100% 1px}
+.cream{margin-top:24px;padding:24px;border-radius:24px}
+</style></head><body>
+<div class="row">
+ <a class="btn primary" href="#">Get your free map pack audit<span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+ <a class="btn secondary" href="#">See how towing SEO works</a>
+ <a class="link" href="#">Read the towing SEO guide</a>
+</div>
+<div class="cream row" data-theme="cream" style="background:var(--bg)">
+ <a class="btn primary" href="#">Get your free map pack audit<span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+ <a class="btn secondary" href="#">See pricing</a>
+</div>
+</body></html>

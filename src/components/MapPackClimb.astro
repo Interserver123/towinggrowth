@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+const rows = [
+  { n: 'Competitor Towing A', s: '4.7 ★ · Open 24 hours', from: 0, to: 1, vals: [1, 2] },
+  { n: 'Competitor Towing B', s: '4.5 ★ · Open 24 hours', from: 1, to: 2, vals: [2, 3] },
+  { n: 'Competitor Towing C', s: '4.4 ★ · Closes 6 PM', from: 2, to: 3, vals: [3, 4] },
+  { n: 'Your Towing Co.', s: 'Illustration only', from: 3, to: 0, vals: [7, 6, 5, 4, 3, 2, 1], you: true },
+];
+---
+<figure class="mp" data-mp role="img" aria-label="Illustration: a towing company climbing from position 7 to position 1 in the Google Maps pack for towing near me.">
+  <span class="mp-tag">Illustration</span>
+  <div class="mp-search" aria-hidden="true"><Icon name="search" />towing near me</div>
+  <div class="mp-map" aria-hidden="true">
+    <svg class="grid" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice"><path d="M0 30h400M0 70h400M0 100h400M50 0v120M130 0v120M210 0v120M300 0v120M360 0v120M0 10l400 60" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+    <Icon name="pin" class="mp-pin" />
+  </div>
+  <div class="mp-list" aria-hidden="true">
+    {rows.map((r) => (
+      <div class={`mp-row${r.you ? ' you' : ''}`} style={`--from:${r.from};--to:${r.to};--n:${r.vals.length - 1}`}>
+        <span class="rk"><i><span class="st">{r.vals.map((v) => <b>{v}</b>)}</span></i></span>
+        <div><b>{r.n}</b><small>{r.s}</small></div>
+      </div>
+    ))}
+  </div>
+</figure>

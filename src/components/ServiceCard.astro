@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+const { title, href, icon, tag, featured = false, addon = false } = Astro.props;
+---
+<article class={`card${featured ? ' feat' : ''}${addon ? ' addon' : ''}`} data-reveal>
+  <span class="ico"><Icon name={icon} /></span>
+  {tag && <span class="tag">{tag}</span>}
+  <h3 class={featured ? 'display-l' : 'h3'} style={featured ? 'font-size:clamp(32px,4vw,48px)' : ''}><a class="stretch" href={href}>{title}</a></h3>
+  <slot />
+</article>

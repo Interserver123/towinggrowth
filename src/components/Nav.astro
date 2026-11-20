@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+const services = [
+  ['Google Ads for towing', '/towing-google-ads/'],
+  ['Local Services Ads', '/local-services-ads-for-towing/'],
+  ['Towing website design', '/towing-website-design/'],
+  ['Review management', '/towing-review-management/'],
+];
+---
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="/" aria-label="TowingGrowth home"><img src="/brand/svg/horizontal/tg-logo-horizontal-on-dark.svg" width="137" height="32" alt="TowingGrowth" /></a>
+    <nav aria-label="Main">
+      <ul class="links">
+        <li><a href="/#how-it-works">Towing SEO</a></li>
+        <li><a href="/google-business-profile-for-towing/">Google Business Profile</a></li>
+        <li class="dd">
+          <details>
+            <summary>Services <Icon name="chevron" class="chev" /></summary>
+            <div class="dd-menu">{services.map(([t, h]) => <a href={h}>{t}</a>)}</div>
+          </details>
+        </li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <Button href="/free-audit/" class="nav-cta">Free map pack audit</Button>
+    <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><Icon name="menu" /></button>
+  </div>
+</header>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="sheet-top">
+    <a class="logo" href="/" aria-label="TowingGrowth home"><img src="/brand/svg/horizontal/tg-logo-horizontal-on-dark.svg" width="137" height="32" alt="TowingGrowth" /></a>
+    <button class="menu-btn" id="menu-close" aria-label="Close menu"><Icon name="close" /></button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="/#how-it-works">Towing SEO</a>
+    <a href="/google-business-profile-for-towing/">Google Business Profile</a>
+    {services.map(([t, h]) => <a class="sub" href={h}>{t}</a>)}
+    <a href="/about/">About</a>
+    <a href="/blog/">Blog</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <Button href="/free-audit/">Free map pack audit</Button>
+</div>

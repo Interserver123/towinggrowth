@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+
+const title = 'Audit Request Received | TowingGrowth';
+const description = 'Your free towing SEO audit request is in. Here is what happens next.';
+---
+<Base {title} {description} noindex mcta={false}>
+  <div class="hero-wrap">
+    <section class="panel grain guides thx" data-theme="forest" aria-labelledby="h-thx">
+      <div class="wrap">
+        <span class="eyebrow">Request received</span>
+        <h1 id="h-thx" class="display-l">
+          <span class="line"><span style="--l:0">Got it. Your audit</span></span>
+          <span class="line"><span style="--l:1">is <span class="acc">on the way.</span></span></span>
+        </h1>
+        <h2 class="h4">What happens next</h2>
+        <ul class="next">
+          <li><Icon name="search" /><span>We check your map pack positions and Google Business Profile across your service area.</span></li>
+          <li><Icon name="star" /><span>We compare your reviews, citations and website with the top 3 in your city.</span></li>
+          <li><Icon name="route" /><span>You get your audit and fix list by email within [CONFIRM TURNAROUND].</span></li>
+        </ul>
+        <p class="links">While you wait: <a class="ulink" href="/">how our towing SEO works</a> · <a class="ulink" href="/blog/">read the blog</a></p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+.thx{padding-block:calc(var(--space-9) + 40px) var(--space-9);min-height:min(80svh,760px)}
+.thx .wrap{position:relative;z-index:2;display:grid;gap:var(--space-5);justify-items:start;max-width:860px}
+.thx h2{margin-top:var(--space-4)}
+.next{display:grid;gap:var(--space-3)}
+.next li{display:flex;gap:var(--space-4);align-items:flex-start;font-size:18px}
+.next :global(svg){width:22px;height:22px;flex:none;color:var(--gold-400);margin-top:4px}
+.links{color:var(--text-muted)}
+</style>
