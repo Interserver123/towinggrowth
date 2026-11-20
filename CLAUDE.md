@@ -60,8 +60,9 @@
 | /local-services-ads-for-towing/ | towing LSA | Add-on |
 | /towing-website-design/ | towing website design | Add-on |
 | /towing-review-management/ | reviews for towing companies | Add-on |
+| /case-studies/ | towing company case studies (real results) | Proof: Hawk Towing case + anonymized, watermarked client results |
 | /about/ · /contact/ · /blog/ | — | Trust + support |
-- There is NO separate towing SEO page (old URL 301s to / via public/_redirects). Only the home page targets "towing SEO"; no other page may target it. Nav "Towing SEO" → /#how-it-works.
+- There is NO separate towing SEO page (old URL 301s to / via public/_redirects). Only the home page targets "towing SEO"; no other page may target it. Nav order: Home, Services ▾ (mega menu: Towing SEO → /#how-it-works, GBP, then add-ons), Case studies, About, Blog, Contact + "Free map pack audit" CTA.
 - Blog: topical-authority posts for towing owners (GBP, map pack, keywords, reviews, calls). Each post links to the relevant service page and /free-audit/.
 - Check keywords against real data (GSC, Ahrefs, Semrush) before final copy. Never quote search volumes from memory.
 

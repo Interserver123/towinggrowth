@@ -14,25 +14,25 @@ const SITE = 'https://towinggrowth.com/';
 const URL_ = `${SITE}towing-google-ads/`;
 
 const cases = [
-  ['pin', 'New business or new city', "You have no reviews and no rankings yet, so the map pack is out of reach for now. Ads put your number in front of drivers in your service area while the profile and website get built."],
-  ['truck', 'Slow season or spare capacity', 'Trucks and drivers sit idle after a mild winter or a quiet month. Ads aimed at the job types you want, in the hours you want, can fill that gap without a long-term commitment.'],
-  ['chart-up', 'Covering the months while SEO builds', "Map pack and website rankings take time to build. Ads cover that stretch, and the calls they bring show you which services and areas turn into real jobs."],
+  ['pin', 'New business or new city', "No reviews or rankings yet, so the map pack is out of reach. Ads put your number in front of local drivers while the profile and website get built."],
+  ['truck', 'Slow season or spare capacity', 'Trucks and drivers sit idle after a quiet month. Ads aimed at the job types and hours you want can fill that gap without a long commitment.'],
+  ['chart-up', 'Covering the months while SEO builds', "Rankings take time. Ads cover that stretch, and their calls show which services and areas turn into real jobs."],
 ];
 
 const waste = [
-  ['search', 'Clicks from job seekers', 'Searches like "tow truck driver jobs" look close to yours. Without negative keywords, you pay for people who want a paycheck, not a tow.', 'We block job, hiring and training terms before launch, then keep checking the search terms report.'],
-  ['tag', 'Buyers, not stranded drivers', '"Tow truck for sale" and "used wrecker" are shoppers. They click, they never call, and the click still costs you.', 'Equipment, parts and rental searches go on the negative list from day one.'],
-  ['globe', 'Hobby and research searches', 'Terms like "towing capacity" and "how to tow a trailer" come from people who own a truck and have a question, not a breakdown.', 'We build keyword groups around urgent job types and filter out the how-to crowd.'],
-  ['route', 'A radius wider than your trucks', 'Targeting "people interested in" your city can show ads to someone two counties away, and the call is one you cannot serve.', 'We target people physically in your real service radius, not people who just searched about it.'],
-  ['clock', 'Ads running when nobody answers', 'An ad that rings an empty office at 3 a.m. pays for the click and loses the call to the next number the driver tries.', 'The ad schedule follows your dispatch hours, or routes after-hours calls to wherever someone actually picks up.'],
-  ['phone', 'No call tracking', 'If you cannot tell which calls came from ads, you cannot tell what ads are worth, and every report turns into a guess.', 'Every campaign gets call tracking, and we review the calls themselves, not just the count.'],
+  ['search', 'Clicks from job seekers', 'Searches like "tow truck driver jobs" look close to yours. Without negative keywords, you pay for people who want a paycheck, not a tow.', 'We block job, hiring and training terms before launch, then keep checking the search terms report.', 'tow truck driver jobs'],
+  ['tag', 'Buyers, not stranded drivers', '"Tow truck for sale" and "used wrecker" are shoppers. They click, they never call, and the click still costs you.', 'Equipment, parts and rental searches go on the negative list from day one.', 'tow truck for sale'],
+  ['globe', 'Hobby and research searches', 'Terms like "towing capacity" and "how to tow a trailer" come from people who own a truck and have a question, not a breakdown.', 'We build keyword groups around urgent job types and filter out the how-to crowd.', 'towing capacity'],
+  ['route', 'A radius wider than your trucks', 'Targeting "people interested in" your city can show ads to someone two counties away, and the call is one you cannot serve.', 'We target people physically in your real service radius, not people who just searched about it.', 'presence or interest: 2 counties away'],
+  ['clock', 'Ads running when nobody answers', 'An ad that rings an empty office at 3 a.m. pays for the click and loses the call to the next number.', 'The ad schedule follows your dispatch hours, or routes after-hours calls to wherever someone actually picks up.', '3:12 AM · rings out'],
+  ['phone', 'No call tracking', 'If you cannot tell which calls came from ads, you cannot tell what ads are worth, and every report turns into a guess.', 'Every campaign gets call tracking, and we review the calls themselves.', 'which calls came from ads?'],
 ];
 
 const steps = [
   ['01', 'Service-radius geo targeting', 'We draw your targeting around where your trucks really go, and we set it to people located there, not the wider "presence or interest" option that can show ads to people who only searched about your area.'],
   ['02', 'Call-focused campaigns and call assets', 'Towing is a call business, so campaigns are built to produce phone calls. Call assets and click-to-call put your number in the ad, and your 24/7 line shows up front. The landing page, if used, has one job: a tap to call.'],
-  ['03', 'Keyword groups by job type', 'We split keywords into light-duty towing, heavy-duty towing, roadside assistance, lockouts and winch-outs [CONFIRM SERVICES]. Each job type gets its own ads, so a driver searching for a lockout does not see a message about semi recovery.'],
-  ['04', 'A negative keyword list built for towing', 'We start with a list that cuts job seekers, buyers, parts, rentals and how-to searches. Then we read the actual search terms each week and add to it. This is where most towing ad budgets are saved or lost.'],
+  ['03', 'Keyword groups by job type', 'We split keywords into light-duty towing, heavy-duty towing, roadside assistance, lockouts and winch-outs [CONFIRM SERVICES]. Each job type gets its own ads, so a lockout search never sees semi-recovery copy.'],
+  ['04', 'A negative keyword list built for towing', 'We start with a list that cuts job seekers, buyers, parts, rentals and how-to searches, then add to it from the actual search terms each week. This is where most towing ad budgets are saved or lost.'],
   ['05', 'Ad schedule matched to dispatch hours', 'We run ads when someone can answer. If you dispatch around the clock, the schedule says so. If nights are covered by an answering service or a single driver, we set bids and hours to match what you can actually handle.'],
   ['06', 'Call tracking and call quality review', 'Every call is tracked back to the campaign and keyword group. We listen for missed calls, wrong-area calls and unanswered rings, so you can fix the problem on your side instead of paying for it again.'],
   ['07', 'Weekly optimization, monthly report in calls', 'Each week we trim wasted searches and adjust bids and schedules. Each month you get a short, plain report: calls, cost per call and what we changed. No click counts for their own sake.'],
@@ -61,7 +61,7 @@ const included = [
 const never = [
   ['No lock-in to our ad account', 'You own your Google Ads account. We work inside it as a manager. If we part ways, the campaigns, history and data stay with you.'],
   ['No hidden markup on ad spend [CONFIRM]', 'Your ad budget goes to Google. Our fee is a separate, stated number, so you can see what you pay for clicks and what you pay for management.'],
-  ['No vanity click reports', 'Clicks and impressions do not pay for fuel. We report calls, cost per call and what we changed, and we say so when something is not working.'],
+  ['No vanity click reports', 'Clicks do not pay for fuel. We report calls, cost per call and what we changed, and say so when something is not working.'],
 ];
 
 const results = [
@@ -76,7 +76,7 @@ const faqs = [
   ['Google Ads or Local Services Ads: which first?', 'It depends on whether you qualify for Local Services Ads and whether you want pay-per-lead or pay-per-click. Some owners run both. If you pass Google\'s screening, LSAs can be a strong first move. Google Ads gives more control over keywords and job types. The audit shows which fits your market.'],
   ['Who owns the ad account?', 'You do. We set up or take over the account under your Google login or as a manager on it, and your card is billed by Google directly. If we ever stop working together, the account, campaigns and history stay yours. We never hold your ad account hostage.'],
   ['How do you stop wasted clicks and invalid clicks?', "Waste from the wrong searches is stopped with negative keywords, tight geo targeting and an ad schedule. Invalid clicks are filtered by Google, and we monitor and ask for credits where they apply. No one can remove every bad click, but we cut the avoidable ones every week."],
-  ['Should I stop ads once SEO works?', "Not always, and not on a fixed date. As your map pack and website rankings build, we look at how many calls come from each source and what each call costs. Many owners lower ad spend, or keep ads for hard-to-rank cities and busy seasons. We recommend based on your calls, not ours."],
+  ['Should I stop ads once SEO works?', "Not always, and not on a fixed date. As your map pack and website rankings build, we look at how many calls come from each source and what each call costs. Many owners lower ad spend, or keep ads for hard-to-rank cities and busy seasons. "],
 ];
 
 const schema = {
@@ -111,6 +111,7 @@ const schema = {
           <div class="s-meta"><span class="s-open"><i></i>Open 24 hours</span><span><Icon name="pin" />Serving Your City</span></div>
           <span class="s-call"><Icon name="phone" />Call now<i class="s-ring"></i></span>
         </div>
+        <div class="s-in"><span class="s-pulse"><Icon name="phone" /></span><div><b>Incoming call</b><small>From your ad · 2:07 AM</small></div></div>
         <div class="s-org"><small>competitor.com</small><b>Towing Service</b><i></i><i class="sh"></i></div>
         <div class="s-org"><small>another-tow.com</small><b>Tow Truck Near You</b><i></i><i class="sh"></i></div>
       </div>
@@ -125,10 +126,27 @@ const schema = {
         <h2 id="h-when" class="h2">When Google Ads make sense for a towing company</h2>
         <p class="body-l answer">Google Ads make sense for a towing company when you need calls before rankings exist: a new business, a new city, a slow season, or the months while your map pack position builds. Ads buy calls today and stop when the budget stops, so we treat them as a short-term add-on to towing SEO, not a replacement.</p>
       </div>
-      <div class="tiles t3">
-        {cases.map(([icon, h, p], i) => (
-          <article class="tile" data-reveal style={`--i:${i}`}><span class="ico"><Icon name={icon} /></span><h3 class="h4">{h}</h3><p>{p}</p></article>
-        ))}
+      <div class="when-grid">
+        <div class="tiles">
+          {cases.map(([icon, h, p], i) => (
+            <article class="tile" data-reveal style={`--i:${i}`}><span class="ico"><Icon name={icon} /></span><h3 class="h4">{h}</h3><p>{p}</p></article>
+          ))}
+        </div>
+        <figure class="curve" data-reveal style="--i:1">
+          <svg viewBox="0 0 400 240" role="img" aria-label="Illustration: ads bring calls quickly and level off, while towing SEO starts slowly and keeps rising. Ads cover the early gap.">
+            <path class="gap" d="M30 190 L30 130 L110 100 C170 96 190 100 215 104 C190 150 120 180 30 190Z" />
+            <path class="axis" d="M30 20v190h350" />
+            <path class="ln ads" pathLength="1" d="M30 190 L30 130 L110 100 L370 96" />
+            <path class="ln seo" pathLength="1" d="M30 190 C140 188 220 150 370 32" />
+            <circle class="dot" cx="30" cy="130" r="5" /><circle class="dot s" cx="370" cy="32" r="5" />
+            <text x="40" y="228" class="t">Time →</text>
+            <text x="36" y="14" class="t">Calls</text>
+            <text x="250" y="86" class="t a">Ads: fast, rented</text>
+            <text x="250" y="52" class="t g">Towing SEO: slower, yours</text>
+            <text x="64" y="168" class="t b">Ads cover the gap</text>
+          </svg>
+          <figcaption class="small">Illustration of the idea, not real data.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -140,12 +158,13 @@ const schema = {
         <h2 id="h-fail" class="h2">Why most towing ads <span class="acc">waste spend</span></h2>
       </div>
       <div class="wgrid">
-        {waste.map(([icon, h, a, b], i) => (
+        {waste.map(([icon, h, a, b, term], i) => (
           <article class="bcard" data-reveal data-glow style={`--i:${i % 3}`}>
             <span class="ico pico"><Icon name={icon} /></span>
             <h3 class="h4">{h}</h3>
             <p>{a}</p>
             <p>{b}</p>
+            <span class="leak" aria-hidden="true"><s>{term}</s><em>{i < 3 ? 'Blocked' : i === 3 ? 'Fixed' : i === 4 ? 'Scheduled' : 'Tracked'}</em></span>
           </article>
         ))}
       </div>
@@ -306,12 +325,49 @@ const schema = {
 .s-org i.sh{width:65%}
 .ad-fig figcaption{text-align:center}
 
+/* ads vs seo curve */
+.when-grid{display:grid;gap:var(--space-5);align-items:stretch}
+@media(min-width:1024px){.when-grid{grid-template-columns:6fr 6fr;gap:var(--space-7)}}
+.when-grid .tiles{grid-template-columns:1fr}
+.curve{display:grid;gap:var(--space-3);align-content:center;padding:var(--space-6);border-radius:var(--radius-lg);background:var(--forest-900);color:var(--cream-50);border:1px solid var(--border-strong)}
+.curve svg{width:100%;height:auto;display:block}
+.curve .axis{fill:none;stroke:var(--sage-500);stroke-width:1.5}
+.curve .ln{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease-out-expo)}
+.curve .ads{stroke:var(--cream-50)}
+.curve .seo{stroke:var(--gold-400);transition-delay:.5s}
+.curve.in .ln{stroke-dashoffset:0}
+.curve .gap{fill:rgba(229,205,130,.14);opacity:0;transition:opacity var(--dur-slow) 1.6s}
+.curve.in .gap{opacity:1}
+.curve .dot{fill:var(--cream-50);opacity:0;transition:opacity var(--dur-base) 1.4s}
+.curve .dot.s{fill:var(--gold-400);transition-delay:2s}
+.curve.in .dot{opacity:1}
+.curve .t{font-size:12px;fill:var(--sage-300);font-family:inherit}
+.curve .t.a{fill:var(--cream-50);font-weight:600}.curve .t.g{fill:var(--gold-400);font-weight:600}.curve .t.b{fill:var(--gold-400)}
+.curve figcaption{color:var(--sage-300);text-align:center}
+:global(.no-js) .curve .ln{stroke-dashoffset:0}:global(.no-js) .curve .gap,:global(.no-js) .curve .dot{opacity:1}
+
+/* hero: incoming call chip */
+.s-in{display:flex;gap:12px;align-items:center;justify-self:end;margin-top:-4px;padding:10px 16px 10px 10px;border-radius:var(--radius-pill);background:var(--cream-50);color:var(--forest-900);box-shadow:var(--shadow-card);animation:sin .7s var(--ease-snap) 2.2s both}
+.s-in b{display:block;font-size:13px}.s-in small{font-size:11px;color:var(--forest-700)}
+.s-pulse{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--forest-900);color:var(--gold-400);animation:spin 1.4s ease-in-out 2.9s 3}
+.s-pulse :global(svg){width:16px;height:16px}
+@keyframes sin{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@keyframes spin{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
+.s-ad{animation:sad .8s var(--ease-out-expo) .5s both}
+@keyframes sad{from{opacity:0;transform:translateY(-12px)}}
+.s-bar span{display:inline-block;white-space:nowrap;overflow:hidden;clip-path:inset(0 100% 0 0);animation:styp 1s steps(17,end) .2s forwards}
+@keyframes styp{to{clip-path:inset(0)}}
+
 /* waste cards */
 .wgrid{display:grid;gap:var(--space-4)}
 @media(min-width:640px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .wgrid .bcard{gap:var(--space-3)}
 .pico{color:var(--gold-400);margin-bottom:var(--space-2)}
+.leak{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:var(--space-3);border-top:1px dashed var(--border-strong)}
+.leak s{font-size:13px;color:#ffb4a8;text-decoration-thickness:1.5px;padding:4px 10px;border-radius:var(--radius-pill);background:rgba(255,180,168,.1)}
+.leak em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950);transform:rotate(-3deg);transition:transform var(--dur-slow) var(--ease-snap)}
+.bcard:hover .leak em{transform:rotate(2deg) scale(1.08)}
 
 /* 7 sticky steps */
 .gsteps :global(.step:nth-child(5)){top:170px}
@@ -336,5 +392,5 @@ const schema = {
 .rel{display:grid;gap:var(--space-4)}
 @media(min-width:900px){.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-@media(prefers-reduced-motion:reduce){.s-open i{animation:none}.s-ring{display:none}}
+@media(prefers-reduced-motion:reduce){.s-open i,.s-in,.s-pulse,.s-ad{animation:none}.s-bar span{animation:none;clip-path:none}.s-ring{display:none}.curve .ln{transition:none;stroke-dashoffset:0}.curve .gap,.curve .dot{transition:none;opacity:1}}
 </style>

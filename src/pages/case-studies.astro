@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Results from '../components/Results.astro';
+import ClientCase from '../components/ClientCase.astro';
+import RankCta from '../components/RankCta.astro';
+
+const title = 'Towing Company Case Studies: Real Results | TowingGrowth';
+const description = 'Two real case studies: Hawk Towing ranks #1 for 9 Beaumont searches, and a private client grew phone calls 69.6%. See the screenshots.';
+const SITE = 'https://towinggrowth.com/';
+const URL_ = `${SITE}case-studies/`;
+
+const pages = [
+  { url: 'hawktowingandauto.com', label: 'Home page', focus: 'Towing and wrecker service in Beaumont', kws: ['towing service', 'beaumont towing service', 'wrecker service beaumont tx', 'towing services in beaumont tx'] },
+  { url: 'hawktowingandauto.com/motorcycle-towing', label: 'Motorcycle towing page', focus: 'One service, one page', kws: ['motorcycle towing service'] },
+  { url: 'hawktowingandauto.com/cash-for-junk-cars', label: 'Cash for junk cars page', focus: 'A second revenue line', kws: ['cash for junk cars beaumont', 'cash for junk cars beaumont tx', 'junk cars for cash beaumont tx', 'sell your junk car for cash'] },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${SITE}#org` }, publisher: { '@id': `${SITE}#org` } },
+  ],
+};
+---
+<Base {title} {description} {schema}>
+
+  <PageHero crumb="Case studies" labelledby="h-hero">
+    <span class="eyebrow">Case studies</span>
+    <h1 id="h-hero" class="display-l">
+      <span class="line"><span style="--l:0">Real results for</span></span>
+      <span class="line"><span style="--l:1"><span class="acc">towing companies</span></span></span>
+    </h1>
+    <p class="body-l muted">Screenshots, not promises. Here is what <a class="ulink" href="/">towing SEO</a> looks like when it works: real rankings, real clicks from Google, straight from the client's own accounts.</p>
+    <div class="hero-ctas">
+      <Button href="#hawk">See the Hawk Towing results</Button>
+      <a class="tlink" href="/free-audit/">Get your free map pack audit</a>
+    </div>
+    <ul class="jump">
+      <li><a href="#hawk"><b>01</b>Hawk Towing &amp; Auto · Beaumont, TX</a></li>
+      <li><a href="#client-b"><b>02</b>Canadian client · name private</a></li>
+    </ul>
+    <div slot="aside" class="h-proof" data-reveal>
+      <p class="hp-l"><Icon name="truck" />Hawk Towing &amp; Auto · Beaumont, TX</p>
+      <div class="hp-stats">
+        <div><b>9</b><span>keywords at #1 organic</span></div>
+        <div><b>6×</b><span>clicks from Google</span></div>
+        <div><b>5×</b><span>search impressions</span></div>
+      </div>
+      <p class="hp-src small">Google Search Console, last 3 months vs previous 3 months · Nov 2026</p>
+    </div>
+  </PageHero>
+
+  <section id="hawk" class="sec" data-theme="cream" aria-labelledby="h-hawk">
+    <div class="wrap">
+      <div class="hawk-top">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow">Case study 1</span>
+          <h2 id="h-hawk" class="h2">Hawk Towing &amp; Auto, <span class="acc">Beaumont</span> TX</h2>
+          <p class="body-l muted">A local towing and junk-car company in Beaumont. Today their pages rank first on Google for the searches that bring them work, without paying per click.</p>
+        </div>
+        <dl class="snap" data-reveal style="--i:1">
+          <div><dt>Client</dt><dd>Hawk Towing &amp; Auto</dd></div>
+          <div><dt>Market</dt><dd>Beaumont, Texas</dd></div>
+          <div><dt>Services</dt><dd>Towing, wrecker service, motorcycle towing, cash for junk cars</dd></div>
+          <div><dt>Website</dt><dd><a class="ulink" href="https://hawktowingandauto.com/" target="_blank" rel="noopener">hawktowingandauto.com<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+        </dl>
+      </div>
+
+      <div class="map-h" data-reveal>
+        <h3 class="h3">One page for each money service</h3>
+        <p class="muted">Every service that brings revenue has its own page, and each page owns its searches. This is the page-to-keyword map, with every position checked live on Google.</p>
+      </div>
+      <ol class="pmap">
+        {pages.map((p, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <div class="pm-bar"><i></i><i></i><i></i><span>{p.url}</span></div>
+            <div class="pm-body">
+              <span class="pm-n">0{i + 1}</span>
+              <h4 class="h4">{p.label}</h4>
+              <p class="small muted">{p.focus}</p>
+              <ul class="pm-kws">
+                {p.kws.map((k, j) => <li style={`--k:${j}`}><span><Icon name="search" />{k}</span><b>#1</b></li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="scope small" data-reveal>Start date and full scope of work: <span class="ph">[CONFIRM START DATE + SCOPE]</span></p>
+    </div>
+  </section>
+
+  <Results flush={false} caseLink={false} />
+
+  <ClientCase />
+
+  <RankCta>
+    <h2 id="h-cta" class="display-l">Your city could be the <span class="acc">next case study</span></h2>
+  </RankCta>
+</Base>
+
+<style>
+/* jump links */
+.jump{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.jump a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 6px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);text-decoration:none;font-size:14px;font-weight:600;transition:background var(--dur-fast),border-color var(--dur-fast)}
+.jump a:hover{background:var(--bg-raised);border-color:var(--gold-400)}
+.jump b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--gold-400);color:var(--forest-950)}
+
+/* hero proof card */
+.h-proof{display:grid;gap:var(--space-4);padding:var(--space-6);border-radius:var(--radius-xl);background:var(--forest-800);border:1px solid var(--border-strong);box-shadow:var(--shadow-glow)}
+.hp-l{display:flex;gap:10px;align-items:center;font-weight:600}
+.hp-l :global(svg){width:22px;height:22px;color:var(--gold-400)}
+.hp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+.hp-stats div{display:grid;gap:4px;padding:var(--space-4);border-radius:var(--radius-md);background:var(--forest-950);border:1px solid var(--border)}
+.hp-stats b{font-size:clamp(32px,4vw,48px);line-height:1;letter-spacing:-.04em;color:var(--gold-400)}
+.hp-stats span{font-size:13px;color:var(--sage-300);line-height:1.3}
+.hp-src{color:var(--sage-300)}
+
+/* hawk */
+.hawk-top{display:grid;gap:var(--space-7);align-items:end;margin-bottom:var(--space-9)}
+.hawk-top .sec-head{margin-bottom:0}
+@media(min-width:1024px){.hawk-top{grid-template-columns:6fr 5fr;gap:var(--space-9)}}
+.snap{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--border)}
+.snap div{background:var(--bg-raised);padding:var(--space-4) var(--space-5);display:grid;gap:4px}
+.snap div:nth-child(3),.snap div:nth-child(4){grid-column:1/-1}
+.snap dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
+.snap dd{margin:0;font-weight:600}
+.map-h{max-width:62ch;margin-bottom:var(--space-6)}
+.map-h p{margin-top:var(--space-2)}
+
+/* page map infographic */
+.pmap{display:grid;gap:var(--space-5);position:relative}
+@media(min-width:960px){.pmap{grid-template-columns:repeat(3,1fr)}
+  .pmap::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:2px;background:repeating-linear-gradient(90deg,var(--gold-800) 0 24px,transparent 24px 40px);z-index:0}}
+.pmap>li{position:relative;z-index:1;border-radius:var(--radius-lg);overflow:hidden;background:var(--forest-900);color:var(--cream-50);box-shadow:var(--shadow-card);display:grid;align-content:start;transition:transform var(--dur-base) var(--ease-out-quart)}
+.pmap>li:hover{transform:translateY(-4px)}
+.pm-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--forest-950);border-bottom:1px solid rgba(255,251,234,.12)}
+.pm-bar i{width:9px;height:9px;border-radius:50%;background:var(--forest-700)}
+.pm-bar i:first-child{background:var(--gold-400)}
+.pm-bar span{margin-left:8px;flex:1;min-width:0;font-size:12px;color:var(--sage-300);background:var(--forest-900);padding:4px 10px;border-radius:var(--radius-pill);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-body{display:grid;gap:var(--space-2);padding:var(--space-5) var(--space-5) var(--space-6)}
+.pm-n{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--gold-400)}
+.pm-body .muted{color:var(--sage-300)}
+.pm-kws{display:grid;gap:8px;margin-top:var(--space-3)}
+.pm-kws li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:10px 12px;border-radius:var(--radius-md);background:var(--forest-800);border:1px solid rgba(255,251,234,.1);font-size:14px;font-weight:500;opacity:0;transform:translateX(-10px);transition:opacity var(--dur-slow) var(--ease-out-expo),transform var(--dur-slow) var(--ease-out-expo);transition-delay:calc(var(--k)*90ms + .3s)}
+.pmap>li.in .pm-kws li,:global(.no-js) .pm-kws li{opacity:1;transform:none}
+.pm-kws span{display:flex;gap:8px;align-items:center;min-width:0}
+.pm-kws :global(svg){width:14px;height:14px;color:var(--gold-400);flex:none}
+.pm-kws b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--gold-400);color:var(--forest-950)}
+.scope{margin-top:var(--space-6);color:var(--text-muted)}
+@media(prefers-reduced-motion:reduce){.pm-kws li{opacity:1;transform:none;transition:none}}
+</style>

@@ -1,0 +1,110 @@
+---
+// Case study 2: one anonymized client told as a story (the work → the results). Real, watermarked screenshots.
+import { Image, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import { clientB } from '../data/client-b';
+const items = clientB.items;
+const full = await Promise.all(items.map((i) => getImage({ src: i.img, format: 'webp', width: i.img.width })));
+---
+<section id="client-b" class="sec cb" data-theme="forest" aria-labelledby="h-cb">
+  <div class="wrap">
+    <div class="cb-top">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Case study 2</span>
+        <h2 id="h-cb" class="h2">One client, from page score to <span class="acc">revenue</span></h2>
+        <p class="body-l muted">A client in Canada that asked to stay anonymous. Every number below comes from their own accounts: content, speed, traffic, phone calls and revenue. Each screenshot is watermarked to protect their name.</p>
+      </div>
+      <div class="cb-id" data-reveal style="--i:1">
+        <span class="cb-lock"><Icon name="shield" /></span>
+        <div><b>{clientB.label}</b><span>Four reports, one client account</span></div>
+      </div>
+    </div>
+
+    <ul class="cb-sum">
+      {clientB.summary.map(([v, l], i) => <li data-reveal style={`--i:${i}`}><b>{v}</b><span>{l}</span></li>)}
+    </ul>
+
+    <ol class="story">
+      {items.map((it, i) => (
+        <>
+          {(i === 0 || items[i - 1].phase !== it.phase) && <li class="phase" data-reveal><span>{it.phase}</span></li>}
+          <li class={`ch${i % 2 ? ' flip' : ''}`} id={`cb-${it.key}`} data-reveal>
+            <span class="ch-dot" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="ch-copy">
+              <span class="ch-tag">{it.tag}</span>
+              <h3 class="h3">{it.title}</h3>
+              <p class="muted">{it.body}</p>
+              <dl class="ch-stats">
+                {it.stats.map(([v, l, s]) => (<div><dt>{l}</dt><dd><b>{v}</b><span>{s}</span></dd></div>))}
+              </dl>
+              <p class="ch-src small"><Icon name="clock" />{it.source}</p>
+            </div>
+            <a class="ch-shot" href={full[i].src} target="_blank" rel="noopener">
+              <span class="fbar"><i></i><i></i><i></i><span>{it.tag} report</span></span>
+              <Image src={it.img} alt={it.alt} widths={[600, 900, 1300]} sizes="(min-width:1024px) 640px, 100vw" loading="lazy" />
+              <span class="zoom"><Icon name="search" />View full size</span>
+            </a>
+          </li>
+        </>
+      ))}
+    </ol>
+    <p class="cb-note small muted" data-reveal>Screenshots are from different reports in the same client account, so each card shows its own source and period. Numbers are shown exactly as reported, not added together.</p>
+  </div>
+</section>
+
+<style>
+.cb-top{display:grid;gap:var(--space-6);align-items:end;margin-bottom:var(--space-7)}
+.cb-top .sec-head{margin-bottom:0}
+@media(min-width:1024px){.cb-top{grid-template-columns:7fr 5fr;gap:var(--space-9)}}
+.cb-id{display:flex;gap:var(--space-4);align-items:center;padding:var(--space-5);border-radius:var(--radius-lg);background:var(--forest-800);border:1px dashed var(--border-strong)}
+.cb-lock{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--gold-400);color:var(--forest-950);flex:none}
+.cb-lock :global(svg){width:26px;height:26px}
+.cb-id b{display:block;font-size:18px}
+.cb-id span{display:block;font-size:14px;color:var(--text-muted)}
+
+.cb-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);margin-bottom:var(--space-9)}
+@media(min-width:900px){.cb-sum{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cb-sum li{display:grid;gap:6px;padding:var(--space-5);border-radius:var(--radius-lg);background:var(--forest-800);border:1px solid var(--border)}
+.cb-sum li:first-child{border-color:var(--gold-400);box-shadow:var(--shadow-glow)}
+.cb-sum b{font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:-.04em;color:var(--gold-400)}
+.cb-sum span{font-size:14px;color:var(--text-muted)}
+
+/* story spine */
+.story{position:relative;display:grid;gap:var(--space-8)}
+.story::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(to bottom,var(--gold-400) 0 24px,transparent 24px 40px);opacity:.6}
+@media(min-width:1024px){.story::before{left:50%;margin-left:-1px}}
+.phase{position:relative;z-index:1;display:flex;justify-content:flex-start;padding-left:0}
+@media(min-width:1024px){.phase{justify-content:center}}
+.phase span{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:8px 16px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950)}
+.ch{position:relative;display:grid;gap:var(--space-5);padding-left:56px;align-items:center;scroll-margin-top:110px}
+.ch-dot{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--forest-950);color:var(--gold-400);border:2px solid var(--gold-400);z-index:1}
+@media(min-width:1024px){
+  .ch{grid-template-columns:1fr 1fr;gap:var(--space-9);padding-left:0}
+  .ch-dot{left:50%;top:50%;margin:-20px 0 0 -20px}
+  .ch.flip .ch-copy{order:2}
+}
+.ch-copy{display:grid;gap:var(--space-4);justify-items:start}
+.ch-tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);color:var(--gold-400)}
+.ch-stats{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);width:100%}
+.ch-stats div{display:flex;flex-direction:column-reverse;gap:4px;padding:var(--space-4);border-radius:var(--radius-md);background:var(--forest-800);border:1px solid var(--border)}
+.ch-stats dt{font-size:13px;color:var(--text-muted)}
+.ch-stats dd{margin:0;display:grid;gap:2px}
+.ch-stats b{font-size:clamp(28px,3.2vw,40px);line-height:1;letter-spacing:-.03em;color:var(--gold-400)}
+.ch-stats span{font-size:12px;color:var(--text-muted)}
+.ch-src{display:flex;gap:8px;align-items:center;color:var(--text-muted)}
+.ch-src :global(svg){width:15px;height:15px}
+
+.ch-shot{position:relative;display:block;border-radius:var(--radius-lg);overflow:hidden;background:#fff;border:1px solid var(--border-strong);box-shadow:var(--shadow-card);text-decoration:none;transform:rotate(-1.2deg);transition:transform var(--dur-slow) var(--ease-out-expo),box-shadow var(--dur-base)}
+.flip .ch-shot{transform:rotate(1.2deg)}
+.ch.in .ch-shot{transform:none}
+.ch-shot:hover{box-shadow:var(--shadow-glow)}
+.ch-shot :global(img){display:block;width:100%;height:auto}
+.fbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--forest-950);border-bottom:1px solid var(--border)}
+.fbar i{width:9px;height:9px;border-radius:50%;background:var(--forest-700)}
+.fbar i:first-child{background:var(--gold-400)}
+.fbar span{margin-left:8px;font-size:11px;color:var(--sage-300);background:var(--forest-900);padding:3px 10px;border-radius:var(--radius-pill)}
+.zoom{position:absolute;left:12px;bottom:12px;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:6px 12px;border-radius:var(--radius-pill);background:var(--forest-950);color:var(--cream-50)}
+.zoom :global(svg){width:14px;height:14px;color:var(--gold-400)}
+.cb-note{margin-top:var(--space-8);max-width:70ch}
+@media(prefers-reduced-motion:reduce){.ch-shot,.flip .ch-shot{transform:none;transition:none}}
+</style>

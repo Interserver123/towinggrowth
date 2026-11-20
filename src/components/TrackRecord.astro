@@ -1,54 +1,19 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Icon from './Icon.astro';
-import localImg from '../assets/img/proof/organic-growth-local-service.png';
-import ecomImg from '../assets/img/proof/organic-revenue-ecommerce.png';
-import contentImg from '../assets/img/proof/content-score-towing-page.png';
-import speedImg from '../assets/img/proof/pagespeed-client-site.png';
-// Real client data, names withheld at the clients' request. Images watermarked.
-const items = [
-  {
-    img: localImg,
-    tag: 'Local service business',
-    title: 'More organic traffic, more phone calls',
-    period: 'Aug 2022 – Jul 2023 vs the year before · Google Analytics',
-    stats: [['+61.7%', 'organic users', '25,941 vs 16,042'], ['+69.6%', 'phone-call conversions', '2,929 vs 1,727']],
-    alt: 'Google Analytics organic traffic report for a local service business: users up 61.71% and phone-call goal completions up 69.60% year over year. Watermarked, client name private.',
-  },
-  {
-    img: ecomImg,
-    tag: 'Ecommerce brand',
-    title: 'Organic search at national scale',
-    period: '12-month organic report shown · Google Analytics',
-    stats: [['14.47M', 'organic users', '14.08M of them new'], ['$22.49M', 'organic revenue', '357,874 transactions']],
-    alt: 'Google Analytics organic traffic report for an ecommerce brand: 14,465,335 organic users and $22,492,870.78 organic revenue. Watermarked, client name private.',
-  },
-  {
-    id: 'proof-content',
-    img: contentImg,
-    tag: 'Towing client · Canada',
-    title: 'A towing page that out-scores the pages already ranking',
-    period: 'Surfer SEO content editor',
-    stats: [['72/100', 'content score', 'competitor average 62'], ['66', 'top-ranking page', 'ours scored 6 points higher']],
-    alt: 'Surfer SEO content editor for a towing page in Canada showing a content score of 72 out of 100, against a competitor average of 62 and a top score of 66. Page text blurred, watermarked, client name private.',
-  },
-  {
-    id: 'proof-speed',
-    img: speedImg,
-    tag: 'Technical SEO',
-    title: 'A client site built fast and clean',
-    period: 'Google PageSpeed Insights, desktop',
-    stats: [['99', 'performance', 'desktop test'], ['100', 'SEO, accessibility, best practices', 'all three at 100']],
-    alt: 'Google PageSpeed Insights desktop report for a client site: 99 performance, 100 accessibility, 100 best practices, 100 SEO. Watermarked, client name private.',
-  },
-];
+import { clientB } from '../data/client-b';
+const { head = true } = Astro.props;
+const T = head ? 'h4' : 'h3';
+// One client, name private. Order on the home page: results first, then the work.
+const order = ['calls', 'revenue', 'content', 'speed'];
+const items = order.map((k) => clientB.items.find((i) => i.key === k)!).map((i) => ({ ...i, id: i.key === 'content' ? 'proof-content' : i.key === 'speed' ? 'proof-speed' : undefined, period: i.source }));
 const full = await Promise.all(items.map((i) => getImage({ src: i.img, format: 'webp', width: i.img.width })));
 ---
 <div class="track" data-reveal>
-  <div class="tr-head">
-    <h3 class="h3">More proof from client work</h3>
-    <p class="muted">Traffic, calls, content and speed from other client accounts. Names are private at their request, so every screenshot is watermarked.</p>
-  </div>
+  {head && <div class="tr-head">
+    <h3 class="h3">Another client, four results</h3>
+    <p class="muted">Traffic, calls, revenue, content and speed, all from one client account. Their name stays private, so every screenshot is watermarked. <a class="ulink" href="/case-studies/#client-b">Read the full case study</a></p>
+  </div>}
   <div class="tr-grid">
     {items.map((it, i) => (
       <article class="tr-card" id={it.id} style={`--k:${i % 2}`}>
@@ -58,7 +23,7 @@ const full = await Promise.all(items.map((i) => getImage({ src: i.img, format: '
         </a>
         <div class="tr-body">
           <span class="tr-tag">{it.tag}</span>
-          <h4 class="h4">{it.title}</h4>
+          <T class="h4">{it.title}</T>
           <dl class="tr-stats">
             {it.stats.map(([v, l, s]) => (<div><dt>{l}</dt><dd><b>{v}</b><span>{s}</span></dd></div>))}
           </dl>

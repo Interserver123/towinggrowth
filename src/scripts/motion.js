@@ -44,6 +44,7 @@ addEventListener('scroll', () => {
 $('.dd details').forEach((dt) => {
   d.addEventListener('click', (e) => { if (!dt.contains(e.target)) dt.open = false; });
   dt.addEventListener('keydown', (e) => { if (e.key === 'Escape') { dt.open = false; dt.querySelector('summary').focus(); } });
+  dt.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { dt.open = false; }));
 });
 
 // Mobile menu

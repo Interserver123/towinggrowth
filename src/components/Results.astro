@@ -1,6 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import Button from './Button.astro';
+import { Image } from 'astro:assets';
+import gbpCalls from '../assets/img/portfolio/gbp-calls.webp';
+import geoGrid from '../assets/img/portfolio/geo-grid.webp';
+import gscDentist from '../assets/img/portfolio/gsc-dentist.webp';
+import gscClinic from '../assets/img/portfolio/gsc-dental-clinic.webp';
 import { Image, getImage } from 'astro:assets';
 import gscImg from '../assets/img/proof/gsc-performance.png';
 import sTowing from '../assets/img/proof/serp-towing-service.png';
@@ -13,6 +18,7 @@ import sMoto from '../assets/img/proof/serp-motorcycle-towing.png';
 import fr1 from '../assets/img/proof/fatrank-cash-junk-cars.jpg';
 import fr2 from '../assets/img/proof/fatrank-cash-junk-cars-tx.jpg';
 import fr3 from '../assets/img/proof/fatrank-towing-services.jpg';
+const { flush = true, caseLink = true } = Astro.props;
 // Real data: Hawk Towing & Auto (Beaumont, TX). Source: Google Search Console + live Google checks, Nov 2026.
 const stats = [
   { v: '204', label: 'Clicks from Google', from: 'Up from 34 the previous 3 months', tag: '6× clicks', icon: 'arrow-up-right' },
@@ -48,7 +54,7 @@ const checks = [
   { img: fr3, k: 'towing services in beaumont tx' },
 ];
 ---
-<section id="results" class="sec flush" data-theme="forest" aria-labelledby="h-res">
+<section id="results" class={flush ? 'sec flush' : 'sec'} data-theme="forest" aria-labelledby="h-res">
   <div class="wrap">
     <div class="res-head">
       <div class="sec-head" data-reveal>
@@ -132,8 +138,37 @@ const checks = [
       <p class="src small muted">Organic positions checked with live Google searches (SEOquake, FatRank) and Google Search Console, November 2026. KD = Semrush keyword difficulty. Organic results sit below the map pack, and local results vary by searcher location and change over time. Shared with the client's permission.</p>
     </div>
 
+
+    <div class="pf" id="portfolio" data-reveal>
+      <div class="sec-head">
+        <span class="eyebrow">Portfolio</span>
+        <h3 class="h2">More local SEO <span class="acc">results</span></h3>
+        <p class="body-l muted">Real screenshots from Google Business Profile, Search Console and a geo-grid rank tracker, from local clients of founder Ratul Roy. These aren't towing companies. They show the same map pack and profile work we do for towing. Client names are hidden.</p>
+      </div>
+      <div class="pf-grid">
+        <figure class="pf-a">
+          <Image src={gbpCalls} alt="Google Business Profile Performance screenshot: 461 calls from the profile, April to August 2024, up 205.3% on April to August 2023, reaching 207 calls in August 2024." widths={[600, 900, 1200]} sizes="(min-width:1024px) 700px, 100vw" loading="lazy" />
+          <figcaption><b>461 calls from Google Business Profile</b><span>Apr–Aug 2024, +205.3% vs the same months in 2023. Local service business.</span></figcaption>
+        </figure>
+        <figure class="pf-b">
+          <Image src={geoGrid} alt="Geo-grid rank map over a service area near Plano, Texas: every grid point ranks in positions 1 to 3, with a solid block of number 1 positions through the middle and south." widths={[400, 600, 800]} sizes="(min-width:1024px) 420px, 100vw" loading="lazy" />
+          <figcaption><b>Map pack grid: every point in the top 3</b><span>Geo-grid scan across a service area near Plano, TX. Home service business.</span></figcaption>
+        </figure>
+        <figure class="pf-c">
+          <Image src={gscDentist} alt="Google Search Console comparison for a local dentist: 6.62K clicks in the last 6 months against 2K in the previous 6 months, and 361K impressions against 146K." widths={[600, 900, 1200]} sizes="(min-width:1024px) 700px, 100vw" loading="lazy" />
+          <figcaption><b>Clicks from Google up from 2K to 6.62K</b><span>Last 6 months vs previous 6 months. Local dentist website.</span></figcaption>
+        </figure>
+        <figure class="pf-d">
+          <Image src={gscClinic} alt="Google Search Console, last 12 months, for a local dental clinic: 8.62K clicks and 507K impressions, with clicks climbing steeply through mid-2024." widths={[600, 900, 1024]} sizes="(min-width:1024px) 1100px, 100vw" loading="lazy" />
+          <figcaption><b>8.62K clicks and 507K impressions in 12 months</b><span>Search Console, July 2023 onward. Local dental clinic.</span></figcaption>
+        </figure>
+      </div>
+      <p class="src small muted">Screenshots supplied from Ratul Roy's own client work. Results vary by market and competition, and past results don't guarantee future ones.</p>
+    </div>
+
     <div class="r-cta" data-reveal>
       <p class="h4">Want to see where you stand in your city?</p>
+      {caseLink && <a class="tlink" href="/case-studies/">Read the full case study</a>}
       <Button href="/free-audit/">Get your free map pack audit</Button>
     </div>
   </div>
@@ -235,6 +270,22 @@ a.kw-rank:hover{box-shadow:var(--shadow-glow)}
 .kw.in .kw-rank,:global(.no-js) .kw-rank{transform:none}
 .src{max-width:none}
 .r-cta{margin-top:var(--space-7);display:flex;flex-wrap:wrap;gap:var(--space-5);align-items:center;justify-content:space-between;padding:var(--space-6);border-radius:var(--radius-lg);border:1px dashed var(--border-strong)}
+
+
+.pf{margin-top:var(--space-9);display:grid;gap:var(--space-6)}
+.pf .sec-head{margin-bottom:0}
+.pf-grid{display:grid;gap:var(--space-4)}
+.pf figure{margin:0;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--forest-800);overflow:hidden;display:grid;grid-template-rows:1fr auto}
+.pf figure :global(img){width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
+.pf figcaption{display:grid;gap:4px;padding:var(--space-4) var(--space-5)}
+.pf figcaption b{font-size:18px;letter-spacing:-.01em}
+.pf figcaption span{font-size:14px;color:var(--text-muted)}
+@media(min-width:900px){
+  .pf-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .pf-a,.pf-c{grid-column:span 7}
+  .pf-b{grid-column:span 5;grid-row:span 2}
+  .pf-d{grid-column:1/-1}
+}
 
 @media(prefers-reduced-motion:reduce){
   .bt i{transition:none;transform:scaleX(var(--w))}

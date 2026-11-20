@@ -1,47 +1,140 @@
 ---
 import Icon from './Icon.astro';
 import Button from './Button.astro';
-const services = [
-  ['Google Ads for towing', '/towing-google-ads/'],
-  ['Local Services Ads', '/local-services-ads-for-towing/'],
-  ['Towing website design', '/towing-website-design/'],
-  ['Review management', '/towing-review-management/'],
+const path = Astro.url.pathname;
+const core = [
+  { t: 'Towing SEO', d: 'Map pack + website rankings in one retainer', h: '/#how-it-works', i: 'chart-up', tag: 'Core' },
+  { t: 'Google Business Profile', d: 'Win the map pack for "towing near me"', h: '/google-business-profile-for-towing/', i: 'pin' },
 ];
+const addons = [
+  { t: 'Google Ads', d: '30-day quick win while SEO builds', h: '/towing-google-ads/', i: 'megaphone' },
+  { t: 'Local Services Ads', d: 'Pay per lead at the top of Google', h: '/local-services-ads-for-towing/', i: 'phone' },
+  { t: 'Website design', d: 'Fast sites built to rank and ring', h: '/towing-website-design/', i: 'globe' },
+  { t: 'Review management', d: 'More reviews after every job', h: '/towing-review-management/', i: 'star' },
+];
+const all = [...core, ...addons];
+const links = [
+  { t: 'Case studies', h: '/case-studies/' },
+  { t: 'About', h: '/about/' },
+  { t: 'Blog', h: '/blog/' },
+  { t: 'Contact', h: '/contact/' },
+];
+const cur = (h: string) => (path === h ? 'page' : undefined);
+const inServices = all.some((s) => s.h !== '/#how-it-works' && path === s.h);
 ---
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="logo" href="/" aria-label="TowingGrowth home"><img src="/brand/svg/horizontal/tg-logo-horizontal-on-dark.svg" width="137" height="32" alt="TowingGrowth" /></a>
     <nav aria-label="Main">
       <ul class="links">
-        <li><a href="/#how-it-works">Towing SEO</a></li>
-        <li><a href="/google-business-profile-for-towing/">Google Business Profile</a></li>
+        <li><a href="/" aria-current={cur('/')}>Home</a></li>
         <li class="dd">
           <details>
-            <summary>Services <Icon name="chevron" class="chev" /></summary>
-            <div class="dd-menu">{services.map(([t, h]) => <a href={h}>{t}</a>)}</div>
+            <summary class={inServices ? 'is-cur' : undefined}>Services <Icon name="chevron" class="chev" /></summary>
+            <div class="mega">
+              <div class="m-col">
+                <p class="m-l">Core</p>
+                {core.map((s) => (
+                  <a class={`m-item${s.tag ? ' feat' : ''}`} href={s.h} aria-current={cur(s.h)}>
+                    <span class="m-ico"><Icon name={s.i} /></span>
+                    <span class="m-txt"><b>{s.t}{s.tag && <em>{s.tag}</em>}</b><small>{s.d}</small></span>
+                  </a>
+                ))}
+              </div>
+              <div class="m-col">
+                <p class="m-l">Add-ons</p>
+                {addons.map((s) => (
+                  <a class="m-item" href={s.h} aria-current={cur(s.h)}>
+                    <span class="m-ico"><Icon name={s.i} /></span>
+                    <span class="m-txt"><b>{s.t}</b><small>{s.d}</small></span>
+                  </a>
+                ))}
+              </div>
+              <a class="m-proof" href="/case-studies/">
+                <span class="m-badge">#1</span>
+                <span><b>Case study: Hawk Towing, Beaumont TX</b><small>9 keywords at #1 organic, 6× clicks from Google</small></span>
+                <Icon name="arrow-up-right" />
+              </a>
+            </div>
           </details>
         </li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/blog/">Blog</a></li>
-        <li><a href="/contact/">Contact</a></li>
+        {links.map((l) => <li><a href={l.h} aria-current={cur(l.h)}>{l.t}</a></li>)}
       </ul>
     </nav>
     <Button href="/free-audit/" class="nav-cta">Free map pack audit</Button>
     <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><Icon name="menu" /></button>
   </div>
 </header>
+
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="sheet-top">
     <a class="logo" href="/" aria-label="TowingGrowth home"><img src="/brand/svg/horizontal/tg-logo-horizontal-on-dark.svg" width="137" height="32" alt="TowingGrowth" /></a>
     <button class="menu-btn" id="menu-close" aria-label="Close menu"><Icon name="close" /></button>
   </div>
-  <nav aria-label="Mobile">
-    <a href="/#how-it-works">Towing SEO</a>
-    <a href="/google-business-profile-for-towing/">Google Business Profile</a>
-    {services.map(([t, h]) => <a class="sub" href={h}>{t}</a>)}
-    <a href="/about/">About</a>
-    <a href="/blog/">Blog</a>
-    <a href="/contact/">Contact</a>
+  <nav aria-label="Mobile" class="s-nav">
+    <a class="s-big" href="/" aria-current={cur('/')} style="--s:0">Home</a>
+    <p class="s-l" style="--s:1">Services</p>
+    <div class="s-grid">
+      {all.map((s, i) => (
+        <a class={`s-svc${s.tag ? ' feat' : ''}`} href={s.h} aria-current={cur(s.h)} style={`--s:${i + 2}`}>
+          <span class="m-ico"><Icon name={s.i} /></span><b>{s.t}</b>
+        </a>
+      ))}
+    </div>
+    {links.map((l, i) => <a class="s-big" href={l.h} aria-current={cur(l.h)} style={`--s:${i + 8}`}>{l.t}</a>)}
   </nav>
-  <Button href="/free-audit/">Free map pack audit</Button>
+  <div class="s-foot">
+    <Button href="/free-audit/">Free map pack audit</Button>
+    <a class="s-mail" href="mailto:hello@towinggrowth.com">hello@towinggrowth.com</a>
+  </div>
 </div>
+
+<style>
+/* active page */
+.links a[aria-current='page'],.links summary.is-cur{background:rgba(229,205,130,.14);color:var(--gold-400)}
+.links details[open] summary{background:rgba(255,251,234,.1)}
+.links details[open] :global(.chev){transform:rotate(180deg)}
+.links :global(.chev){transition:transform var(--dur-base) var(--ease-out-expo)}
+
+/* mega menu */
+.nav-in{position:relative}
+.dd{position:static}
+.mega{position:absolute;top:calc(100% + 10px);left:50%;width:min(760px,calc(100vw - 24px));translate:-50% 0;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3) var(--space-5);padding:var(--space-5);border-radius:var(--radius-lg);background:var(--forest-900);border:1px solid var(--border-strong);box-shadow:var(--shadow-nav),0 30px 60px -20px rgba(0,0,0,.6);animation:megain var(--dur-base) var(--ease-out-expo)}
+@keyframes megain{from{opacity:0;transform:translateY(-8px)}}
+.m-col{display:grid;gap:4px;align-content:start}
+.m-l{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-300);padding:0 var(--space-3) var(--space-2)}
+.nav .links .m-item{display:grid;grid-template-columns:40px 1fr;gap:var(--space-3);align-items:center;min-height:0;padding:10px var(--space-3);border-radius:var(--radius-md);white-space:normal;transition:background var(--dur-fast),transform var(--dur-fast) var(--ease-out-quart)}
+.nav .links .m-item:hover{background:rgba(255,251,234,.07);transform:translateX(3px)}
+.nav .links .m-item.feat{background:rgba(229,205,130,.1);border:1px solid rgba(229,205,130,.35)}
+.m-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--forest-950);border:1px solid var(--border);color:var(--gold-400);flex:none}
+.m-ico :global(svg){width:20px;height:20px}
+.feat .m-ico{background:var(--gold-400);color:var(--forest-950);border-color:var(--gold-400)}
+.m-txt{display:grid;gap:2px}
+.m-txt b{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.m-txt em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950)}
+.m-txt small{font-size:13px;color:var(--sage-300);font-weight:400}
+.nav .links .m-proof{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-4);align-items:center;min-height:0;margin-top:var(--space-2);padding:var(--space-4);border-radius:var(--radius-md);background:var(--forest-950);border:1px dashed var(--border-strong);white-space:normal}
+.nav .links .m-proof:hover{border-style:solid;background:var(--forest-950)}
+.m-proof b{display:block;font-size:14px}
+.m-proof small{display:block;font-size:13px;color:var(--sage-300);font-weight:400}
+.m-proof :global(svg){width:18px;height:18px;color:var(--gold-400)}
+.m-badge{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--gold-400);color:var(--forest-950)}
+
+/* mobile sheet */
+.sheet.open{animation:sheetin var(--dur-slow) var(--ease-out-expo)}
+@keyframes sheetin{from{opacity:0;transform:translateY(-12px)}}
+.sheet .s-nav{display:grid;gap:0;margin-block:var(--space-4)}
+.sheet .s-nav a.s-big{font-size:30px;font-weight:600;letter-spacing:-.03em;min-height:60px}
+.s-nav a[aria-current='page']{color:var(--gold-400)}
+.s-l{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-300);padding-top:var(--space-5)}
+.s-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:var(--space-3) 0 var(--space-5);border-bottom:1px solid var(--border)}
+.sheet .s-nav a.s-svc{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:0;padding:var(--space-4);border:1px solid var(--border);border-radius:var(--radius-md);background:var(--forest-900);font-size:15px;letter-spacing:0}
+.sheet .s-nav a.s-svc.feat{border-color:var(--gold-400)}
+.s-svc b{font-weight:600}
+.sheet.open .s-nav>*,.sheet.open .s-grid>*{animation:itemin var(--dur-slow) var(--ease-out-expo) both;animation-delay:calc(var(--s,0)*40ms + 80ms)}
+@keyframes itemin{from{opacity:0;transform:translateY(12px)}}
+.s-foot{display:grid;gap:var(--space-4);margin-top:auto;padding-bottom:var(--space-4)}
+.s-foot :global(.btn){justify-content:space-between}
+.s-mail{color:var(--sage-300);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:reduce){.mega,.sheet.open,.sheet.open .s-nav>*,.sheet.open .s-grid>*{animation:none}}
+</style>
