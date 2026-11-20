@@ -5,6 +5,7 @@ import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import Results from '../components/Results.astro';
 import ClientCase from '../components/ClientCase.astro';
+import Portfolio from '../components/Portfolio.astro';
 import RankCta from '../components/RankCta.astro';
 
 const title = 'Towing Company Case Studies: Real Results | TowingGrowth';
@@ -12,10 +13,22 @@ const description = 'Two real case studies: Hawk Towing ranks #1 for 9 Beaumont 
 const SITE = 'https://towinggrowth.com/';
 const URL_ = `${SITE}case-studies/`;
 
+const cases = [
+  { n: '01', href: '#hawk', tag: 'Towing · Beaumont, TX', title: 'Hawk Towing & Auto', stat: '9', label: 'keywords at #1 organic', chips: ['Towing', 'Wrecker', 'Junk cars'], icon: 'truck' },
+  { n: '02', href: '#client-b', tag: 'Private client · Canada', title: 'From page score to revenue', stat: '+69.6%', label: 'phone-call conversions', chips: ['Content', 'Speed', 'Calls', 'Revenue'], icon: 'shield' },
+  { n: '03', href: '#portfolio', tag: 'Portfolio · other local businesses', title: 'More local SEO results', stat: '+205%', label: 'Google Business Profile calls', chips: ['GBP', 'Map pack', 'Search Console'], icon: 'pin' },
+];
+
 const pages = [
   { url: 'hawktowingandauto.com', label: 'Home page', focus: 'Towing and wrecker service in Beaumont', kws: ['towing service', 'beaumont towing service', 'wrecker service beaumont tx', 'towing services in beaumont tx'] },
   { url: 'hawktowingandauto.com/motorcycle-towing', label: 'Motorcycle towing page', focus: 'One service, one page', kws: ['motorcycle towing service'] },
   { url: 'hawktowingandauto.com/cash-for-junk-cars', label: 'Cash for junk cars page', focus: 'A second revenue line', kws: ['cash for junk cars beaumont', 'cash for junk cars beaumont tx', 'junk cars for cash beaumont tx', 'sell your junk car for cash'] },
+];
+
+const lessons = [
+  { icon: 'route', t: 'Give every money service its own page', d: 'Hawk Towing ranks #1 with separate pages for towing, motorcycle towing and junk cars. One page trying to rank for everything usually ranks for nothing.', href: '#hawk', ev: 'See case 01' },
+  { icon: 'search', t: 'Beat the pages already ranking before you publish', d: 'The case 02 towing page scored 72 against a top competitor at 66 before it went live. We check every page against what Google already ranks.', href: '#cb-content', ev: 'See case 02' },
+  { icon: 'phone', t: 'Measure calls, not just traffic', d: 'Phone-call conversions rose 69.6% for case 02, and profile calls rose 205% in the portfolio. Calls are the number that pays for trucks.', href: '#cb-calls', ev: 'See the call numbers' },
 ];
 
 const schema = {
@@ -33,52 +46,72 @@ const schema = {
       <span class="line"><span style="--l:0">Real results for</span></span>
       <span class="line"><span style="--l:1"><span class="acc">towing companies</span></span></span>
     </h1>
-    <p class="body-l muted">Screenshots, not promises. Here is what <a class="ulink" href="/">towing SEO</a> looks like when it works: real rankings, real clicks from Google, straight from the client's own accounts.</p>
-    <div class="hero-ctas">
-      <Button href="#hawk">See the Hawk Towing results</Button>
-      <a class="tlink" href="/free-audit/">Get your free map pack audit</a>
-    </div>
-    <ul class="jump">
-      <li><a href="#hawk"><b>01</b>Hawk Towing &amp; Auto · Beaumont, TX</a></li>
-      <li><a href="#client-b"><b>02</b>Canadian client · name private</a></li>
-    </ul>
-    <div slot="aside" class="h-proof" data-reveal>
-      <p class="hp-l"><Icon name="truck" />Hawk Towing &amp; Auto · Beaumont, TX</p>
-      <div class="hp-stats">
-        <div><b>9</b><span>keywords at #1 organic</span></div>
-        <div><b>6×</b><span>clicks from Google</span></div>
-        <div><b>5×</b><span>search impressions</span></div>
-      </div>
-      <p class="hp-src small">Google Search Console, last 3 months vs previous 3 months · Nov 2026</p>
+    <p class="body-l muted">Screenshots, not promises. Here is what <a class="ulink" href="/">towing SEO</a> looks like when it works: real rankings, real calls and real clicks from Google, straight from client accounts. Pick a case below.</p>
+    <div slot="after" class="index">
+      <ol class="covers">
+        {cases.map((c, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <a class="cover" href={c.href}>
+              <span class="cv-top"><span class="cv-n">{c.n}</span><span class="cv-tag">{c.tag}</span><span class="cv-ico"><Icon name={c.icon} /></span></span>
+              <span class="cv-title">{c.title}</span>
+              <span class="cv-stat"><b>{c.stat}</b><span>{c.label}</span></span>
+              <span class="cv-chips">{c.chips.map((t) => <i>{t}</i>)}</span>
+              <span class="cv-go">Read case <Icon name="arrow-up-right" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <ul class="trust">
+        <li><Icon name="shield" />Every screenshot is real</li>
+        <li><Icon name="search" />Rankings checked live on Google</li>
+        <li><Icon name="clock" />Names hidden where clients asked</li>
+      </ul>
     </div>
   </PageHero>
 
-  <section id="hawk" class="sec" data-theme="cream" aria-labelledby="h-hawk">
+  <div class="tabs-wrap">
+    <nav class="ctabs" aria-label="Jump to a case study">
+      <a href="#hawk" data-spy="hawk"><b>01</b>Hawk Towing</a>
+      <a href="#client-b" data-spy="client-b"><b>02</b>Canadian client</a>
+      <a href="#portfolio" data-spy="pf-sec"><b>03</b>Portfolio</a>
+      <a href="#lessons" data-spy="lessons"><Icon name="star" />Lessons</a>
+      <a class="t-cta" href="#h-cta">Free audit <Icon name="arrow-up-right" /></a>
+    </nav>
+  </div>
+
+  <section id="hawk" class="sec case-sec" data-theme="cream" aria-labelledby="h-hawk">
     <div class="wrap">
-      <div class="hawk-top">
+      <div class="case-head">
         <div class="sec-head" data-reveal>
-          <span class="eyebrow">Case study 1</span>
+          <span class="case-badge"><b>Case 01</b>Towing · Beaumont, TX</span>
           <h2 id="h-hawk" class="h2">Hawk Towing &amp; Auto, <span class="acc">Beaumont</span> TX</h2>
           <p class="body-l muted">A local towing and junk-car company in Beaumont. Today their pages rank first on Google for the searches that bring them work, without paying per click.</p>
         </div>
         <dl class="snap" data-reveal style="--i:1">
           <div><dt>Client</dt><dd>Hawk Towing &amp; Auto</dd></div>
           <div><dt>Market</dt><dd>Beaumont, Texas</dd></div>
-          <div><dt>Services</dt><dd>Towing, wrecker service, motorcycle towing, cash for junk cars</dd></div>
-          <div><dt>Website</dt><dd><a class="ulink" href="https://hawktowingandauto.com/" target="_blank" rel="noopener">hawktowingandauto.com<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+          <div class="wide"><dt>Services</dt><dd>Towing, wrecker service, motorcycle towing, cash for junk cars</dd></div>
+          <div class="wide"><dt>Website</dt><dd><a class="ulink" href="https://hawktowingandauto.com/" target="_blank" rel="noopener">hawktowingandauto.com<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
         </dl>
       </div>
 
-      <div class="map-h" data-reveal>
-        <h3 class="h3">One page for each money service</h3>
-        <p class="muted">Every service that brings revenue has its own page, and each page owns its searches. This is the page-to-keyword map, with every position checked live on Google.</p>
+      <ul class="glance" aria-label="Case 01 at a glance">
+        <li data-reveal style="--i:0"><b>9</b><span>keywords at #1 organic</span></li>
+        <li data-reveal style="--i:1"><b>6×</b><span>clicks from Google (34 → 204)</span></li>
+        <li data-reveal style="--i:2"><b>5×</b><span>impressions (2.79K → 14.1K)</span></li>
+        <li data-reveal style="--i:3"><b>3</b><span>pages, one per money service</span></li>
+      </ul>
+
+      <div class="step-h" data-reveal>
+        <span class="step-n">1</span>
+        <div><span class="eyebrow">What we built</span><h3 class="h3">One page for each money service</h3><p class="muted">Every service that brings revenue has its own page, and each page owns its searches. Here is the page-to-keyword map, with every position checked live on Google.</p></div>
       </div>
       <ol class="pmap">
         {pages.map((p, i) => (
           <li data-reveal style={`--i:${i}`}>
             <div class="pm-bar"><i></i><i></i><i></i><span>{p.url}</span></div>
             <div class="pm-body">
-              <span class="pm-n">0{i + 1}</span>
+              <span class="pm-n">Page 0{i + 1}</span>
               <h4 class="h4">{p.label}</h4>
               <p class="small muted">{p.focus}</p>
               <ul class="pm-kws">
@@ -92,43 +125,124 @@ const schema = {
     </div>
   </section>
 
-  <Results flush={false} caseLink={false} />
+  <Results head={false} stats={false} portfolio={false} cta={false} caseLink={false} flush={false} />
 
   <ClientCase />
+
+  <section id="pf-sec" class="sec" data-theme="cream" aria-labelledby="h-pf">
+    <div class="wrap">
+      <span class="case-badge pf-badge" data-reveal><b>03</b>Portfolio · other local businesses</span>
+      <Portfolio level="h2" top={false} />
+    </div>
+  </section>
+
+  <section id="lessons" class="sec" data-theme="forest" aria-labelledby="h-lessons">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Takeaways</span>
+        <h2 id="h-lessons" class="h2">What these cases mean for your <span class="acc">towing company</span></h2>
+        <p class="body-l muted">Three patterns show up across every result on this page. None of them need a big budget. They need the work done in the right order.</p>
+      </div>
+      <ol class="lessons">
+        {lessons.map((l, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <span class="ls-n">0{i + 1}</span>
+            <span class="ls-ico"><Icon name={l.icon} /></span>
+            <h3 class="h4">{l.t}</h3>
+            <p class="muted">{l.d}</p>
+            <a class="tlink" href={l.href}>{l.ev}</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
   <RankCta>
     <h2 id="h-cta" class="display-l">Your city could be the <span class="acc">next case study</span></h2>
   </RankCta>
 </Base>
 
+<script>
+  // Scrollspy for the case tabs (~0.5 KB).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.ctabs a[data-spy]')];
+  const owner: Record<string, string> = { results: 'hawk' };
+  const bar = document.querySelector<HTMLElement>('.ctabs');
+  const set = (id: string) => links.forEach((a) => { const on = a.dataset.spy === id; a.toggleAttribute('aria-current', on); if (on && bar) bar.scrollTo({ left: a.offsetLeft - 8, behavior: 'smooth' }); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(owner[e.target.id] ?? e.target.id); }), { rootMargin: '-40% 0px -55% 0px' });
+  ['hawk', 'results', 'client-b', 'pf-sec', 'lessons'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+</script>
+
 <style>
-/* jump links */
-.jump{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.jump a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 6px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);text-decoration:none;font-size:14px;font-weight:600;transition:background var(--dur-fast),border-color var(--dur-fast)}
-.jump a:hover{background:var(--bg-raised);border-color:var(--gold-400)}
-.jump b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--gold-400);color:var(--forest-950)}
+/* case index (hero) */
+.index{display:grid;gap:var(--space-5);margin-top:var(--space-8)}
+.covers{display:grid;gap:var(--space-4)}
+@media(min-width:900px){.covers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cover{position:relative;display:grid;gap:var(--space-4);align-content:start;height:100%;padding:var(--space-6);border-radius:var(--radius-xl);background:var(--forest-800);border:1px solid var(--border);text-decoration:none;color:var(--cream-50);overflow:hidden;transition:transform var(--dur-base) var(--ease-out-quart),border-color var(--dur-base),box-shadow var(--dur-base)}
+.cover::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(229,205,130,.14),transparent);pointer-events:none}
+.cover:hover{transform:translateY(-6px);border-color:var(--gold-400);box-shadow:var(--shadow-glow)}
+.covers li:first-child .cover{border-color:var(--border-strong)}
+.cv-top{display:flex;align-items:center;gap:var(--space-3)}
+.cv-n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--gold-400);color:var(--forest-950);flex:none}
+.cv-tag{flex:1;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sage-300)}
+.cv-ico{color:var(--gold-400)}
+.cv-ico :global(svg){width:22px;height:22px}
+.cv-title{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.cv-stat{display:grid;gap:4px;padding:var(--space-4);border-radius:var(--radius-md);background:var(--forest-950);border:1px solid var(--border)}
+.cv-stat b{font-size:clamp(40px,4.4vw,56px);line-height:1;letter-spacing:-.04em;color:var(--gold-400)}
+.cv-stat span{font-size:14px;color:var(--sage-300)}
+.cv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cv-chips i{font-style:normal;font-size:12px;font-weight:600;padding:4px 10px;border-radius:var(--radius-pill);border:1px solid var(--border-strong)}
+.cv-go{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--gold-400)}
+.cv-go :global(svg){width:16px;height:16px;transition:transform var(--dur-base) var(--ease-out-expo)}
+.cover:hover .cv-go :global(svg){transform:translate(3px,-3px)}
+.trust{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6);font-size:14px;color:var(--sage-300)}
+.trust li{display:inline-flex;gap:8px;align-items:center}
+.trust :global(svg){width:16px;height:16px;color:var(--gold-400)}
 
-/* hero proof card */
-.h-proof{display:grid;gap:var(--space-4);padding:var(--space-6);border-radius:var(--radius-xl);background:var(--forest-800);border:1px solid var(--border-strong);box-shadow:var(--shadow-glow)}
-.hp-l{display:flex;gap:10px;align-items:center;font-weight:600}
-.hp-l :global(svg){width:22px;height:22px;color:var(--gold-400)}
-.hp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
-.hp-stats div{display:grid;gap:4px;padding:var(--space-4);border-radius:var(--radius-md);background:var(--forest-950);border:1px solid var(--border)}
-.hp-stats b{font-size:clamp(32px,4vw,48px);line-height:1;letter-spacing:-.04em;color:var(--gold-400)}
-.hp-stats span{font-size:13px;color:var(--sage-300);line-height:1.3}
-.hp-src{color:var(--sage-300)}
+/* sticky case tabs */
+.tabs-wrap{position:sticky;top:12px;z-index:30;padding:12px 12px 0;pointer-events:none}
+.ctabs{pointer-events:auto;max-width:1000px;margin:0 auto;display:flex;gap:4px;padding:6px;border-radius:var(--radius-pill);background:rgba(10,28,6,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border-strong);box-shadow:var(--shadow-nav);overflow-x:auto;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ctabs a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border-radius:var(--radius-pill);font-size:14px;font-weight:600;color:var(--cream-50);text-decoration:none;white-space:nowrap;transition:background var(--dur-fast),color var(--dur-fast)}
+.ctabs a b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--forest-800);color:var(--gold-400);transition:background var(--dur-fast),color var(--dur-fast)}
+.ctabs a :global(svg){width:16px;height:16px;color:var(--gold-400)}
+.ctabs a:not(.t-cta):first-child,.ctabs a[data-spy='lessons']{padding-left:8px}
+.ctabs a[data-spy='lessons']{padding-left:14px}
+.ctabs a:hover{background:rgba(255,251,234,.08)}
+.ctabs a[aria-current]{background:var(--gold-400);color:var(--forest-950)}
+.ctabs a[aria-current] b{background:var(--forest-950);color:var(--gold-400)}
+.ctabs a[aria-current] :global(svg){color:var(--forest-950)}
+.ctabs .t-cta{margin-left:auto;padding:0 16px;border:1px solid var(--border-strong)}
+.ctabs .t-cta:hover{border-color:var(--gold-400)}
+@media(max-width:899px){.tabs-wrap{padding-inline:8px}.ctabs a{padding-right:12px}}
+/* push the first case below the sticky bar */
+.case-sec{margin-top:-58px;padding-top:calc(var(--sec-pad) + 58px)}
+section[id],#portfolio{scroll-margin-top:88px}
 
-/* hawk */
-.hawk-top{display:grid;gap:var(--space-7);align-items:end;margin-bottom:var(--space-9)}
-.hawk-top .sec-head{margin-bottom:0}
-@media(min-width:1024px){.hawk-top{grid-template-columns:6fr 5fr;gap:var(--space-9)}}
+/* case header */
+.case-head{display:grid;gap:var(--space-7);align-items:end;margin-bottom:var(--space-7)}
+.case-head .sec-head{margin-bottom:0}
+@media(min-width:1024px){.case-head{grid-template-columns:6fr 5fr;gap:var(--space-9)}}
+.case-badge{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:4px 14px 4px 4px;border-radius:var(--radius-pill);border:1px solid var(--border-strong)}
+.case-badge b{padding:6px 12px;border-radius:var(--radius-pill);background:var(--forest-900);color:var(--gold-400);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.pf-badge{margin-bottom:var(--space-5)}
 .snap{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);background:var(--border)}
 .snap div{background:var(--bg-raised);padding:var(--space-4) var(--space-5);display:grid;gap:4px}
-.snap div:nth-child(3),.snap div:nth-child(4){grid-column:1/-1}
+.snap .wide{grid-column:1/-1}
 .snap dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
 .snap dd{margin:0;font-weight:600}
-.map-h{max-width:62ch;margin-bottom:var(--space-6)}
-.map-h p{margin-top:var(--space-2)}
+
+.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);margin-bottom:var(--space-9)}
+@media(min-width:900px){.glance{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.glance li{display:grid;gap:6px;padding:var(--space-5);border-radius:var(--radius-lg);background:var(--forest-900);color:var(--cream-50)}
+.glance li:first-child{box-shadow:var(--shadow-glow)}
+.glance b{font-size:clamp(36px,4.4vw,56px);line-height:1;letter-spacing:-.04em;color:var(--gold-400)}
+.glance span{font-size:14px;color:var(--sage-300)}
+
+.step-h{display:flex;gap:var(--space-4);align-items:flex-start;margin-bottom:var(--space-6);max-width:70ch}
+.step-n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--forest-900);color:var(--gold-400);flex:none}
+.step-h h3{margin-top:6px}
+.step-h p{margin-top:var(--space-2)}
 
 /* page map infographic */
 .pmap{display:grid;gap:var(--space-5);position:relative}
@@ -141,7 +255,7 @@ const schema = {
 .pm-bar i:first-child{background:var(--gold-400)}
 .pm-bar span{margin-left:8px;flex:1;min-width:0;font-size:12px;color:var(--sage-300);background:var(--forest-900);padding:4px 10px;border-radius:var(--radius-pill);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pm-body{display:grid;gap:var(--space-2);padding:var(--space-5) var(--space-5) var(--space-6)}
-.pm-n{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--gold-400)}
+.pm-n{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-400)}
 .pm-body .muted{color:var(--sage-300)}
 .pm-kws{display:grid;gap:8px;margin-top:var(--space-3)}
 .pm-kws li{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:10px 12px;border-radius:var(--radius-md);background:var(--forest-800);border:1px solid rgba(255,251,234,.1);font-size:14px;font-weight:500;opacity:0;transform:translateX(-10px);transition:opacity var(--dur-slow) var(--ease-out-expo),transform var(--dur-slow) var(--ease-out-expo);transition-delay:calc(var(--k)*90ms + .3s)}
@@ -150,5 +264,16 @@ const schema = {
 .pm-kws :global(svg){width:14px;height:14px;color:var(--gold-400);flex:none}
 .pm-kws b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--gold-400);color:var(--forest-950)}
 .scope{margin-top:var(--space-6);color:var(--text-muted)}
-@media(prefers-reduced-motion:reduce){.pm-kws li{opacity:1;transform:none;transition:none}}
+
+/* lessons */
+.lessons{display:grid;gap:var(--space-4)}
+@media(min-width:900px){.lessons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lessons li{position:relative;display:grid;gap:var(--space-3);align-content:start;padding:var(--space-6);border-radius:var(--radius-lg);background:var(--forest-800);border:1px solid var(--border);transition:transform var(--dur-base) var(--ease-out-quart),border-color var(--dur-base)}
+.lessons li:hover{transform:translateY(-4px);border-color:var(--border-strong)}
+.ls-n{position:absolute;top:var(--space-5);right:var(--space-5);font-size:44px;font-weight:700;line-height:1;letter-spacing:-.04em;color:rgba(229,205,130,.18)}
+.ls-ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--gold-400);color:var(--forest-950)}
+.ls-ico :global(svg){width:24px;height:24px}
+.lessons .tlink{color:var(--gold-400);justify-self:start}
+
+@media(prefers-reduced-motion:reduce){.pm-kws li{opacity:1;transform:none;transition:none}.cover,.lessons li{transition:none}}
 </style>

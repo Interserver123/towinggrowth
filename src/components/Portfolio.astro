@@ -1,0 +1,55 @@
+---
+// Founder portfolio: non-towing local SEO screenshots (client names hidden). Used on home (inside Results) and on /case-studies/.
+import { Image } from 'astro:assets';
+import gbpCalls from '../assets/img/portfolio/gbp-calls.webp';
+import geoGrid from '../assets/img/portfolio/geo-grid.webp';
+import gscDentist from '../assets/img/portfolio/gsc-dentist.webp';
+import gscClinic from '../assets/img/portfolio/gsc-dental-clinic.webp';
+const { id = 'portfolio', level = 'h3', top = true } = Astro.props;
+---
+<div class={top ? 'pf' : 'pf notop'} id={id} data-reveal>
+  <div class="sec-head">
+    <span class="eyebrow">Portfolio</span>
+    {level === 'h2' ? <h2 id="h-pf" class="h2">More local SEO <span class="acc">results</span></h2> : <h3 class="h2">More local SEO <span class="acc">results</span></h3>}
+    <p class="body-l muted">Real screenshots from Google Business Profile, Search Console and a geo-grid rank tracker, from local clients of founder Ratul Roy. These aren't towing companies. They show the same map pack and profile work we do for towing. Client names are hidden.</p>
+  </div>
+  <div class="pf-grid">
+    <figure class="pf-a">
+      <Image src={gbpCalls} alt="Google Business Profile Performance screenshot: 461 calls from the profile, April to August 2024, up 205.3% on April to August 2023, reaching 207 calls in August 2024." widths={[600, 900, 1200]} sizes="(min-width:1024px) 700px, 100vw" loading="lazy" />
+      <figcaption><b>461 calls from Google Business Profile</b><span>Apr–Aug 2024, +205.3% vs the same months in 2023. Local service business.</span></figcaption>
+    </figure>
+    <figure class="pf-b">
+      <Image src={geoGrid} alt="Geo-grid rank map over a service area near Plano, Texas: every grid point ranks in positions 1 to 3, with a solid block of number 1 positions through the middle and south." widths={[400, 600, 800]} sizes="(min-width:1024px) 420px, 100vw" loading="lazy" />
+      <figcaption><b>Map pack grid: every point in the top 3</b><span>Geo-grid scan across a service area near Plano, TX. Home service business.</span></figcaption>
+    </figure>
+    <figure class="pf-c">
+      <Image src={gscDentist} alt="Google Search Console comparison for a local dentist: 6.62K clicks in the last 6 months against 2K in the previous 6 months, and 361K impressions against 146K." widths={[600, 900, 1200]} sizes="(min-width:1024px) 700px, 100vw" loading="lazy" />
+      <figcaption><b>Clicks from Google up from 2K to 6.62K</b><span>Last 6 months vs previous 6 months. Local dentist website.</span></figcaption>
+    </figure>
+    <figure class="pf-d">
+      <Image src={gscClinic} alt="Google Search Console, last 12 months, for a local dental clinic: 8.62K clicks and 507K impressions, with clicks climbing steeply through mid-2024." widths={[600, 900, 1024]} sizes="(min-width:1024px) 1100px, 100vw" loading="lazy" />
+      <figcaption><b>8.62K clicks and 507K impressions in 12 months</b><span>Search Console, July 2023 onward. Local dental clinic.</span></figcaption>
+    </figure>
+  </div>
+  <p class="src small muted">Screenshots supplied from Ratul Roy's own client work. Results vary by market and competition, and past results don't guarantee future ones.</p>
+</div>
+
+<style>
+.pf{margin-top:var(--space-9);display:grid;gap:var(--space-6)}
+.pf .sec-head{margin-bottom:0}
+.pf-grid{display:grid;gap:var(--space-4)}
+.pf figure{margin:0;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--forest-800);overflow:hidden;display:grid;grid-template-rows:1fr auto}
+.pf figure :global(img){width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
+.pf figcaption{display:grid;gap:4px;padding:var(--space-4) var(--space-5)}
+.pf figcaption b{font-size:18px;letter-spacing:-.01em}
+.pf figcaption span{font-size:14px;color:var(--text-muted)}
+@media(min-width:900px){
+  .pf-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .pf-a,.pf-c{grid-column:span 7}
+  .pf-b{grid-column:span 5;grid-row:span 2}
+  .pf-d{grid-column:1/-1}
+}
+.pf.notop{margin-top:0}
+.pf figure{color:var(--cream-50)}
+.pf figcaption span{color:var(--sage-300)}
+</style>
