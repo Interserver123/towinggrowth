@@ -65,7 +65,8 @@ const extraFull = await getImage({ src: adsExtra.img, format: 'webp', width: ads
             </div>
           </div>
 
-          <p class="gc-period small"><Icon name="clock" />{c.period} · Google Ads{c.extra && <> · <strong>{c.extra}</strong></>}</p>
+          <p class="gc-period small"><Icon name="clock" />{c.period} · Google Ads</p>
+          {c.extra && <p class="gc-extra"><Icon name="star" />{c.extra}</p>}
         </article>
       ))}
     </div>
@@ -129,7 +130,8 @@ const extraFull = await getImage({ src: adsExtra.img, format: 'webp', width: ads
 .zoom :global(svg){width:13px;height:13px;color:var(--gold-400)}
 .gc-period{display:flex;gap:8px;align-items:flex-start;color:var(--sage-300)}
 .gc-period :global(svg){width:15px;height:15px;flex:none;margin-top:3px}
-.gc-period strong{color:var(--cream-50);font-weight:600}
+.gc-extra{display:flex;gap:10px;align-items:center;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);background:var(--forest-950);border:1px dashed var(--border-strong);font-size:15px;font-weight:600}
+.gc-extra :global(svg){width:18px;height:18px;color:var(--gold-400);flex:none}
 .gextra{margin-top:var(--space-7);max-width:900px}
 .gnote{margin-top:var(--space-5);max-width:none}
 @media(prefers-reduced-motion:reduce){.gc-shot,.gads-index a{transition:none}}
