@@ -1,0 +1,68 @@
+---
+// Reusable service-page layout. Section order and rhythm are fixed; content comes from props.
+// Page-specific extra sections go in the "extra" slot (rendered after the process road).
+import Base from './Base.astro';
+import FAQ from '../components/FAQ.astro';
+import SvHero from '../components/service/SvHero.astro';
+import ProofStrip from '../components/service/ProofStrip.astro';
+import ProblemFix from '../components/service/ProblemFix.astro';
+import AnswerBlock from '../components/service/AnswerBlock.astro';
+import Included from '../components/service/Included.astro';
+import Process from '../components/service/Process.astro';
+import Fit from '../components/service/Fit.astro';
+import Founder from '../components/service/Founder.astro';
+import Related from '../components/service/Related.astro';
+import FinalCta from '../components/service/FinalCta.astro';
+
+export interface Problem { title: string; before: string; after: string }
+export interface Item { title: string; detail: string }
+export interface Step { title: string; detail: string; full?: string; sub?: string[] }
+export interface Fit { t: string; d?: string }
+export interface Rel { title: string; href: string; detail: string; anchor?: string; tag?: string; icon: string }
+
+interface Props {
+  title: string; description: string; canonical?: string; schema?: object;
+  breadcrumb: string; eyebrow: string; h1: string; h1Accent?: string; promise: string;
+  heroVisual: 'gbp' | 'ads' | 'lsa' | 'web' | 'reviews';
+  proof: { v?: string; t: string; icon: string }[];
+  problems: Problem[]; problemsTitle?: string; problemsLead?: string;
+  answer: { q: string; a: string; more?: string }; answerPoints?: Item[];
+  included: Item[]; includedTitle?: string;
+  steps: Step[]; stepsTitle?: string;
+  fitYes: Fit[]; fitNo: Fit[];
+  related: Rel[];
+  faqs: [string, string][]; faqTitle?: string;
+  ctaTitle?: string; ctaAccent?: string;
+}
+const p = Astro.props;
+---
+<Base title={p.title} description={p.description} canonical={p.canonical} schema={p.schema}>
+  <SvHero crumb={p.breadcrumb} eyebrow={p.eyebrow} h1={p.h1} accent={p.h1Accent} promise={p.promise} visual={p.heroVisual} />
+  <ProofStrip items={p.proof} />
+  <ProblemFix items={p.problems} title={p.problemsTitle} lead={p.problemsLead} />
+  <AnswerBlock q={p.answer.q} a={p.answer.a} more={p.answer.more} points={p.answerPoints} />
+  <Included items={p.included} title={p.includedTitle}><slot name="included-aside" /></Included>
+  <Process steps={p.steps} title={p.stepsTitle} />
+  <slot name="extra" />
+  <Fit yes={p.fitYes} no={p.fitNo} />
+  <Founder />
+  <Related items={p.related} />
+  <section id="faq" class="sec sv-faq" data-theme="cream" aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="sec-head center sv-in"><span class="eyebrow">FAQ</span><h2 id="h-faq" class="h2">{p.faqTitle ?? 'Questions towing owners ask'}</h2></div>
+      <FAQ items={p.faqs} />
+    </div>
+  </section>
+  <FinalCta title={p.ctaTitle} accent={p.ctaAccent} />
+</Base>
+
+<style is:global>
+/* Service pages: CSS-only scroll reveal. Fallback (no scroll timelines) = static. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sv-in{animation:sv-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  }
+}
+@keyframes sv-in{from{opacity:0;transform:translateY(24px)}}
+.sv-faq .faq summary{font-size:20px}
+</style>

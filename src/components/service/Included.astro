@@ -1,0 +1,35 @@
+---
+// What's included: numbered list with large display numbers and fine dividers. Max 6 rows.
+interface Props { items: { title: string; detail: string }[]; title?: string }
+const { items, title = "What's included" } = Astro.props;
+---
+<section id="whats-included" class="sec" data-theme="cream" aria-labelledby="h-inc">
+  <div class="wrap inc-grid">
+    <div class="sec-head inc-head sv-in">
+      <span class="eyebrow">What's included</span>
+      <h2 id="h-inc" class="h2">{title}</h2>
+      <slot />
+    </div>
+    <ol class="inc">
+      {items.slice(0, 6).map((it, i) => (
+        <li class="sv-in">
+          <span class="inc-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3 class="h4">{it.title}</h3><p class="muted">{it.detail}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+.inc-grid{display:grid;gap:var(--space-7)}
+@media(min-width:1024px){.inc-grid{grid-template-columns:4fr 8fr;gap:var(--space-9)}.inc-head{position:sticky;top:120px;align-self:start}}
+.inc-head{margin-bottom:0}
+.inc{display:grid;border-top:1px solid var(--border)}
+.inc li{display:grid;grid-template-columns:auto 1fr;gap:var(--space-5);align-items:baseline;padding-block:var(--space-6);border-bottom:1px solid var(--border);transition:padding-left var(--dur-base) var(--ease-out-expo)}
+.inc li:hover{padding-left:var(--space-3)}
+.inc-n{font-size:clamp(44px,6vw,72px);line-height:.9;letter-spacing:-.05em;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent-text);min-width:2ch}
+.inc h3{margin-bottom:var(--space-1)}
+.inc p{font-size:17px;max-width:60ch}
+@media(prefers-reduced-motion:reduce){.inc li{transition:none}}
+</style>

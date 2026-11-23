@@ -1,0 +1,27 @@
+---
+// Founder block (E-E-A-T): photo, 2-line bio, quote.
+import { Image } from 'astro:assets';
+import ratulImg from '../../assets/img/ratul-roy.webp';
+---
+<section id="founder" class="sec" data-theme="cream" aria-labelledby="h-founder">
+  <div class="wrap fd">
+    <figure class="fd-img sv-in"><Image src={ratulImg} alt="Ratul Roy, founder of TowingGrowth and local SEO specialist" widths={[320, 480, 640]} sizes="(min-width:1024px) 320px, 70vw" loading="lazy" /></figure>
+    <div class="fd-copy sv-in">
+      <span class="eyebrow">Who does the work</span>
+      <h2 id="h-founder" class="h2">Run by a local SEO specialist</h2>
+      <p class="body-l"><strong>Ratul Roy</strong>, founder. 5+ years in local SEO and 50+ local business SEO projects, now focused on one trade: towing.</p>
+      <blockquote><p class="h3">"Towing owners don't need more reports. They need the phone to ring, <span class="acc">starting with the map.</span>"</p><cite class="small muted">Ratul Roy <span class="ph">[CONFIRM QUOTE]</span></cite></blockquote>
+      <a class="tlink" href="/about/">About Ratul</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.fd{display:grid;gap:var(--space-7);align-items:center}
+@media(min-width:900px){.fd{grid-template-columns:320px 1fr;gap:var(--space-9)}}
+.fd-img{margin:0;max-width:320px;border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--border-strong);background:var(--forest-900)}
+.fd-img :global(img){display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.fd-copy{display:grid;gap:var(--space-4);justify-items:start}
+blockquote{margin:var(--space-2) 0 0;padding-left:var(--space-5);border-left:3px solid var(--accent-text);display:grid;gap:var(--space-2)}
+cite{font-style:normal}
+</style>

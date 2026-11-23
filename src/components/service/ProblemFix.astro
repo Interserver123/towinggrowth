@@ -1,0 +1,52 @@
+---
+// Before / After comparison. Left column muted, right column accent border.
+import Icon from '../Icon.astro';
+interface Props { items: { title: string; before: string; after: string }[]; title?: string; lead?: string }
+const { items, title = 'What goes wrong, and how we fix it', lead } = Astro.props;
+---
+<section id="problems" class="sec" data-theme="cream" aria-labelledby="h-prob">
+  <div class="wrap">
+    <div class="sec-head sv-in">
+      <span class="eyebrow">Problem → fix</span>
+      <h2 id="h-prob" class="h2">{title}</h2>
+      {lead && <p class="body-l muted">{lead}</p>}
+    </div>
+    <div class="pf-head" aria-hidden="true"><span>Before</span><span>After</span></div>
+    <ol class="pf-rows">
+      {items.map((it, i) => (
+        <li class="pf-row sv-in">
+          <div class="pf-before">
+            <span class="pf-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h4">{it.title}</h3>
+            <p><span class="sr-only">Before: </span>{it.before}</p>
+          </div>
+          <span class="pf-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+          <div class="pf-after">
+            <span class="pf-tag"><Icon name="shield" />The fix</span>
+            <p><span class="sr-only">After: </span>{it.after}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+.pf-head{display:none}
+@media(min-width:900px){.pf-head{display:grid;grid-template-columns:1fr 56px 1fr;margin-bottom:var(--space-3);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}.pf-head span:last-child{grid-column:3;color:var(--accent-text)}}
+.pf-rows{display:grid;gap:var(--space-4)}
+.pf-row{display:grid;gap:var(--space-3);align-items:stretch}
+@media(min-width:900px){.pf-row{grid-template-columns:1fr 56px 1fr;gap:0}}
+.pf-before{position:relative;display:grid;gap:var(--space-2);align-content:start;padding:var(--space-5) var(--space-6);border-radius:var(--radius-lg);border:1px dashed var(--border-strong);background:transparent}
+.pf-before p{color:var(--text-muted);font-size:16px}
+.pf-before h3{padding-right:44px}
+.pf-n{position:absolute;top:var(--space-5);right:var(--space-5);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--text-muted)}
+.pf-arrow{display:none}
+@media(min-width:900px){.pf-arrow{display:grid;place-items:center;color:var(--accent-text)}.pf-arrow :global(svg){width:24px;height:24px;transform:rotate(45deg)}}
+.pf-after{display:grid;gap:var(--space-3);align-content:center;padding:var(--space-5) var(--space-6);border-radius:var(--radius-lg);background:var(--forest-900);color:var(--cream-50);border:1px solid var(--gold-400);border-left-width:4px;transition:transform var(--dur-base) var(--ease-out-quart),box-shadow var(--dur-base)}
+.pf-row:hover .pf-after{transform:translateY(-3px);box-shadow:var(--shadow-glow)}
+.pf-after p{font-size:16px;color:var(--cream-50)}
+.pf-tag{justify-self:start;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-400)}
+.pf-tag :global(svg){width:15px;height:15px}
+@media(prefers-reduced-motion:reduce){.pf-after{transition:none}}
+</style>

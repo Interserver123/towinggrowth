@@ -1,0 +1,26 @@
+---
+// Final CTA: full-width dark band, restrained accent glow, single audit button.
+import Button from '../Button.astro';
+interface Props { title?: string; accent?: string }
+const { title = 'See exactly where you rank on', accent = 'Google Maps' } = Astro.props;
+---
+<section class="fcta" data-theme="forest" aria-labelledby="h-cta">
+  <div class="fc-glow" aria-hidden="true"></div>
+  <div class="wrap fc-in">
+    <span class="eyebrow sv-in">Free map pack audit</span>
+    <h2 id="h-cta" class="display-l sv-in">{title} <span class="acc">{accent}</span></h2>
+    <div class="sv-in"><Button href="/free-audit/">Get Your Free Map Pack Audit</Button></div>
+    <p class="small fc-note">Free. No contract. Results in 48 hours. <span class="ph">[CONFIRM OFFER]</span></p>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
+</section>
+
+<style>
+.fcta{position:relative;overflow:hidden;background:var(--forest-950);border-top:1px solid var(--border);padding-block:var(--space-10) 0}
+.fc-glow{position:absolute;left:50%;top:-10%;width:min(900px,120vw);aspect-ratio:1;translate:-50% 0;background:radial-gradient(closest-side,rgba(229,205,130,.13),transparent);pointer-events:none}
+.fc-in{position:relative;display:grid;gap:var(--space-6);justify-items:center;text-align:center;padding-bottom:var(--space-10)}
+.fc-in .display-l{max-width:16ch}
+.fc-note{color:var(--sage-300)}
+.hazard{height:8px;background:repeating-linear-gradient(-45deg,var(--gold-400) 0 14px,var(--forest-900) 14px 28px)}
+@media(max-width:639px){.fcta{padding-top:var(--space-8)}.fc-in{padding-bottom:var(--space-8)}}
+</style>

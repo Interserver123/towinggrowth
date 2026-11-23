@@ -1,0 +1,27 @@
+---
+// Full-width proof band. Only real, given facts; use [REAL RESULT NEEDED] for anything else.
+import Icon from '../Icon.astro';
+interface Props { items: { v?: string; t: string; icon: string }[] }
+const { items } = Astro.props;
+---
+<section class="proof" aria-label="Why towing owners work with us">
+  <ul class="wrap pr-list">
+    {items.map((it) => (
+      <li class="sv-in">
+        <span class="pr-ico"><Icon name={it.icon} /></span>
+        <span>{it.v && <b>{it.v}</b>}{it.t}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+.proof{background:var(--forest-800);border-block:1px solid var(--border);color:var(--cream-50)}
+.pr-list{display:grid;gap:var(--space-4);padding-block:var(--space-6)}
+@media(min-width:640px){.pr-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.pr-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.pr-list li+li{border-left:1px solid var(--border);padding-left:var(--space-5)}}
+.pr-list li{display:flex;gap:var(--space-3);align-items:center;font-size:15px;color:var(--sage-300)}
+.pr-list b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.02em;color:var(--cream-50)}
+.pr-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border-strong);color:var(--gold-400);flex:none}
+.pr-ico :global(svg){width:22px;height:22px}
+</style>

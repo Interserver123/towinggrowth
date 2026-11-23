@@ -1,0 +1,48 @@
+---
+// Service hero: split layout, breadcrumb, eyebrow, H1 (LCP), promise, 2 CTAs, inline-SVG visual, hazard stripe.
+import Breadcrumbs from '../Breadcrumbs.astro';
+import Button from '../Button.astro';
+import HeroVisual from './HeroVisual.astro';
+interface Props { crumb: string; eyebrow: string; h1: string; accent?: string; promise: string; visual: 'gbp' | 'ads' | 'lsa' | 'web' | 'reviews' }
+const { crumb, eyebrow, h1, accent, promise, visual } = Astro.props;
+---
+<div class="hero-wrap">
+  <section class="panel grain guides svh" data-theme="forest" data-hero aria-labelledby="h-hero">
+    <div class="svh-bg" aria-hidden="true">
+      <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><path d="M0 110h1200M0 290h1200M0 500h1200M180 0v700M430 0v700M700 0v700M960 0v700M0 40 1200 420" /></svg>
+    </div>
+    <div class="wrap svh-in">
+      <Breadcrumbs items={[['Home', '/'], [crumb]]} />
+      <div class="svh-grid">
+        <div class="svh-copy">
+          <span class="eyebrow">{eyebrow}</span>
+          <h1 id="h-hero" class="svh-h1">{h1}{accent && <> <span class="acc">{accent}</span></>}</h1>
+          <p class="body-l svh-promise" set:html={promise} />
+          <div class="hero-ctas">
+            <Button href="/free-audit/">Get Your Free Map Pack Audit</Button>
+            <a class="tlink" href="/#how-it-works">See How Towing SEO Works</a>
+          </div>
+        </div>
+        <div class="svh-vis"><HeroVisual kind={visual} /></div>
+      </div>
+    </div>
+  </section>
+  <div class="hazard" aria-hidden="true"></div>
+</div>
+
+<style>
+.svh{padding-block:calc(var(--space-9) + 40px) var(--space-9)}
+.svh-bg{position:absolute;inset:0;color:var(--forest-700);opacity:.45;pointer-events:none}
+.svh-bg svg{width:100%;height:100%}
+.svh-bg path{stroke:currentColor;stroke-width:5;fill:none}
+.svh-in{position:relative;z-index:2}
+.svh-grid{display:grid;gap:var(--space-8);align-items:center;margin-top:var(--space-6)}
+@media(min-width:1024px){.svh-grid{grid-template-columns:7fr 5fr;gap:var(--space-8)}}
+.svh-copy{display:grid;gap:var(--space-5);justify-items:start}
+.svh-h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1;letter-spacing:-.035em;font-weight:600;text-wrap:balance;max-width:16ch}
+.svh-promise{max-width:56ch;color:var(--text-muted)}
+.svh-promise :global(a){color:var(--cream-50);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:.2em}
+.svh-vis{display:grid;justify-items:center}
+.hazard{height:8px;margin:12px 0 0;border-radius:var(--radius-pill);background:repeating-linear-gradient(-45deg,var(--gold-400) 0 14px,var(--forest-900) 14px 28px);opacity:.9}
+@media(max-width:639px){.svh{padding-block:calc(var(--space-7) + 56px) var(--space-8)}.svh-grid{margin-top:var(--space-4);gap:var(--space-7)}}
+</style>

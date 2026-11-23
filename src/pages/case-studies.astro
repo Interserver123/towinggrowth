@@ -6,10 +6,11 @@ import Icon from '../components/Icon.astro';
 import Results from '../components/Results.astro';
 import ClientCase from '../components/ClientCase.astro';
 import Portfolio from '../components/Portfolio.astro';
+import AdsCases from '../components/AdsCases.astro';
 import RankCta from '../components/RankCta.astro';
 
 const title = 'Towing Company Case Studies: Real Results | TowingGrowth';
-const description = 'Two real case studies: Hawk Towing ranks #1 for 9 Beaumont searches, and a private client grew phone calls 69.6%. See the screenshots.';
+const description = 'Real results: Hawk Towing ranks #1 for 9 Beaumont searches, a private client grew calls 69.6%, plus 5 Google Ads case studies. See the proof.';
 const SITE = 'https://towinggrowth.com/';
 const URL_ = `${SITE}case-studies/`;
 
@@ -17,6 +18,7 @@ const cases = [
   { n: '01', href: '#hawk', tag: 'Towing · Beaumont, TX', title: 'Hawk Towing & Auto', stat: '9', label: 'keywords at #1 organic', chips: ['Towing', 'Wrecker', 'Junk cars'], icon: 'truck' },
   { n: '02', href: '#client-b', tag: 'Private client · Canada', title: 'From page score to revenue', stat: '+69.6%', label: 'phone-call conversions', chips: ['Content', 'Speed', 'Calls', 'Revenue'], icon: 'shield' },
   { n: '03', href: '#portfolio', tag: 'Portfolio · other local businesses', title: 'More local SEO results', stat: '+205%', label: 'Google Business Profile calls', chips: ['GBP', 'Map pack', 'Search Console'], icon: 'pin' },
+  { n: '04', href: '#google-ads', tag: 'Google Ads · 5 accounts', title: 'Five Google Ads case studies', stat: '+103%', label: 'conversion value, month over month', chips: ['ROAS', 'Sales', 'Low CPC'], icon: 'megaphone' },
 ];
 
 const pages = [
@@ -74,6 +76,7 @@ const schema = {
       <a href="#hawk" data-spy="hawk"><b>01</b>Hawk Towing</a>
       <a href="#client-b" data-spy="client-b"><b>02</b>Canadian client</a>
       <a href="#portfolio" data-spy="pf-sec"><b>03</b>Portfolio</a>
+      <a href="#google-ads" data-spy="google-ads"><b>04</b>Google Ads</a>
       <a href="#lessons" data-spy="lessons"><Icon name="star" />Lessons</a>
       <a class="t-cta" href="#h-cta">Free audit <Icon name="arrow-up-right" /></a>
     </nav>
@@ -136,6 +139,8 @@ const schema = {
     </div>
   </section>
 
+  <AdsCases />
+
   <section id="lessons" class="sec" data-theme="forest" aria-labelledby="h-lessons">
     <div class="wrap">
       <div class="sec-head" data-reveal>
@@ -169,14 +174,15 @@ const schema = {
   const bar = document.querySelector<HTMLElement>('.ctabs');
   const set = (id: string) => links.forEach((a) => { const on = a.dataset.spy === id; a.toggleAttribute('aria-current', on); if (on && bar) bar.scrollTo({ left: a.offsetLeft - 8, behavior: 'smooth' }); });
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(owner[e.target.id] ?? e.target.id); }), { rootMargin: '-40% 0px -55% 0px' });
-  ['hawk', 'results', 'client-b', 'pf-sec', 'lessons'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  ['hawk', 'results', 'client-b', 'pf-sec', 'google-ads', 'lessons'].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 </script>
 
 <style>
 /* case index (hero) */
 .index{display:grid;gap:var(--space-5);margin-top:var(--space-8)}
 .covers{display:grid;gap:var(--space-4)}
-@media(min-width:900px){.covers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:640px){.covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.covers{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cover{position:relative;display:grid;gap:var(--space-4);align-content:start;height:100%;padding:var(--space-6);border-radius:var(--radius-xl);background:var(--forest-800);border:1px solid var(--border);text-decoration:none;color:var(--cream-50);overflow:hidden;transition:transform var(--dur-base) var(--ease-out-quart),border-color var(--dur-base),box-shadow var(--dur-base)}
 .cover::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(229,205,130,.14),transparent);pointer-events:none}
 .cover:hover{transform:translateY(-6px);border-color:var(--gold-400);box-shadow:var(--shadow-glow)}

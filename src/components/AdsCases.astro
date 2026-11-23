@@ -1,0 +1,136 @@
+---
+// Five Google Ads case studies (anonymized, non-towing accounts). Used on /case-studies/#google-ads.
+import { Image, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import { adsCases, adsExtra } from '../data/ads-cases';
+const fulls = await Promise.all(adsCases.map((c) => Promise.all(c.shots.map((s) => getImage({ src: s.img, format: 'webp', width: s.img.width })))));
+const extraFull = await getImage({ src: adsExtra.img, format: 'webp', width: adsExtra.img.width });
+---
+<section id="google-ads" class="sec gads" data-theme="forest" aria-labelledby="h-gads">
+  <div class="wrap">
+    <div class="gads-head">
+      <div class="sec-head" data-reveal>
+        <span class="case-tag"><b>04</b>Google Ads · 5 accounts</span>
+        <h2 id="h-gads" class="h2">Five Google Ads accounts, <span class="acc">by the numbers</span></h2>
+        <p class="body-l muted">Real Google Ads accounts our team manages. They are ecommerce and online-store accounts, not towing companies, so read them as proof of how we handle spend, conversions and return, not as towing results. Names are private and every screenshot is cropped and watermarked.</p>
+      </div>
+      <ol class="gads-index" data-reveal style="--i:1">
+        {adsCases.map((c) => (
+          <li><a href={`#${c.id}`}><b>{c.n}</b><span>{c.headline}</span><small>{c.headlineLabel}</small></a></li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="gcases">
+      {adsCases.map((c, ci) => (
+        <article id={c.id} class="gcase" data-reveal>
+          <header class="gc-top">
+            <span class="gc-n">{c.n}</span>
+            <div class="gc-t">
+              <span class="gc-tag">{c.tag}</span>
+              <h3 class="h3">{c.title}</h3>
+              <p class="muted">{c.summary}</p>
+            </div>
+            <div class="gc-big"><b>{c.headline}</b><span>{c.headlineLabel}</span></div>
+          </header>
+
+          <div class={`gc-body${c.shots.length > 1 ? ' multi' : ''}`}>
+            <table class="gc-m">
+              <caption class="sr-only">Case {c.n} metrics, {c.period}</caption>
+              {c.metrics.some((m) => m.before) && (
+                <thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th><th scope="col"><span class="sr-only">Change</span></th></tr></thead>
+              )}
+              <tbody>
+                {c.metrics.map((m) => (
+                  <tr>
+                    <th scope="row">{m.label}</th>
+                    {m.before !== undefined ? <td class="b">{m.before}</td> : null}
+                    <td class="a" colspan={m.before === undefined ? 3 : undefined}>{m.after}</td>
+                    {m.before !== undefined && <td class="c">{m.change && <span>{m.change}</span>}</td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <div class="gc-shots">
+              {c.shots.map((s, si) => (
+                <figure>
+                  <a class="gc-shot" href={fulls[ci][si].src} target="_blank" rel="noopener">
+                    <Image src={s.img} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width:1024px) 560px, 100vw" loading="lazy" />
+                    <span class="zoom"><Icon name="search" />View full size</span>
+                  </a>
+                  <figcaption>{s.cap}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          <p class="gc-period small"><Icon name="clock" />{c.period} · Google Ads{c.extra && <> · <strong>{c.extra}</strong></>}</p>
+        </article>
+      ))}
+    </div>
+
+    <figure class="gextra" data-reveal>
+      <a class="gc-shot" href={extraFull.src} target="_blank" rel="noopener">
+        <Image src={adsExtra.img} alt={adsExtra.alt} widths={[480, 800, 1200]} sizes="(min-width:1024px) 900px, 100vw" loading="lazy" />
+        <span class="zoom"><Icon name="search" />View full size</span>
+      </a>
+      <figcaption class="small muted">Also from the portfolio: {adsExtra.cap}</figcaption>
+    </figure>
+    <p class="gnote small muted">Screenshots supplied from client accounts. One-day snapshots show a single day, not an average. Results depend on market, budget and offer, and past results don't guarantee future ones.</p>
+  </div>
+</section>
+
+<style>
+.gads-head{display:grid;gap:var(--space-7);align-items:end;margin-bottom:var(--space-8)}
+.gads-head .sec-head{margin-bottom:0}
+@media(min-width:1024px){.gads-head{grid-template-columns:7fr 5fr;gap:var(--space-8)}}
+.case-tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:4px 14px 4px 4px;border-radius:var(--radius-pill);border:1px solid var(--border-strong)}
+.case-tag b{padding:6px 12px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950);font-size:12px}
+.gads-index{display:grid;gap:6px}
+.gads-index a{display:grid;grid-template-columns:36px auto 1fr;gap:12px;align-items:center;padding:10px 14px;border-radius:var(--radius-md);background:var(--forest-800);border:1px solid var(--border);text-decoration:none;color:var(--cream-50);transition:border-color var(--dur-fast),transform var(--dur-fast) var(--ease-out-quart)}
+.gads-index a:hover{border-color:var(--gold-400);transform:translateX(4px)}
+.gads-index b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--forest-950);color:var(--gold-400)}
+.gads-index span{font-size:18px;font-weight:700;color:var(--gold-400);letter-spacing:-.02em}
+.gads-index small{font-size:13px;color:var(--sage-300)}
+
+.gcases{display:grid;gap:var(--space-6)}
+.gcase{scroll-margin-top:96px;display:grid;gap:var(--space-5);padding:var(--space-6);border-radius:var(--radius-xl);background:var(--forest-900);border:1px solid var(--border)}
+.gcase:target{border-color:var(--gold-400);box-shadow:var(--shadow-glow)}
+.gc-top{display:grid;gap:var(--space-4);grid-template-columns:auto 1fr}
+@media(min-width:900px){.gc-top{grid-template-columns:auto 1fr auto;align-items:start;gap:var(--space-5)}}
+.gc-n{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:700;background:var(--gold-400);color:var(--forest-950)}
+.gc-t{display:grid;gap:6px}
+.gc-tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-300)}
+.gc-t p{font-size:16px;max-width:60ch}
+.gc-big{grid-column:1/-1;display:grid;gap:2px;padding:var(--space-4) var(--space-5);border-radius:var(--radius-md);background:var(--forest-950);border:1px solid var(--border-strong)}
+@media(min-width:900px){.gc-big{grid-column:auto;text-align:right;min-width:220px}}
+.gc-big b{font-size:clamp(30px,3.6vw,44px);line-height:1;letter-spacing:-.04em;color:var(--gold-400)}
+.gc-big span{font-size:13px;color:var(--sage-300)}
+
+.gc-body{display:grid;gap:var(--space-5);align-items:start}
+@media(min-width:1024px){.gc-body{grid-template-columns:5fr 7fr}}
+.gc-m{width:100%;border-collapse:collapse;font-size:15px}
+.gc-m th,.gc-m td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left}
+.gc-m thead th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-300);font-weight:700}
+.gc-m tbody th{font-weight:500;color:var(--sage-300)}
+.gc-m td.b{color:var(--sage-300);text-decoration:line-through;text-decoration-color:rgba(169,187,165,.5)}
+.gc-m td.a{font-weight:700;font-size:17px;color:var(--cream-50)}
+.gc-m td.c span{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950);white-space:nowrap}
+.gc-shots{display:grid;gap:var(--space-3)}
+.multi .gc-shots{grid-template-columns:1fr}
+@media(min-width:640px){.multi .gc-shots{grid-template-columns:1fr 1fr}.multi .gc-shots figure:nth-child(3){grid-column:1/-1}}
+.gc-shots figure,.gextra{margin:0;display:grid;gap:6px}
+.gc-shots figcaption{font-size:13px;font-weight:600;color:var(--sage-300)}
+.gc-shot{position:relative;display:block;border-radius:var(--radius-md);overflow:hidden;background:#fff;border:1px solid var(--border-strong);transition:transform var(--dur-base) var(--ease-out-quart),box-shadow var(--dur-base)}
+.gc-shot:hover{transform:translateY(-3px);box-shadow:var(--shadow-glow)}
+.gc-shot :global(img){display:block;width:100%;height:auto}
+.zoom{position:absolute;left:10px;bottom:10px;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:5px 10px;border-radius:var(--radius-pill);background:var(--forest-950);color:var(--cream-50)}
+.zoom :global(svg){width:13px;height:13px;color:var(--gold-400)}
+.gc-period{display:flex;gap:8px;align-items:flex-start;color:var(--sage-300)}
+.gc-period :global(svg){width:15px;height:15px;flex:none;margin-top:3px}
+.gc-period strong{color:var(--cream-50);font-weight:600}
+.gextra{margin-top:var(--space-7);max-width:900px}
+.gnote{margin-top:var(--space-5);max-width:none}
+@media(prefers-reduced-motion:reduce){.gc-shot,.gads-index a{transition:none}}
+</style>

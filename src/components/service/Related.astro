@@ -1,0 +1,46 @@
+---
+// Related services: compact horizontal row of 3 links. Towing SEO (home) first.
+import Icon from '../Icon.astro';
+interface Props { items: { title: string; href: string; detail: string; anchor?: string; tag?: string; icon: string }[] }
+const { items } = Astro.props;
+---
+<section id="related" class="sec rel-sec" data-theme="forest" aria-labelledby="h-rel">
+  <div class="wrap">
+    <h2 id="h-rel" class="h3 sv-in">Related services</h2>
+    <ul class="rel">
+      {items.slice(0, 3).map((r) => (
+        <li class="sv-in">
+          <a href={r.href}>
+            <span class="r-ico"><Icon name={r.icon} /></span>
+            <span class="r-txt">
+              {r.tag && <em>{r.tag}</em>}
+              <b>{r.anchor ?? r.title}</b>
+              <small>{r.detail}</small>
+            </span>
+            <span class="r-go"><Icon name="arrow-up-right" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+.rel-sec{padding-block:var(--space-8)}
+.rel-sec h2{margin-bottom:var(--space-5)}
+.rel{display:grid;gap:var(--space-3)}
+@media(min-width:900px){.rel{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rel a{display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-4);align-items:center;height:100%;padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--forest-800);border:1px solid var(--border);text-decoration:none;color:var(--cream-50);transition:transform var(--dur-base) var(--ease-out-quart),border-color var(--dur-base)}
+.rel a:hover{transform:translateY(-4px);border-color:var(--gold-400)}
+.rel li:first-child a{border-color:var(--border-strong)}
+.r-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--forest-950);color:var(--gold-400)}
+.rel li:first-child .r-ico{background:var(--gold-400);color:var(--forest-950)}
+.r-ico :global(svg){width:20px;height:20px}
+.r-txt{display:grid;gap:2px}
+.r-txt em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-400)}
+.r-txt b{font-size:17px;font-weight:600;text-transform:none}
+.r-txt small{font-size:13px;color:var(--sage-300)}
+.r-go{color:var(--gold-400)}
+.r-go :global(svg){width:18px;height:18px}
+@media(prefers-reduced-motion:reduce){.rel a{transition:none}}
+</style>

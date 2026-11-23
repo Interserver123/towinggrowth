@@ -1,0 +1,42 @@
+---
+// Who it's for: good fit vs not a fit.
+import Icon from '../Icon.astro';
+interface Props { yes: { t: string; d?: string }[]; no: { t: string; d?: string }[] }
+const { yes, no } = Astro.props;
+---
+<section id="fit" class="sec" data-theme="forest" aria-labelledby="h-fit">
+  <div class="wrap">
+    <div class="sec-head sv-in">
+      <span class="eyebrow">Who it's for</span>
+      <h2 id="h-fit" class="h2">Built for real towing operations</h2>
+    </div>
+    <div class="fit">
+      <div class="col yes sv-in">
+        <h3 class="h4"><span class="fi"><Icon name="shield" /></span>Good fit</h3>
+        <ul>{yes.map((f) => <li><b>{f.t}</b>{f.d && <span>{f.d}</span>}</li>)}</ul>
+      </div>
+      <div class="col no sv-in">
+        <h3 class="h4"><span class="fi"><Icon name="close" /></span>Not a fit</h3>
+        <ul>{no.map((f) => <li><b>{f.t}</b>{f.d && <span>{f.d}</span>}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fit{display:grid;gap:var(--space-4)}
+@media(min-width:900px){.fit{grid-template-columns:1fr 1fr}}
+.col{display:grid;gap:var(--space-5);align-content:start;padding:var(--space-6);border-radius:var(--radius-xl)}
+.yes{background:var(--forest-800);border:1px solid var(--gold-400)}
+.no{border:1px dashed var(--border-strong)}
+.col h3{display:flex;gap:var(--space-3);align-items:center}
+.fi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.fi :global(svg){width:20px;height:20px}
+.yes .fi{background:var(--gold-400);color:var(--forest-950)}
+.no .fi{border:1px solid var(--border-strong);color:var(--text-muted)}
+.col ul{display:grid}
+.col li{display:grid;gap:4px;padding-block:var(--space-4);border-top:1px solid var(--border)}
+.col li b{font-weight:600}
+.col li span{font-size:15px;color:var(--text-muted)}
+.no li b{color:var(--text-muted);text-decoration:line-through;text-decoration-color:var(--border-strong)}
+</style>

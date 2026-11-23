@@ -1,0 +1,182 @@
+---
+// Hero illustrations per service. Decorative (aria-hidden); a visible caption marks them as illustrations.
+import Icon from '../Icon.astro';
+interface Props { kind: 'gbp' | 'ads' | 'lsa' | 'web' | 'reviews' }
+const { kind } = Astro.props;
+const caps = {
+  gbp: 'Illustration: Google Maps pack for "towing near me" with your company at #1.',
+  ads: 'Illustration: a Google search ad for a towing company.',
+  lsa: 'Illustration: Local Services Ads for towing, your company first.',
+  web: 'Illustration: a towing website on a phone, built around the call button.',
+  reviews: 'Illustration: a towing company review rating card.',
+};
+---
+<figure class="hv">
+  <div class={`hv-card hv-${kind}`} aria-hidden="true">
+    {kind !== 'web' && kind !== 'reviews' && (
+      <div class="hv-search"><Icon name="search" /><span>{kind === 'gbp' ? 'towing near me' : kind === 'ads' ? 'tow truck near me' : 'towing service near me'}</span></div>
+    )}
+
+    {kind === 'gbp' && (
+      <>
+        <div class="hv-map">
+          <svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice"><path d="M0 30h320M0 78h320M60 0v120M160 0v120M250 0v120M0 10 320 100" /></svg>
+          {[['1', '58%', '22%'], ['2', '24%', '52%'], ['3', '80%', '60%']].map(([n, x, y], i) => (
+            <span class={`hv-pin${n === '1' ? ' gold' : ''}`} style={`left:${x};top:${y};--d:${i}`}><b>{n}</b></span>
+          ))}
+        </div>
+        <ol class="hv-list">
+          <li class="you"><span class="rk">1</span><div><b>Your Towing Co.</b><small>★★★★★ · Open 24 hours</small></div><span class="call"><Icon name="phone" /></span></li>
+          <li><span class="rk">2</span><div><b>Competitor A</b><small>★★★★☆ · Open 24 hours</small></div><span class="call ghost"><Icon name="phone" /></span></li>
+          <li><span class="rk">3</span><div><b>Competitor B</b><small>★★★★☆ · Closes 6 PM</small></div><span class="call ghost"><Icon name="phone" /></span></li>
+        </ol>
+      </>
+    )}
+
+    {kind === 'ads' && (
+      <>
+        <div class="hv-ad">
+          <span class="ad-tag">Sponsored</span>
+          <small class="ad-url">yourtowingco.com</small>
+          <b class="ad-h">24/7 Towing in Your City · Fast Dispatch</b>
+          <i></i><i class="s"></i>
+          <div class="ad-ext"><span class="call"><Icon name="phone" />Call now</span><span><Icon name="route" />Service area</span></div>
+        </div>
+        <div class="hv-in"><span class="hv-pulse"><Icon name="phone" /></span><div><b>Incoming call</b><small>From your ad · 2:07 AM</small></div></div>
+        <div class="hv-org"><small>competitor.com</small><b>Towing Service</b><i></i><i class="s"></i></div>
+      </>
+    )}
+
+    {kind === 'lsa' && (
+      <ol class="hv-lsa">
+        {[['Your Towing Co.', '4.9', true], ['Competitor A', '4.6', false], ['Competitor B', '4.4', false]].map(([n, r, you]) => (
+          <li class={you ? 'you' : ''}>
+            <span class="lsa-av"><Icon name="truck" /></span>
+            <div><b>{n}</b><small><span class="ok"><Icon name="shield" />Verified</span> · {r} ★ · Open 24/7</small></div>
+            <span class="call"><Icon name="phone" /></span>
+          </li>
+        ))}
+      </ol>
+    )}
+
+    {kind === 'web' && (
+      <div class="hv-phone">
+        <span class="notch"></span>
+        <div class="ph-top"><span class="logo-dot"></span><i></i></div>
+        <b class="ph-h">24/7 Towing in Your City</b>
+        <i class="ph-l"></i><i class="ph-l s"></i>
+        <span class="ph-call"><Icon name="phone" />Call dispatch now<span class="ring"></span></span>
+        <div class="ph-trust"><span>Flatbed</span><span>Heavy-duty</span><span>Lockouts</span></div>
+        <div class="ph-map"><svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 20h200M0 44h200M50 0v60M130 0v60" /></svg><span><Icon name="pin" /></span></div>
+      </div>
+    )}
+
+    {kind === 'reviews' && (
+      <div class="hv-rev">
+        <div class="rv-top"><b class="rv-score">4.9</b><div><span class="rv-st">{[0, 1, 2, 3, 4].map((i) => <i style={`--d:${i}`}>★</i>)}</span><small>Google reviews</small></div></div>
+        <ul class="rv-bars">{[[5, 0.86], [4, 0.1], [3, 0.03], [2, 0.01], [1, 0.02]].map(([n, w]) => <li><span>{n}</span><i style={`--w:${w}`}></i></li>)}</ul>
+        <div class="rv-new"><span class="rv-av"></span><div><small>New review</small><span class="rv-st sm">★★★★★</span><i></i><i class="s"></i></div></div>
+        <span class="rv-reply"><Icon name="mail" />Reply sent</span>
+      </div>
+    )}
+  </div>
+  <figcaption class="small muted">{caps[kind]}</figcaption>
+</figure>
+
+<style>
+.hv{display:grid;gap:var(--space-3);justify-items:center;margin:0;width:100%}
+.hv figcaption{text-align:center;max-width:42ch}
+.hv-card{width:100%;max-width:420px;display:grid;gap:var(--space-3);padding:var(--space-5);border-radius:var(--radius-xl);background:var(--forest-800);border:1px solid var(--border-strong);box-shadow:var(--shadow-card);position:relative}
+.hv-search{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--radius-pill);background:var(--cream-50);color:var(--forest-900);font-size:15px;font-weight:500}
+.hv-search :global(svg){width:18px;height:18px;flex:none}
+.call{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold-400);color:var(--forest-950);flex:none}
+.call.ghost{background:transparent;border:1px solid var(--border-strong);color:var(--gold-400)}
+.call :global(svg){width:16px;height:16px}
+
+/* gbp */
+.hv-map{position:relative;height:120px;border-radius:var(--radius-md);background:var(--forest-900);color:var(--forest-700);overflow:hidden}
+.hv-map svg{position:absolute;inset:0;width:100%;height:100%}
+.hv-map path,.ph-map path{stroke:currentColor;stroke-width:5;fill:none}
+.hv-pin{position:absolute;width:30px;height:30px;margin:-30px 0 0 -15px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;background:var(--sage-500);border:2px solid var(--forest-950);animation:drop var(--dur-slow) var(--ease-snap) both;animation-delay:calc(var(--d)*120ms + .3s)}
+.hv-pin b{transform:rotate(45deg);font-size:12px;color:var(--forest-950)}
+.hv-pin.gold{background:var(--gold-400);width:36px;height:36px;margin:-36px 0 0 -18px}
+@keyframes drop{from{opacity:0;translate:0 -14px}}
+.hv-list,.hv-lsa{display:grid;gap:8px}
+.hv-list li,.hv-lsa li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:var(--radius-md);background:var(--forest-900);border:1px solid var(--border)}
+.hv-list li.you,.hv-lsa li.you{border-color:var(--gold-400);background:var(--forest-950)}
+.rk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--forest-950)}
+.you .rk{background:var(--gold-400);color:var(--forest-950)}
+.hv-list b,.hv-lsa b{display:block;font-size:14px}
+.hv-list small,.hv-lsa small{display:block;font-size:12px;color:var(--sage-300)}
+
+/* ads */
+.hv-ad,.hv-org{display:grid;gap:6px;padding:var(--space-4);border-radius:var(--radius-md);background:var(--cream-50);color:var(--forest-900)}
+.hv-org{opacity:.45}
+.ad-tag{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--forest-900)}
+.ad-url,.hv-org small{font-size:12px;color:var(--sage-700)}
+.ad-h,.hv-org b{font-size:17px;line-height:1.25;color:var(--forest-800)}
+.hv-ad>i,.hv-org>i{display:block;height:6px;border-radius:3px;background:rgba(21,55,13,.14)}
+.hv-ad>i.s,.hv-org>i.s{width:62%}
+.ad-ext{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ad-ext span{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;padding:6px 12px;border-radius:var(--radius-pill);border:1px solid var(--border-strong)}
+.ad-ext .call{width:auto;height:auto;border-radius:var(--radius-pill);display:inline-flex;background:var(--forest-900);color:var(--cream-50);border-color:var(--forest-900)}
+.ad-ext :global(svg){width:14px;height:14px}
+
+.hv-ad{animation:adin .8s var(--ease-out-expo) .4s both}
+@keyframes adin{from{opacity:0;transform:translateY(-12px)}}
+.hv-in{justify-self:end;display:flex;gap:12px;align-items:center;margin-top:-4px;padding:10px 16px 10px 10px;border-radius:var(--radius-pill);background:var(--forest-950);border:1px solid var(--gold-400);box-shadow:var(--shadow-card);animation:callin .7s var(--ease-snap) 1.8s both}
+.hv-in b{display:block;font-size:13px}.hv-in small{font-size:11px;color:var(--sage-300)}
+.hv-pulse{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--gold-400);color:var(--forest-950);animation:wig 1.4s ease-in-out 2.5s 3}
+.hv-pulse :global(svg){width:16px;height:16px}
+@keyframes callin{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@keyframes wig{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
+
+/* lsa */
+.lsa-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--forest-800);color:var(--gold-400)}
+.lsa-av :global(svg){width:18px;height:18px}
+.ok{display:inline-flex;gap:3px;align-items:center;color:var(--gold-400);font-weight:600}
+.ok :global(svg){width:12px;height:12px}
+
+/* web */
+.hv-web{background:transparent;border:0;box-shadow:none;padding:0;justify-items:center}
+.hv-phone{position:relative;width:250px;padding:18px 14px 16px;border-radius:36px;background:var(--forest-950);border:2px solid var(--border-strong);box-shadow:var(--shadow-card),inset 0 0 0 6px var(--forest-900);display:grid;gap:10px}
+.notch{justify-self:center;width:70px;height:16px;border-radius:10px;background:var(--forest-900)}
+.ph-top{display:flex;align-items:center;gap:8px}
+.logo-dot{width:22px;height:22px;border-radius:6px;background:var(--gold-400)}
+.ph-top i{flex:1;height:6px;border-radius:3px;background:var(--forest-800)}
+.ph-h{font-size:20px;line-height:1.15;letter-spacing:-.02em}
+.ph-l{height:6px;border-radius:3px;background:var(--forest-800)}
+.ph-l.s{width:70%}
+.ph-call{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950);font-weight:700;font-size:14px}
+.ph-call :global(svg){width:16px;height:16px}
+.ring{position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--gold-400);animation:ring 2.2s var(--ease-out-quart) 1s infinite;opacity:0}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.08,1.5)}}
+.ph-trust{display:flex;gap:6px;flex-wrap:wrap}
+.ph-trust span{font-size:11px;font-weight:600;padding:4px 8px;border-radius:var(--radius-pill);border:1px solid var(--border)}
+.ph-map{position:relative;height:64px;border-radius:12px;background:var(--forest-900);color:var(--forest-700);overflow:hidden}
+.ph-map svg{position:absolute;inset:0;width:100%;height:100%}
+.ph-map span{position:absolute;left:55%;top:20%;width:24px;height:24px;color:var(--gold-400)}
+.ph-map span :global(svg){width:100%;height:100%}
+
+/* reviews */
+.rv-top{display:flex;gap:var(--space-4);align-items:center}
+.rv-score{font-size:56px;line-height:1;letter-spacing:-.04em}
+.rv-st{display:block;color:var(--gold-400);font-size:22px;letter-spacing:3px}
+.rv-st i{font-style:normal;display:inline-block;animation:pop var(--dur-slow) var(--ease-snap) both;animation-delay:calc(var(--d)*110ms + .3s)}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+.rv-st.sm{font-size:13px;letter-spacing:2px}
+.rv-top small,.rv-new small{display:block;font-size:12px;color:var(--sage-300)}
+.rv-bars{display:grid;gap:6px}
+.rv-bars li{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:center;font-size:12px;color:var(--sage-300)}
+.rv-bars i{height:8px;border-radius:4px;background:var(--forest-950);position:relative;overflow:hidden}
+.rv-bars i::after{content:"";position:absolute;inset:0;background:var(--gold-400);transform-origin:left;transform:scaleX(var(--w));animation:grow var(--dur-count) var(--ease-out-expo) .4s both}
+@keyframes grow{from{transform:scaleX(0)}}
+.rv-new{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:12px;border-radius:var(--radius-md);background:var(--forest-950);border:1px solid var(--border)}
+.rv-av{width:32px;height:32px;border-radius:50%;background:var(--sage-500)}
+.rv-new i{display:block;height:6px;border-radius:3px;background:var(--forest-800);margin-top:6px}
+.rv-new i.s{width:60%}
+.rv-reply{justify-self:end;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:6px 12px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950)}
+.rv-reply :global(svg){width:14px;height:14px}
+
+@media(prefers-reduced-motion:reduce){.hv-ad,.hv-in,.hv-pulse,.hv-pin,.rv-st i,.rv-bars i::after{animation:none}.ring{display:none}}
+</style>

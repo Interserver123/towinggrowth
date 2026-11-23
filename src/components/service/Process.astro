@@ -1,0 +1,63 @@
+---
+// Process road: horizontal on desktop, vertical on mobile, dashed lane line. 3–4 steps.
+// Optional `full` text sits in a native <details> so long step copy stays on the page without crowding the road.
+interface Props { steps: { title: string; detail: string; full?: string; sub?: string[] }[]; title?: string }
+const { steps, title = 'Audit, fix, grow, report' } = Astro.props;
+---
+<section id="process" class="sec proc" data-theme="forest" aria-labelledby="h-proc">
+  <div class="wrap">
+    <div class="sec-head sv-in">
+      <span class="eyebrow">How it works</span>
+      <h2 id="h-proc" class="h2">{title}</h2>
+    </div>
+    <ol class="road" style={`--n:${steps.length}`}>
+      {steps.map((s, i) => (
+        <li class="stop sv-in">
+          <span class="sign" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="stop-body">
+            <h3 class="h3">{s.title}</h3>
+            <p class="muted">{s.detail}</p>
+            {s.sub && <ul class="subs">{s.sub.map((t) => <li>{t}</li>)}</ul>}
+            {s.full && (
+              <details class="more">
+                <summary>Read the full step</summary>
+                <div set:html={s.full} />
+              </details>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+.proc{overflow:hidden}
+.road{position:relative;display:grid;gap:var(--space-6);padding-left:64px}
+/* asphalt + lane line (vertical on mobile) */
+.road::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:32px;border-radius:var(--radius-pill);background:var(--forest-900);border:1px solid var(--border)}
+.road::after{content:"";position:absolute;left:27px;top:16px;bottom:16px;width:2px;background:repeating-linear-gradient(to bottom,var(--gold-400) 0 24px,transparent 24px 40px)}
+.stop{position:relative;z-index:1}
+.sign{position:absolute;left:-64px;top:0;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:16px;background:var(--gold-400);color:var(--forest-950);box-shadow:0 0 0 6px var(--forest-950);z-index:1}
+.stop-body{display:grid;gap:var(--space-3);padding:var(--space-5) var(--space-6);border-radius:var(--radius-lg);background:var(--forest-800);border:1px solid var(--border);transition:transform var(--dur-base) var(--ease-out-quart),border-color var(--dur-base)}
+.stop:hover .stop-body{transform:translateY(-4px);border-color:var(--border-strong)}
+.stop-body p{font-size:16px}
+.subs{display:flex;flex-wrap:wrap;gap:6px}
+.subs li{font-size:13px;font-weight:600;padding:5px 10px;border-radius:var(--radius-pill);border:1px solid var(--border-strong)}
+.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--gold-400);min-height:44px;display:flex;align-items:center;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";margin-left:8px;transition:transform var(--dur-base)}
+.more[open] summary::after{transform:rotate(45deg)}
+.more div{display:grid;gap:var(--space-3);font-size:15px;color:var(--sage-300)}
+.more div :global(p){max-width:none}
+.more div :global(b){color:var(--cream-50)}
+
+@media(min-width:1024px){
+  .road{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--space-5);padding:96px 0 0}
+  .road::before{left:0;right:0;top:20px;bottom:auto;width:auto;height:40px}
+  .road::after{left:24px;right:24px;top:39px;bottom:auto;width:auto;height:2px;background:repeating-linear-gradient(90deg,var(--gold-400) 0 24px,transparent 24px 40px)}
+  .sign{left:var(--space-6);top:-96px;margin-top:12px}
+  .stop::before{content:"";position:absolute;left:calc(var(--space-6) + 27px);top:-28px;height:28px;width:2px;background:var(--border-strong)}
+}
+@media(prefers-reduced-motion:reduce){.stop-body{transition:none}}
+</style>
