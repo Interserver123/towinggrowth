@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+
+const title = 'Page Not Found | TowingGrowth';
+const description = "This page took a wrong turn. Find towing SEO, Google Business Profile, ads and more from the links below.";
+
+const links = [
+  { t: 'Towing SEO', d: 'The core retainer: map pack + website rankings', h: '/', icon: 'chart-up' },
+  { t: 'Google Business Profile', d: 'Win the map pack for "towing near me"', h: '/google-business-profile-for-towing/', icon: 'pin' },
+  { t: 'Free map pack audit', d: 'See exactly where you rank today', h: '/free-audit/', icon: 'search' },
+  { t: 'Case studies', d: 'Real towing SEO and Google Ads results', h: '/case-studies/', icon: 'shield' },
+];
+---
+<Base {title} {description} noindex={true}>
+  <div class="hero-wrap">
+    <section class="panel grain guides nf" data-theme="forest" data-hero aria-labelledby="h-404">
+      <div class="nf-bg" aria-hidden="true">
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><path d="M0 110h1200M0 290h1200M0 500h1200M180 0v700M430 0v700M700 0v700M960 0v700M0 40 1200 420" /></svg>
+      </div>
+      <div class="wrap nf-in">
+        <div class="nf-grid">
+          <div class="nf-copy">
+            <span class="eyebrow">404</span>
+            <h1 id="h-404" class="display-l">This page took a <span class="acc">wrong turn</span></h1>
+            <p class="body-l muted">No tow truck for this one. The page you're looking for was moved, renamed, or never existed. Try the home page, or one of the links below.</p>
+            <div class="hero-ctas">
+              <Button href="/">Back to home</Button>
+              <a class="tlink" href="/free-audit/">Get your free map pack audit</a>
+            </div>
+          </div>
+          <div class="nf-num" aria-hidden="true">
+            <span class="dig">4</span><span class="dig pin-dig"><Icon name="pin" /></span><span class="dig">4</span>
+          </div>
+        </div>
+        <ul class="nf-links">
+          {links.map((l) => (
+            <li>
+              <a href={l.h}>
+                <span class="nl-ico"><Icon name={l.icon} /></span>
+                <span class="nl-txt"><b>{l.t}</b><small>{l.d}</small></span>
+                <Icon name="arrow-up-right" class="nl-go" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+.nf{padding-block:calc(var(--space-9) + 40px) var(--space-9)}
+.nf-bg{position:absolute;inset:0;color:var(--forest-700);opacity:.45;pointer-events:none}
+.nf-bg svg{width:100%;height:100%}
+.nf-bg path{stroke:currentColor;stroke-width:5;fill:none}
+.nf-in{position:relative;z-index:2}
+.nf-grid{display:grid;gap:var(--space-8);align-items:center}
+@media(min-width:900px){.nf-grid{grid-template-columns:7fr 5fr}}
+.nf-copy{display:grid;gap:var(--space-5);justify-items:start}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--space-5);align-items:center}
+.nf-num{display:flex;justify-content:center;align-items:center;gap:var(--space-3)}
+.dig{font-size:clamp(90px,14vw,180px);font-weight:700;line-height:1;letter-spacing:-.04em;color:var(--gold-400);font-variant-numeric:tabular-nums}
+.pin-dig{width:1ch;height:clamp(90px,14vw,180px);display:grid;place-items:center;color:var(--cream-50)}
+.pin-dig :global(svg){width:60%;height:60%}
+.nf-links{display:grid;gap:var(--space-3);margin-top:var(--space-9);border-top:1px solid var(--border);padding-top:var(--space-7)}
+@media(min-width:768px){.nf-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nf-links a{display:grid;grid-template-columns:44px 1fr auto;gap:var(--space-4);align-items:center;padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--forest-800);border:1px solid var(--border);text-decoration:none;color:var(--cream-50);transition:transform var(--dur-base) var(--ease-out-quart),border-color var(--dur-base)}
+.nf-links a:hover{transform:translateY(-3px);border-color:var(--gold-400)}
+.nl-ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--forest-950);color:var(--gold-400)}
+.nl-ico :global(svg){width:20px;height:20px}
+.nl-txt{display:grid;gap:2px}
+.nl-txt b{font-size:16px;font-weight:600}
+.nl-txt small{font-size:13px;color:var(--sage-300)}
+.nl-go{width:16px;height:16px;color:var(--gold-400)}
+@media(max-width:639px){.nf{padding-block:calc(var(--space-7) + 56px) var(--space-8)}}
+</style>

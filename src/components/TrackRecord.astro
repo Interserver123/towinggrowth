@@ -2,17 +2,17 @@
 import { Image, getImage } from 'astro:assets';
 import Icon from './Icon.astro';
 import { clientB } from '../data/client-b';
-const { head = true } = Astro.props;
+const { head = true, only, heading, lead } = Astro.props as { head?: boolean; only?: ('calls' | 'revenue' | 'content' | 'speed')[]; heading?: string; lead?: string };
 const T = head ? 'h4' : 'h3';
 // One client, name private. Order on the home page: results first, then the work.
-const order = ['calls', 'revenue', 'content', 'speed'];
+const order = only ?? ['calls', 'revenue', 'content', 'speed'];
 const items = order.map((k) => clientB.items.find((i) => i.key === k)!).map((i) => ({ ...i, id: i.key === 'content' ? 'proof-content' : i.key === 'speed' ? 'proof-speed' : undefined, period: i.source }));
 const full = await Promise.all(items.map((i) => getImage({ src: i.img, format: 'webp', width: i.img.width })));
 ---
 <div class="track" data-reveal>
   {head && <div class="tr-head">
-    <h3 class="h3">Another client, four results</h3>
-    <p class="muted">Traffic, calls, revenue, content and speed, all from one client account. Their name stays private, so every screenshot is watermarked. <a class="ulink" href="/case-studies/#client-b">Read the full case study</a></p>
+    <h3 class="h3">{heading ?? `Another client, ${items.length === 4 ? 'four' : items.length === 2 ? 'two' : items.length} result${items.length === 1 ? '' : 's'}`}</h3>
+    <p class="muted">{lead ?? 'Traffic, calls, revenue, content and speed, all from one client account.'} Their name stays private, so every screenshot is watermarked. <a class="ulink" href="/case-studies/#client-b">Read the full case study</a></p>
   </div>}
   <div class="tr-grid">
     {items.map((it, i) => (

@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+
+const title = 'Towing SEO Blog | Tips for More Calls | TowingGrowth';
+const description = 'Towing SEO tips on the Google Maps pack, Google Business Profile, keywords and reviews. Written for towing company owners, not marketers.';
+const SITE = 'https://towinggrowth.com/';
+const URL_ = `${SITE}blog/`;
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` } },
+    {
+      '@type': 'Blog', '@id': `${URL_}#blog`, name: 'TowingGrowth Blog', url: URL_, publisher: { '@id': `${SITE}#org` },
+      blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE}blog/${p.id}/`, datePublished: p.data.pubDate.toISOString() })),
+    },
+  ],
+};
+---
+<Base {title} {description} canonical={URL_} {schema}>
+  <PageHero crumb="Blog" labelledby="h-hero">
+    <span class="eyebrow">Towing SEO blog</span>
+    <h1 id="h-hero" class="display-l">Straight talk on <span class="acc">towing SEO</span></h1>
+    <p class="body-l muted">Short, specific posts that back up our <a class="ulink" href="/">towing SEO</a> work: the Google Maps pack, Google Business Profile, keywords and reviews, written for towing owners, not marketers.</p>
+  </PageHero>
+
+  <section class="sec" data-theme="cream" aria-labelledby="h-posts">
+    <div class="wrap">
+      <h2 id="h-posts" class="sr-only">All posts</h2>
+      <ol class="bl-grid">
+        {posts.map((post, i) => (
+          <li data-reveal style={`--i:${i % 3}`}>
+            <article class="card">
+              <span class="tag">{fmt(post.data.pubDate)}</span>
+              <h3 class="h3"><a class="stretch" href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+              <p>{post.data.excerpt}</p>
+              <span class="bl-read">Read the post <Icon name="arrow-up-right" /></span>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+.bl-grid{display:grid;gap:var(--space-5)}
+@media(min-width:768px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.bl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bl-grid .card{height:100%}
+.bl-read{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--accent-text)}
+.bl-read :global(svg){width:16px;height:16px}
+</style>

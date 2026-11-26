@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const SITE = 'https://towinggrowth.com/';
+const URL_ = `${SITE}blog/${post.id}/`;
+
+const title = post.data.title;
+const { description } = post.data;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+const relatedMap: Record<string, { href: string; label: string; detail: string }> = {
+  'towing-seo': { href: '/', label: 'Towing SEO', detail: 'The core retainer: map pack + website rankings in one plan.' },
+  gbp: { href: '/google-business-profile-for-towing/', label: 'Google Business Profile', detail: 'Win the map pack for "towing near me."' },
+  ads: { href: '/towing-google-ads/', label: 'Google Ads', detail: 'A 30-day quick win while SEO builds.' },
+  lsa: { href: '/local-services-ads-for-towing/', label: 'Local Services Ads', detail: 'Pay per lead, at the top of the page.' },
+  web: { href: '/towing-website-design/', label: 'Website design', detail: 'Fast sites built around the call button.' },
+  reviews: { href: '/towing-review-management/', label: 'Review management', detail: 'A compliant system for more Google reviews.' },
+};
+const rel = relatedMap[post.data.related];
+
+const posts = await getCollection('blog');
+const more = posts.filter((p) => p.id !== post.id).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 2);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting', '@id': `${URL_}#post`, url: URL_, headline: post.data.title, description,
+      datePublished: post.data.pubDate.toISOString(), dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+      author: { '@id': `${SITE}about/#ratul-roy` }, publisher: { '@id': `${SITE}#org` },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': URL_ }, isPartOf: { '@id': `${SITE}blog/#blog` },
+    },
+    { '@type': 'Person', '@id': `${SITE}about/#ratul-roy`, name: 'Ratul Roy', jobTitle: 'Founder, Local SEO Specialist', url: `${SITE}about/`, worksFor: { '@id': `${SITE}#org` } },
+  ],
+};
+---
+<Base {title} {description} canonical={URL_} {schema}>
+  <PageHero crumb={post.data.title} trail={[['Blog', '/blog/']]} labelledby="h-hero">
+    <span class="eyebrow">{fmt(post.data.pubDate)} · Towing SEO</span>
+    <h1 id="h-hero" class="display-l">{post.data.title}</h1>
+    <p class="body-l muted">By <strong>Ratul Roy</strong>, Founder · <a class="tlink" href="/about/">About Ratul</a></p>
+  </PageHero>
+
+  <section class="sec post" data-theme="cream" aria-labelledby="h-hero">
+    <div class="wrap post-grid">
+      <article class="post-body">
+        <div class="answer-box">
+          <span class="ab-q">A</span>
+          <p>{post.data.answer}</p>
+        </div>
+        <div class="prose"><Content /></div>
+
+        <div class="post-cta">
+          <div><p class="h4">Want this done for your towing company?</p><p class="muted">{rel.detail}</p></div>
+          <Button href={rel.href}>See {rel.label}</Button>
+        </div>
+      </article>
+
+      <aside class="post-aside">
+        <div class="aside-box">
+          <p class="as-l">Get your free audit</p>
+          <p class="muted small">We'll show you exactly where you rank in the map pack today.</p>
+          <Button href="/free-audit/">Get Your Free Map Pack Audit</Button>
+        </div>
+        {more.length > 0 && (
+          <div class="aside-box">
+            <p class="as-l">More from the blog</p>
+            <ul class="more-list">
+              {more.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a></li>)}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+.post-grid{display:grid;gap:var(--space-8)}
+@media(min-width:1024px){.post-grid{grid-template-columns:7fr 4fr;gap:var(--space-9)}.post-aside{position:sticky;top:120px;align-self:start}}
+
+.answer-box{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-6);margin-bottom:var(--space-8);border-radius:var(--radius-lg);background:var(--forest-900);color:var(--cream-50);border:1px solid var(--border-strong)}
+.ab-q{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--gold-400);color:var(--forest-950);flex:none}
+.answer-box p{font-size:18px;line-height:1.55;margin:0}
+
+.prose{display:grid;gap:var(--space-4);font-size:17px;line-height:1.7;color:var(--text)}
+.prose :global(h2){font-size:28px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin-top:var(--space-7)}
+.prose :global(h3){font-size:21px;line-height:1.25;font-weight:600;margin-top:var(--space-5)}
+.prose :global(p){max-width:68ch}
+.prose :global(ul),.prose :global(ol){display:grid;gap:10px;padding-left:1.4em;max-width:68ch}
+.prose :global(li){padding-left:4px}
+.prose :global(ul){list-style:disc}
+.prose :global(ol){list-style:decimal}
+.prose :global(a){color:var(--accent-text);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:.2em}
+.prose :global(a:hover){text-decoration-color:currentColor}
+.prose :global(strong){font-weight:700}
+
+.post-cta{margin-top:var(--space-9);display:flex;flex-wrap:wrap;gap:var(--space-5);align-items:center;justify-content:space-between;padding:var(--space-6);border-radius:var(--radius-lg);border:1px dashed var(--border-strong)}
+
+.aside-box{display:grid;gap:var(--space-3);padding:var(--space-6);border-radius:var(--radius-lg);background:var(--bg-raised);border:1px solid var(--border);margin-bottom:var(--space-5)}
+.as-l{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.more-list{display:grid;gap:var(--space-2)}
+.more-list a{display:block;font-size:15px;font-weight:600;text-decoration:none;color:var(--text);padding-block:6px;border-top:1px solid var(--border)}
+.more-list li:first-child a{border-top:0}
+.more-list a:hover{color:var(--accent-text)}
+</style>

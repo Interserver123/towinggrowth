@@ -1,0 +1,106 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import Portfolio from '../components/Portfolio.astro';
+
+const title = 'Towing Review Management, More Google Reviews | TowingGrowth';
+const description = "Review management for towing companies: a compliant system to get more Google reviews after every tow, and replies to every review, good or bad.";
+const SITE = 'https://towinggrowth.com/';
+const URL_ = `${SITE}towing-review-management/`;
+
+const problems = [
+  { title: 'Nobody asks for a review', before: 'A tow job ends the moment the driver is back on the road. Nobody is thinking about Google at that point, so the review never happens unless someone asks.', after: 'A text goes out right after the job, with a direct link to your Google review form, while the relief of getting towed is still fresh.' },
+  { title: 'The review link is buried', before: 'Linking to your profile\'s main page makes the customer hunt for the review button. Most give up before they find it.', after: 'A direct link that opens straight to the review box, one tap from the text message.' },
+  { title: 'Bad reviews go unanswered', before: 'An angry impound or private-property review sitting with no reply looks like the business doesn\'t care, and the next driver reads it before they call.', after: 'Every review gets a calm, specific reply, written to the next driver reading it as much as to the original customer.' },
+  { title: 'Review gating or incentives', before: 'Asking only happy customers for a review, or paying for reviews, both break Google\'s guidelines and put the whole profile at risk of suspension.', after: 'Every customer gets the same request. No gating, no payment, no review swaps with other businesses.' },
+];
+
+const answerPoints = [
+  { title: 'Review count and score affect ranking', detail: "Google's own guidance includes review count and review score as local ranking factors, alongside relevance and distance." },
+  { title: 'Reviews are the last trust check', detail: 'A driver comparing two map pack listings often decides on stars and recency before anything else. A thin review count next to a competitor with hundreds costs the call.' },
+  { title: 'Replies matter as much as the review', detail: 'A reply shows the next searcher someone is actually running the business, and it\'s where you get the last word on a hard review.' },
+];
+
+const included = [
+  { title: 'Text-after-job review request', detail: 'An automatic text with a direct review link, sent right after each job while it\'s still fresh.' },
+  { title: 'One-tap review link setup', detail: 'A link that opens straight to your Google review box, not your profile\'s main page.' },
+  { title: 'Reply templates for every situation', detail: 'Written responses for the common cases, including impound and private-property tows, that stay calm and specific.' },
+  { title: 'Weekly review monitoring', detail: 'New reviews checked and replied to within days, not left to pile up.' },
+  { title: 'Fake and policy-violating review reports', detail: 'Reviews that break Google\'s guidelines, like competitor spam, get reported through the right channel.' },
+  { title: 'Monthly report in review count and score', detail: 'A short report: new reviews, current score, and how you compare to the listings above you.' },
+];
+
+const steps = [
+  { title: 'Audit', detail: "We check your current review count, score and reply rate against the two companies above you.", sub: ['Review count check', 'Competitor comparison'], full: '<p><b>Review audit.</b> We check your current count, score and how many reviews have a reply, against the companies currently ahead of you in the map pack.</p>' },
+  { title: 'Fix', detail: 'The text-after-job system goes live, and every open review gets a reply.', sub: ['Text system setup', 'Reply backlog cleared'], full: '<p><b>System setup.</b> The review request text and one-tap link go live, and we clear the backlog of unanswered reviews with calm, specific replies.</p>' },
+  { title: 'Grow', detail: 'New reviews come in steadily after each job, not in a sudden, unnatural burst.', sub: ['Steady request flow'], full: '<p><b>Steady growth.</b> A review request after every job, at a natural pace, avoids the sudden spikes that can trigger a review removal sweep.</p>' },
+  { title: 'Report', detail: 'Monthly: new reviews, current score, and reply rate.', sub: ['Monthly report'], full: '<p><b>Monthly report.</b> Review count, score and reply rate, compared with where you stood the month before.</p>' },
+];
+
+const faqs: [string, string][] = [
+  ['Can you guarantee a certain number of reviews?', "No, and anyone who guarantees a number is either buying fake reviews or guessing. What we can do is put a system in place that asks every real customer, at the right moment, and reply to every review that comes in. The volume follows from how many jobs you run and how well the ask works."],
+  ['Is it against Google\'s rules to ask for reviews?', "No. Asking customers for honest reviews is allowed and expected. What's against the rules is incentivizing reviews, gating requests to only happy customers, review swaps with other businesses, or posting fake reviews as staff. We only do the compliant version."],
+  ['What if I get a bad review from an impound or a dispute?', "We write a calm, specific reply addressing what happened, aimed as much at the next driver reading it as at the original customer. We can't remove a review just because it's negative, but we can flag ones that clearly break Google's policies, like competitor spam or reviews from someone who was never a customer."],
+  ['How fast will my review score improve?', "It depends on how many jobs you run and your current count and score. A thin starting point with steady new reviews can move visibly within a couple of months; a single bad review next to hundreds of good ones barely moves the average. We don't promise a specific timeline."],
+  ['Do you reply to every review, or just the bad ones?', "Every review gets a reply where possible. Positive replies are short and specific; negative ones get more care, since they're the ones the next searcher reads most closely before deciding."],
+  ['Is this part of towing SEO, or separate?', "Review growth is one piece of the towing SEO retainer, since review count and score are a ranking factor alongside your profile categories and service area. It's also sold as its own add-on if you want review management without the full retainer."],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${URL_}#service` } },
+    { '@type': 'Service', '@id': `${URL_}#service`, name: 'Review Management for Towing Companies', serviceType: 'Online review management', url: URL_, areaServed: 'US', provider: { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE } },
+    { '@type': 'FAQPage', '@id': `${URL_}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<ServicePage
+  {title} {description} canonical={URL_} {schema}
+  breadcrumb="Review Management"
+  eyebrow="Towing reviews · Add-on"
+  h1="More Google reviews for your towing company,"
+  h1Accent="the compliant way"
+  promise={'A text after every job, a reply to every review, and no shortcuts that put your profile at risk. Review growth feeds directly into your <a href="/">towing SEO</a>.'}
+  heroVisual="reviews"
+  proof={[
+    { v: 'Towing only', t: 'No other trades, no generic agency work', icon: 'truck' },
+    { v: '5+ years', t: 'in local SEO and reputation work', icon: 'clock' },
+    { v: '50+', t: 'local business projects', icon: 'chart-up' },
+    { v: 'Founder-led', t: 'Ratul Roy signs off every reply template', icon: 'shield' },
+  ]}
+  problemsTitle="Why towing companies fall behind on reviews"
+  problemsLead="The same few gaps show up in almost every towing profile we audit."
+  {problems}
+  answer={{ q: 'Do Google reviews really affect map pack ranking?', a: "Yes. Google's own local ranking guidance names review count and review score as factors, alongside relevance and distance. Reviews also decide whether a driver calls you or the listing next to you. A steady flow of new reviews, with a reply on each one, helps both your map pack position and how many searchers actually pick up the phone." }}
+  {answerPoints}
+  includedTitle="Everything in the review growth system"
+  {included}
+  stepsTitle="Audit, fix, grow, report"
+  {steps}
+  fitYes={[
+    { t: 'You run jobs but rarely ask for reviews', d: 'The easiest reviews to win are the ones nobody asks for yet.' },
+    { t: 'You have unanswered reviews sitting on your profile', d: "We'll clear the backlog with real, specific replies." },
+    { t: 'You\'re behind the competitors above you in the map pack', d: 'Review count and score are part of closing that gap.' },
+    { t: 'You want it done without buying or gating reviews', d: 'Compliant growth only, every time.' },
+  ]}
+  fitNo={[
+    { t: 'You want a guaranteed number of 5-star reviews', d: "We can't promise a number, and nobody honestly can." },
+    { t: 'You want to filter out unhappy customers from asking', d: "Review gating breaks Google's guidelines. We don't do it." },
+    { t: 'You want reviews without fixing a suspended or spammy profile first', d: "We'll flag that issue before review growth can help." },
+  ]}
+  related={[
+    { title: 'Towing SEO', anchor: 'towing SEO', href: '/', tag: 'Core retainer', icon: 'chart-up', detail: 'Profile, website, citations and reviews that keep bringing calls after ads stop.' },
+    { title: 'Google Business Profile', href: '/google-business-profile-for-towing/', tag: 'Map pack', icon: 'pin', detail: 'The listing your reviews actually show up on.' },
+    { title: 'Website design', href: '/towing-website-design/', tag: 'Add-on', icon: 'globe', detail: 'A fast site that backs up the trust your reviews build.' },
+  ]}
+  {faqs}
+  faqTitle="Review management questions towing owners ask"
+  ctaTitle="See how your reviews compare before you"
+  ctaAccent="ask for the next one"
+>
+  <section id="review-proof" class="sec" data-theme="cream" aria-labelledby="h-pf">
+    <div class="wrap">
+      <Portfolio level="h2" top={false} />
+    </div>
+  </section>
+</ServicePage>

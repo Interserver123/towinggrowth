@@ -1,0 +1,151 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import Icon from '../components/Icon.astro';
+
+const title = 'Local Services Ads for Towing Companies | TowingGrowth';
+const description = "Local Services Ads for towing companies: the Google Guaranteed badge, pay-per-lead pricing, and top-of-page placement above regular ads and the map pack.";
+const SITE = 'https://towinggrowth.com/';
+const URL_ = `${SITE}local-services-ads-for-towing/`;
+
+const problems = [
+  { title: 'Screening and background checks fail', before: "LSA requires a background check on the business and, in some states, on drivers. A past issue or a mismatch between your license and business name can get the application stuck for weeks.", after: 'We walk through the exact documents Google asks for before you apply, so the check runs clean the first time.' },
+  { title: 'Wrong job types turned on', before: 'LSA lets you pick which jobs you accept leads for. Leaving every box checked brings leads for jobs you don\'t actually run, and you pay for each one.', after: 'We turn on only the job types you dispatch for, and review the list every month as your services change.' },
+  { title: 'Disputing bad leads never happens', before: 'Wrong numbers, job-seeker calls and spam leads are disputable for a refund, but Google won\'t find them for you. Owners who don\'t check lose that money for good.', after: 'Every lead gets reviewed, and we file disputes on the ones that qualify for a credit.' },
+  { title: 'Budget set once and forgotten', before: 'LSA budget controls how many leads you get per week. Set it once at setup and never revisit it, and you either run dry in your busiest weeks or overspend in your slowest ones.', after: 'We adjust your weekly budget against call volume and season, not a number picked once and left alone.' },
+];
+
+const answerPoints = [
+  { title: 'The Google Guaranteed badge', detail: 'Approved businesses get a green checkmark badge that shows in the ad. For a stranded driver comparing two numbers, that badge is often the deciding factor.' },
+  { title: 'Pay per lead, not per click', detail: "You're charged when someone calls or messages through the ad, not for every click. A click that never turns into contact costs nothing." },
+  { title: 'Above the map pack', detail: 'LSAs show at the very top of the results, above both regular ads and the map pack, for the searches Google serves them on.' },
+];
+
+const included = [
+  { title: 'Application and screening support', detail: 'We guide the business verification, license checks and background check steps so the application goes through clean.' },
+  { title: 'Job type and service area setup', detail: 'Only the job types you actually dispatch for, in the real radius your trucks cover.' },
+  { title: 'Profile and photo setup', detail: 'Your LSA profile, hours, services and photos kept current, the same way a Google Business Profile would be.' },
+  { title: 'Weekly budget management', detail: 'Budget adjusted against lead volume and season, not left on a number set once at launch.' },
+  { title: 'Lead review and dispute filing', detail: 'Every lead checked for quality; spam, wrong-number and job-seeker leads disputed for a credit where they qualify.' },
+  { title: 'Monthly report in leads and cost per lead', detail: 'A short report: leads received, disputed, cost per lead, and what we changed.' },
+];
+
+const steps = [
+  { title: 'Audit', detail: "We check if you qualify, and what the background check and license verification will ask for.", sub: ['Eligibility check', 'Document prep'], full: '<p><b>Eligibility and documents.</b> We review your license, insurance and business registration against what Google\'s background check requires, so nothing holds up the application once it\'s submitted.</p>' },
+  { title: 'Fix', detail: 'We set up the profile, job types and service area to match how you actually dispatch.', sub: ['Job types', 'Service area', 'Profile setup'], full: '<p><b>Job types and service area.</b> Only the work you really do gets turned on, in the radius your trucks actually cover, so every lead is one you can serve.</p>' },
+  { title: 'Grow', detail: 'Budget is adjusted weekly against lead volume, not left on a number picked once.', sub: ['Weekly budget review'], full: '<p><b>Weekly budget management.</b> LSA controls how many leads you get through a weekly budget. We adjust it against real call volume and season so you don\'t run dry in busy weeks or overspend in slow ones.</p>' },
+  { title: 'Report', detail: 'Every lead reviewed; bad ones disputed. Monthly report in leads and cost per lead.', sub: ['Lead review', 'Dispute filing'], full: '<p><b>Lead review and disputes.</b> Spam, wrong-number and job-seeker leads are disputable for a credit, but only if someone actually checks each one and files the dispute. We do that every week, not once a quarter.</p>' },
+];
+
+const faqs: [string, string][] = [
+  ['What is the Google Guaranteed badge?', "It's the green checkmark shown next to Local Services Ads for businesses Google has background-checked and verified. For towing, it signals to a stranded driver that the company passed a real screening, which can be the deciding factor over an ad without it."],
+  ['How is LSA different from Google Ads?', "Google Ads charges per click to a page you build; you pay whether the click turns into a call or not. Local Services Ads charge per lead — a call or message through the ad itself — and show above both regular ads and the map pack for the searches Google serves them on."],
+  ['Do I need a Google Business Profile to run LSA?', "Having a strong, accurate Google Business Profile helps your eligibility and overall local presence, but LSA runs its own separate profile and verification. We usually recommend fixing your Business Profile first since it helps every channel, not just LSA."],
+  ['Can I dispute a bad lead?', "Yes. Google allows disputes for leads like wrong numbers, spam, job inquiries or duplicate leads, within a set window after the lead comes in. Disputes aren't automatic — someone has to review each lead and file the request, which is part of what we do weekly."],
+  ['How much does a lead cost?', "Cost per lead varies by city, competition and job type, and we won't quote a number from memory. [CONFIRM LSA PRICING]. The free audit checks your market before we give you a real range."],
+  ['Should I run LSA and Google Ads at the same time?', "Some towing companies run both. LSA is pay-per-lead with Google's screening built in; Google Ads gives more control over keywords and job types but charges per click. The free audit looks at your market and tells you which fits first, or whether both make sense."],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${URL_}#service` } },
+    { '@type': 'Service', '@id': `${URL_}#service`, name: 'Local Services Ads Management for Towing Companies', serviceType: 'Local Services Ads management', url: URL_, areaServed: 'US', provider: { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE } },
+    { '@type': 'FAQPage', '@id': `${URL_}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<ServicePage
+  {title} {description} canonical={URL_} {schema}
+  breadcrumb="Local Services Ads"
+  eyebrow="Towing LSA · Add-on"
+  h1="Local Services Ads for towing companies, with the"
+  h1Accent="Google Guaranteed badge"
+  promise={'Pay per lead, not per click, at the very top of the page. We handle the screening, the job types and the weekly budget while your <a href="/">towing SEO</a> builds underneath it.'}
+  heroVisual="lsa"
+  proof={[
+    { v: 'Towing only', t: 'No other trades, no generic agency work', icon: 'truck' },
+    { v: '5+ years', t: 'in local SEO and paid search', icon: 'clock' },
+    { v: '50+', t: 'local business projects', icon: 'chart-up' },
+    { v: 'Founder-led', t: 'Ratul Roy runs your account', icon: 'shield' },
+  ]}
+  problemsTitle="Where towing LSA accounts go wrong"
+  problemsLead="Local Services Ads look simple to set up. Most towing accounts still leak leads and budget in the same few places."
+  {problems}
+  answer={{ q: 'What makes Local Services Ads different for towing?', a: 'Local Services Ads put towing companies at the very top of the search results, above both regular ads and the map pack, with the Google Guaranteed badge after a background check. You pay per lead instead of per click, which cuts the cost of clicks that never turn into a call. For an urgent, trust-sensitive category like towing, the badge and the top placement both matter.' }}
+  {answerPoints}
+  includedTitle="Everything we run inside your LSA profile"
+  {included}
+  stepsTitle="Audit, fix, grow, report"
+  {steps}
+  fitYes={[
+    { t: 'You pass background and license checks', d: 'LSA requires a clean screening before you can run.' },
+    { t: 'You want to pay for contact, not clicks', d: 'Leads are billed when someone actually calls or messages.' },
+    { t: 'You run a clear set of job types', d: 'Light-duty, heavy-duty, roadside, lockouts — each turned on deliberately.' },
+    { t: 'You can answer the leads that come in', d: 'A lead that rings out still costs you.' },
+  ]}
+  fitNo={[
+    { t: 'You can\'t pass the background check yet', d: "We'll tell you honestly if something will block approval." },
+    { t: 'You want full control over ad copy and keywords', d: 'LSA has a fixed format; Google Ads gives more control.' },
+    { t: 'You want it to replace your Google Business Profile', d: 'LSA is a separate profile. Your Business Profile still needs its own work.' },
+  ]}
+  related={[
+    { title: 'Towing SEO', anchor: 'towing SEO', href: '/', tag: 'Core retainer', icon: 'chart-up', detail: 'Profile, website, citations and reviews that keep bringing calls after ads stop.' },
+    { title: 'Google Business Profile', href: '/google-business-profile-for-towing/', tag: 'Map pack', icon: 'pin', detail: 'The fastest SEO win, and the listing drivers tap in the map pack.' },
+    { title: 'Google Ads', href: '/towing-google-ads/', tag: 'Add-on', icon: 'megaphone', detail: 'More control over keywords and job types, billed per click.' },
+  ]}
+  {faqs}
+  faqTitle="Local Services Ads questions towing owners ask"
+  ctaTitle="See where you rank before you"
+  ctaAccent="pay for a lead"
+>
+  <Fragment slot="extra">
+    <section id="lsa-vs-ads" class="sec" data-theme="cream" aria-labelledby="h-cmp">
+      <div class="wrap">
+        <div class="sec-head sv-in">
+          <span class="eyebrow">Compare</span>
+          <h2 id="h-cmp" class="h2">Local Services Ads vs Google Ads vs towing SEO</h2>
+          <p class="body-l muted answer">Each one buys calls in a different way. LSA and Google Ads are fast but rented. SEO is slower but yours to keep.</p>
+        </div>
+        <div class="cmp sv-in">
+          <table>
+            <caption class="sr-only">Local Services Ads compared with Google Ads and towing SEO on speed, pricing, screening and long-term value</caption>
+            <thead><tr><th scope="col"><span class="sr-only">Factor</span></th><th scope="col" class="us">Local Services Ads</th><th scope="col">Google Ads</th><th scope="col">Towing SEO</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Speed to first lead</th><td class="us" data-label="Local Services Ads">Starts once your background check and profile are approved.</td><td data-label="Google Ads">Calls can start as soon as campaigns are approved and live.</td><td data-label="Towing SEO">Builds over time. The map pack often moves before website rankings.</td></tr>
+              <tr><th scope="row">How you pay</th><td class="us" data-label="Local Services Ads">Per lead — a real call or message. [CONFIRM LSA PRICING]</td><td data-label="Google Ads">Per click, plus our management fee. Calls stop when the budget stops.</td><td data-label="Towing SEO">A fixed monthly retainer. No fee per click or per lead.</td></tr>
+              <tr><th scope="row">Trust signal</th><td class="us" data-label="Local Services Ads">The Google Guaranteed badge, after a background check.</td><td data-label="Google Ads">No badge. Trust comes from your ad copy and reviews.</td><td data-label="Towing SEO">Your map pack reviews and profile do the trust-building.</td></tr>
+              <tr><th scope="row">Long-term value</th><td class="us" data-label="Local Services Ads">Nothing compounds after you stop.</td><td data-label="Google Ads">Nothing compounds after you stop.</td><td data-label="Towing SEO">Compounds. Rankings and reviews keep bringing calls while you grow.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="vs-note sv-in">Our take: LSA is a strong first move if you pass the screening and want pay-per-lead. See <a class="ulink" href="/towing-google-ads/">Google Ads for towing</a> for more control over keywords, and the home page for the part that keeps paying after the ads stop.</p>
+      </div>
+    </section>
+
+    <section id="results" class="sec" data-theme="forest" aria-labelledby="h-res">
+      <div class="wrap">
+        <div class="sec-head sv-in">
+          <span class="eyebrow">Results</span>
+          <h2 id="h-res" class="h2">What we report, in <span class="acc">leads</span></h2>
+          <p class="body-l muted">Local Services Ads results from client work will be shown here with permission.</p>
+        </div>
+        <div class="tiles t3">
+          {[['phone', 'Leads from LSA', 'Monthly, from the LSA dashboard'], ['chart-up', 'Cost per lead', 'Monthly, before and after cleanup'], ['shield', 'Disputed leads credited', 'Monthly, spam and wrong-number leads']].map(([icon, h, s]) => (
+            <article class="tile dash sv-in"><span class="ico"><Icon name={icon} /></span><p class="ph">[REAL RESULT NEEDED]</p><h3 class="h4">{h}</h3><p class="small">{s}</p></article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </Fragment>
+</ServicePage>
+
+<style>
+.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--space-5);align-items:center}
+.cmp{background:var(--bg-raised)}
+.cmp :global(td.us){color:var(--text);background:rgba(21,55,13,.06)}
+.cmp :global(thead th.us){color:var(--accent-text)}
+.vs-note{margin-top:var(--space-6);color:var(--text-muted);max-width:70ch}
+.tiles.t3{margin-top:var(--space-7)}
+@media(min-width:768px){.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.res-ph{font-weight:700}
+</style>

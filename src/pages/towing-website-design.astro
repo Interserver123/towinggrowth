@@ -1,0 +1,111 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import TrackRecord from '../components/TrackRecord.astro';
+
+const title = 'Towing Website Design, Built to Rank and Ring | TowingGrowth';
+const description = 'Towing website design built for speed and one job: the call button. Service and city pages that rank, on a site fast enough to keep the driver who found.';
+const SITE = 'https://towinggrowth.com/';
+const URL_ = `${SITE}towing-website-design/`;
+
+const problems = [
+  { title: 'A slow site on a 4 a.m. connection', before: "Stranded drivers are often on a weak signal, a cheap phone or both. A site that takes 6 seconds to load loses the call before the page even appears.", after: 'We build for speed first: lean code, compressed images, no bloated page builders dragging load time down.' },
+  { title: 'A homepage trying to rank for everything', before: 'One page mentioning every service and every city rarely ranks for any single search. Google can\'t tell what the page is really about.', after: 'One page per service and one page per city in your real radius, each built around a single clear search.' },
+  { title: 'The call button buried below the fold', before: "A beautiful hero image is worthless if the driver has to scroll and hunt to find your number. Every second of hunting is a second closer to calling someone else.", after: 'Click-to-call in the header, repeated through the page, visible without scrolling on a phone.' },
+  { title: 'No schema, so Google can\'t read the business', before: "Without structured data, Google has to guess your hours, service area and business type from plain text, and guesses aren't always right.", after: 'LocalBusiness and Service schema on every page, so Google reads your hours and services exactly as they are.' },
+];
+
+const answerPoints = [
+  { title: 'The call button is the conversion', detail: 'Not a contact form, not a quote request. A towing site succeeds or fails on how fast a driver can tap a number and start talking to dispatch.' },
+  { title: 'Speed is a ranking factor and a trust signal', detail: 'Google\'s Core Web Vitals factor into ranking, and a slow site on a bad connection looks abandoned before the driver even sees your trucks.' },
+  { title: 'Structure beats decoration', detail: 'A fast, clearly-structured site with one page per service and city outperforms a slower site with more animation and stock photography every time.' },
+];
+
+const included = [
+  { title: 'Service and city page build', detail: 'One page for each service you run and each town inside your real radius, not a single page trying to cover everything.' },
+  { title: 'Click-to-call built in, everywhere', detail: 'A tap-to-call number in the header, hero and footer, on every page, with no scrolling required to find it.' },
+  { title: 'Core Web Vitals performance', detail: 'Lean code and compressed images aimed at passing Google\'s speed and stability metrics, not just looking fast in a demo.' },
+  { title: 'LocalBusiness and Service schema', detail: 'Structured data so Google reads your hours, service area and services correctly, not as a guess.' },
+  { title: 'Mobile-first layout', detail: 'Built and tested on a phone first, since that\'s where almost every towing search happens.' },
+  { title: 'You own the site and the domain', detail: 'The code and domain are yours. If we ever part ways, nothing goes offline and nothing is held hostage.' },
+];
+
+const steps = [
+  { title: 'Audit', detail: 'We check your current site\'s speed, structure and whether each page targets one clear search.', sub: ['Speed check', 'Page structure review'], full: '<p><b>Speed and structure audit.</b> We run your current site against Core Web Vitals and check whether each page is built around one service or city, or trying to cover everything at once.</p>' },
+  { title: 'Fix', detail: 'Service and city pages get built, each with click-to-call and schema in place.', sub: ['Service pages', 'City pages', 'Schema'], full: '<p><b>Service and city pages.</b> Each service you run and each town in your radius gets its own page, built around one search, with the call button never more than a glance away.</p>' },
+  { title: 'Grow', detail: 'Pages roll out gradually as your service area and reviews grow, instead of all at once.', sub: ['Gradual rollout', 'Content refresh'], full: '<p><b>Gradual rollout.</b> New pages are added as your coverage grows, so the site grows alongside real demand instead of launching with pages for towns you don\'t actually serve.</p>' },
+  { title: 'Report', detail: 'Monthly: page speed, which pages rank, and calls from the site.', sub: ['Speed report', 'Calls from site'], full: '<p><b>Monthly report.</b> Page speed scores, which service and city pages are ranking, and calls tracked from the site itself.</p>' },
+];
+
+const faqs: [string, string][] = [
+  ['Do I need a brand-new website, or can you fix my current one?', "Not always a rebuild. If your site loads fast, has clear service and city pages and puts the call button where a driver can find it, we build on it. If it's slow, built on an outdated platform, or has one page trying to rank for everything, a rebuild is usually faster than patching it."],
+  ['How fast will my new site load?', "We target passing Google's Core Web Vitals on mobile, which is the bar that matters for both ranking and for keeping a driver on a weak connection. We won't quote a specific load time from memory before seeing your current setup; the audit shows where you stand."],
+  ['Will the site rank on its own, or does it need SEO on top?', "A fast, well-structured site is the foundation, but ranking also needs citations, reviews and a Google Business Profile that matches it. Website design is part of our towing SEO retainer, not a replacement for it."],
+  ['Who owns the website once it\'s built?', "You do. The code and your domain are yours. If we ever stop working together, the site stays live and in your control. We don't hold sites hostage for continued payment."],
+  ['How many service and city pages will I need?', "That depends on how many services you run and how many towns are inside your real service radius. We map this out in the audit rather than guessing a number upfront."],
+  ['What platform do you build on?', "[CONFIRM PLATFORM]. Whatever the platform, the priorities are the same: speed, one clear page per search, and a call button a stranded driver can find in one glance."],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${URL_}#service` } },
+    { '@type': 'Service', '@id': `${URL_}#service`, name: 'Website Design for Towing Companies', serviceType: 'Website design', url: URL_, areaServed: 'US', provider: { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE } },
+    { '@type': 'FAQPage', '@id': `${URL_}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<ServicePage
+  {title} {description} canonical={URL_} {schema}
+  breadcrumb="Website Design"
+  eyebrow="Towing website design · Add-on"
+  h1="A towing website built to rank, and to"
+  h1Accent="get the call"
+  promise={'Fast, built around one call button, and structured as service and city pages that back up your <a href="/">towing SEO</a>, not a slow template fighting it.'}
+  heroVisual="web"
+  proof={[
+    { v: 'Towing only', t: 'No other trades, no generic agency work', icon: 'truck' },
+    { v: '5+ years', t: 'in local SEO and web performance', icon: 'clock' },
+    { v: '50+', t: 'local business projects', icon: 'chart-up' },
+    { v: 'Founder-led', t: 'Ratul Roy signs off every build', icon: 'shield' },
+  ]}
+  problemsTitle="Where towing websites lose the call"
+  problemsLead="Most towing sites we audit make the same few mistakes. Each one costs calls on its own."
+  {problems}
+  answer={{ q: 'What makes a towing website actually convert?', a: 'A towing website converts when a driver can find the call button in one glance, on a page built around exactly the service and city they searched for, that loads fast enough to still be there on a weak connection. Decoration and generic templates cost more than they help; speed and a visible number win the call.' }}
+  {answerPoints}
+  includedTitle="Everything your towing website needs"
+  {included}
+  stepsTitle="Audit, fix, grow, report"
+  {steps}
+  fitYes={[
+    { t: 'Your current site is slow or hard to update', d: 'Rebuilding is often faster than patching an old platform.' },
+    { t: 'You cover more than one city or service', d: 'Each gets its own page instead of fighting for the same slot.' },
+    { t: 'You want the call button to actually convert', d: 'Built mobile-first, around click-to-call, not around decoration.' },
+    { t: 'You want to own your site and domain outright', d: 'No lock-in, no hosting hostage situations.' },
+  ]}
+  fitNo={[
+    { t: 'Your current site already passes Core Web Vitals and converts well', d: 'We\'ll tell you if a rebuild isn\'t worth it.' },
+    { t: 'You want a site with no SEO work behind it', d: 'A fast site still needs citations, reviews and a strong profile to rank.' },
+    { t: 'You need it live in 48 hours', d: 'A proper service + city page build takes real time to do right.' },
+  ]}
+  related={[
+    { title: 'Towing SEO', anchor: 'towing SEO', href: '/', tag: 'Core retainer', icon: 'chart-up', detail: 'The profile, pages and reviews that bring the searches your new site needs to answer.' },
+    { title: 'Google Business Profile', href: '/google-business-profile-for-towing/', tag: 'Map pack', icon: 'pin', detail: 'The listing drivers tap before they ever reach your website.' },
+    { title: 'Review management', href: '/towing-review-management/', tag: 'Add-on', icon: 'star', detail: 'More reviews feeding the trust signals your new site needs.' },
+  ]}
+  {faqs}
+  faqTitle="Towing website questions owners ask"
+  ctaTitle="Find out if your site is costing you"
+  ctaAccent="calls"
+>
+  <section id="site-proof" class="sec" data-theme="cream" aria-labelledby="h-pf">
+    <div class="wrap">
+      <div class="sec-head sv-in">
+        <span class="eyebrow">Proof</span>
+        <h2 id="h-pf" class="h2">Speed and content scores from <span class="acc">real builds</span></h2>
+        <p class="body-l muted">Two real reports from client work: a content score checked against pages already ranking, and a Google PageSpeed test. Client name is private, so the screenshots are watermarked.</p>
+      </div>
+      <TrackRecord head={false} only={['content', 'speed']} />
+    </div>
+  </section>
+</ServicePage>
