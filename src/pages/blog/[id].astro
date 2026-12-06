@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import FAQ from '../../components/FAQ.astro';
+import { Image, getImage } from 'astro:assets';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -31,6 +32,8 @@ const relatedMap: Record<string, { href: string; label: string; detail: string }
 const rel = relatedMap[post.data.related];
 const faqs: [string, string][] = (post.data.faqs ?? []).map((f) => [f.q, f.a]);
 const updated = post.data.updatedDate;
+const cover = post.data.cover;
+const ogImage = cover ? (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : undefined;
 
 const posts = await getCollection('blog');
 const more = posts.filter((p) => p.id !== post.id).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 2);
@@ -39,7 +42,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'BlogPosting', '@id': `${URL_}#post`, url: URL_, headline: post.data.title, description,
+      '@type': 'BlogPosting', '@id': `${URL_}#post`, url: URL_, headline: post.data.title, description, ...(ogImage ? { image: new URL(ogImage, SITE).href } : {}),
       datePublished: post.data.pubDate.toISOString(), dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
       author: { '@id': `${SITE}about/#ratul-roy` }, publisher: { '@id': `${SITE}#org` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': URL_ }, isPartOf: { '@id': `${SITE}blog/#blog` },
@@ -49,7 +52,7 @@ const schema = {
   ],
 };
 ---
-<Base {title} {description} canonical={URL_} {schema} ogType="article">
+<Base {title} {description} canonical={URL_} {schema} {ogImage} ogType="article">
   <PageHero crumb={post.data.title} trail={[['Blog', '/blog/']]} labelledby="h-hero">
     <span class="eyebrow">{updated ? `Updated ${fmt(updated)}` : fmt(post.data.pubDate)} · Towing SEO</span>
     <h1 id="h-hero" class="display-l">{post.data.title}</h1>
@@ -63,6 +66,12 @@ const schema = {
           <span class="ab-q">A</span>
           <p>{post.data.answer}</p>
         </div>
+        {cover && (
+          <figure class="post-cover">
+            <Image src={cover} alt={post.data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(min-width:1024px) 720px, 100vw" loading="eager" />
+            {post.data.coverCredit && <figcaption>{post.data.coverCredit}</figcaption>}
+          </figure>
+        )}
         <div class="prose"><Content /></div>
         {faqs.length > 0 && (
           <section class="post-faq" aria-labelledby="h-post-faq">
@@ -99,6 +108,12 @@ const schema = {
 <style>
 .post-grid{display:grid;gap:var(--space-8)}
 .post-faq{margin-top:var(--space-8)}
+.post-cover{margin:0 0 var(--space-7)}
+.post-cover :global(img){display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-lg)}
+.post-cover figcaption{margin-top:8px;font-size:13px;color:var(--text-muted,inherit);opacity:.75}
+.prose :global(figure.ig){margin:var(--space-5) 0;max-width:100%}
+.prose :global(figure.ig svg){display:block;width:100%;height:auto;border-radius:var(--radius-lg)}
+.prose :global(figure.ig figcaption){margin-top:8px;font-size:14px;opacity:.8;max-width:68ch}
 .post-faq .h2{margin-bottom:var(--space-5)}
 @media(min-width:1024px){.post-grid{grid-template-columns:7fr 4fr;gap:var(--space-9)}.post-aside{position:sticky;top:120px;align-self:start}}
 

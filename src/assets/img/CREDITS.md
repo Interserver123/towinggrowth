@@ -2,3 +2,12 @@
 - flatbed.jpg: fr0ggy5, https://unsplash.com/photos/dEuSdsnHGGA
 - stranded-driver.jpg: Vitaly Gariev, https://unsplash.com/photos/lrKR2bYasPw
 - tow-truck-route66.jpg: Urvish Oza, https://unsplash.com/photos/zpFvsOWyZqc
+- blog/gbp-categories.jpg: henry perks, https://unsplash.com/photos/BJXAxQ1L7dI
+- blog/service-area.jpg: Ed Wingate, https://unsplash.com/photos/jb-LAz1hGog
+- blog/city-pages.jpg: fr0ggy5, https://unsplash.com/photos/HZ_6ktzQWZ0
+- blog/direct-calls.jpg: fr0ggy5, https://unsplash.com/photos/UanilB8ZktA
+- blog/fake-listings.jpg: Anandu Chandran, https://unsplash.com/photos/gecohhknetQ
+- blog/suspended.jpg: ftodne, https://unsplash.com/photos/q6nx3xFYw3E
+- blog/citations.jpg: janilson furtado, https://unsplash.com/photos/rTuGrnWguR4
+- blog/negative-reviews.jpg: Haberdoedas, https://unsplash.com/photos/p4TboR3s0tQ
+- blog/call-tracking.jpg: Julian Hochgesang, https://unsplash.com/photos/Dkn8-zPIbwo
