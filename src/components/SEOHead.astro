@@ -8,6 +8,7 @@ const img = new URL(ogImage, Astro.site).href;
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
+{Astro.url.pathname === '/' && <meta name="google-site-verification" content="rEbXWY4a2soWZWYjogfi6k_EHzy_YouKGBEu1KWYtiM" />}
 {noindex && <meta name="robots" content="noindex,follow" />}
 <link rel="canonical" href={url} />
 <meta name="theme-color" content="#0A1C06" />
