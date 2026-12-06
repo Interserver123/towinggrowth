@@ -12,6 +12,7 @@ const blog = defineCollection({
     excerpt: z.string(),
     related: z.enum(['towing-seo', 'gbp', 'ads', 'lsa', 'web', 'reviews']),
     answer: z.string(),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
   }),
 });
 

@@ -18,7 +18,7 @@ import { adsCases } from '../../data/ads-cases';
       {adsCases.map((c, i) => (
         <li class={`sv-in${i === 0 ? ' big' : ''}`}>
           <a href={`/case-studies/#${c.id}`}>
-            <span class="ar-shot"><Image src={c.shots[c.shots.length > 1 ? 1 : 0].img} alt="" widths={[400, 700]} sizes="(min-width:1024px) 480px, 100vw" loading="lazy" /></span>
+            <span class="ar-shot"><Image src={c.shots[c.shots.length > 1 ? 1 : 0].img} alt={c.shots[c.shots.length > 1 ? 1 : 0].alt} widths={[400, 700]} sizes="(min-width:1024px) 480px, 100vw" loading="lazy" /></span>
             <span class="ar-body">
               <span class="ar-tag"><b>{c.n}</b>{c.tag}</span>
               <span class="ar-stat">{c.headline}</span>

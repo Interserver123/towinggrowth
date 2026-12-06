@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
+import FAQ from '../../components/FAQ.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -28,6 +29,8 @@ const relatedMap: Record<string, { href: string; label: string; detail: string }
   reviews: { href: '/towing-review-management/', label: 'Review management', detail: 'A compliant system for more Google reviews.' },
 };
 const rel = relatedMap[post.data.related];
+const faqs: [string, string][] = (post.data.faqs ?? []).map((f) => [f.q, f.a]);
+const updated = post.data.updatedDate;
 
 const posts = await getCollection('blog');
 const more = posts.filter((p) => p.id !== post.id).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 2);
@@ -42,12 +45,13 @@ const schema = {
       mainEntityOfPage: { '@type': 'WebPage', '@id': URL_ }, isPartOf: { '@id': `${SITE}blog/#blog` },
     },
     { '@type': 'Person', '@id': `${SITE}about/#ratul-roy`, name: 'Ratul Roy', jobTitle: 'Founder, Local SEO Specialist', url: `${SITE}about/`, worksFor: { '@id': `${SITE}#org` } },
+    ...(faqs.length ? [{ '@type': 'FAQPage', '@id': `${URL_}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
   ],
 };
 ---
 <Base {title} {description} canonical={URL_} {schema} ogType="article">
   <PageHero crumb={post.data.title} trail={[['Blog', '/blog/']]} labelledby="h-hero">
-    <span class="eyebrow">{fmt(post.data.pubDate)} · Towing SEO</span>
+    <span class="eyebrow">{updated ? `Updated ${fmt(updated)}` : fmt(post.data.pubDate)} · Towing SEO</span>
     <h1 id="h-hero" class="display-l">{post.data.title}</h1>
     <p class="body-l muted">By <strong>Ratul Roy</strong>, Founder · <a class="tlink" href="/about/">About Ratul</a></p>
   </PageHero>
@@ -60,6 +64,12 @@ const schema = {
           <p>{post.data.answer}</p>
         </div>
         <div class="prose"><Content /></div>
+        {faqs.length > 0 && (
+          <section class="post-faq" aria-labelledby="h-post-faq">
+            <h2 id="h-post-faq" class="h2">Questions towing owners ask</h2>
+            <FAQ items={faqs} />
+          </section>
+        )}
 
         <div class="post-cta">
           <div><p class="h4">Want this done for your towing company?</p><p class="muted">{rel.detail}</p></div>
@@ -88,6 +98,8 @@ const schema = {
 
 <style>
 .post-grid{display:grid;gap:var(--space-8)}
+.post-faq{margin-top:var(--space-8)}
+.post-faq .h2{margin-bottom:var(--space-5)}
 @media(min-width:1024px){.post-grid{grid-template-columns:7fr 4fr;gap:var(--space-9)}.post-aside{position:sticky;top:120px;align-self:start}}
 
 .answer-box{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-6);margin-bottom:var(--space-8);border-radius:var(--radius-lg);background:var(--forest-900);color:var(--cream-50);border:1px solid var(--border-strong)}
@@ -105,6 +117,10 @@ const schema = {
 .prose :global(a){color:var(--accent-text);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:.2em}
 .prose :global(a:hover){text-decoration-color:currentColor}
 .prose :global(strong){font-weight:700}
+.prose :global(blockquote){margin:0;padding:var(--space-4) var(--space-5);border-left:3px solid var(--gold-400);border-radius:var(--radius-md);background:var(--surface-2,rgba(21,55,13,.06));max-width:68ch}
+.prose :global(table){width:100%;max-width:68ch;border-collapse:collapse;font-size:15px;line-height:1.5}
+.prose :global(th),.prose :global(td){padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.prose :global(thead th){font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
 
 .post-cta{margin-top:var(--space-9);display:flex;flex-wrap:wrap;gap:var(--space-5);align-items:center;justify-content:space-between;padding:var(--space-6);border-radius:var(--radius-lg);border:1px dashed var(--border-strong)}
 

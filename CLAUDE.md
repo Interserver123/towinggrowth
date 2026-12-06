@@ -50,6 +50,9 @@
 ## 4. DESIGN
 **Follow docs/design-book.md for all colors, fonts, layout, motion, interaction and components.** It is the single source of truth: Forest & Gold palette (#15370D, #728E6D, #E5CD82, #FFF2B4), Bricolage Grotesque + Instrument Serif italic accents, CSS-first motion, no preloader, no GSAP. If a request conflicts with it, say so in one line. For screenshots, reference analysis and live component demos, see docs/design-book-full/ (read only when needed, to save tokens).
 
+## 4b. CONTENT
+**Follow docs/content-book.md for all copy** (voice, structure, phrase bank, banned AI words, proof rules, page templates, pre-publish checklist). Run it before writing any page, post, email or GBP post.
+
 ## 5. SEO ARCHITECTURE (one primary keyword per page, no cannibalization)
 | URL | Primary target | Role |
 |---|---|---|
