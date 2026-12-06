@@ -4,13 +4,13 @@ import SEOHead from '../components/SEOHead.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import MobileCTA from '../components/MobileCTA.astro';
-const { title, description, canonical, ogImage, schema, noindex = false, mcta = true } = Astro.props;
+const { title, description, canonical, ogImage, schema, noindex = false, mcta = true, ogType } = Astro.props;
 ---
 <!doctype html>
 <html lang="en-US" class="no-js">
   <head>
     <script is:inline>document.documentElement.className='js'</script>
-    <SEOHead {title} {description} {canonical} {ogImage} {schema} {noindex} />
+    <SEOHead {title} {description} {canonical} {ogImage} {schema} {noindex} {ogType} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

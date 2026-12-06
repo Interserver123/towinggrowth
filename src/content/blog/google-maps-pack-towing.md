@@ -30,6 +30,8 @@ In our experience fixing towing profiles, the fastest wins are usually:
 2. Rewriting the service area to the real radius, not an inflated one.
 3. A steady, real flow of reviews — not a burst, which looks unnatural and can trigger review removal.
 
+For the profile work itself, see [Google Business Profile for towing companies](/google-business-profile-for-towing/), and our guide to [getting more Google reviews](/blog/more-google-reviews-towing/).
+
 None of this replaces a strong website. [towing SEO](/) ties the profile and the site together so you rank in the map pack and in the regular results below it.
 
 Want to see exactly where your profile stands against the two listings above you? [Get your free map pack audit](/free-audit/) and we'll show you.

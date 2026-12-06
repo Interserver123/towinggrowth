@@ -30,7 +30,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'AboutPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${SITE}#org` }, mainEntity: { '@id': `${SITE}#org` } },
-    { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE, logo: `${SITE}brand/svg/symbol/tg-symbol-forest.svg`, email: 'hello@towinggrowth.com', founder: { '@id': `${URL_}#ratul-roy` } },
+    { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE, logo: `${SITE}icon-512.png`, email: 'hello@towinggrowth.com', founder: { '@id': `${URL_}#ratul-roy` } },
     { '@type': 'Person', '@id': `${URL_}#ratul-roy`, name: 'Ratul Roy', jobTitle: 'Founder', url: URL_, worksFor: { '@id': `${SITE}#org` }, knowsAbout: ['Local SEO', 'Google Business Profile', 'Towing SEO'], sameAs: [WEBSITE, LINKEDIN], image: new URL(ratulImg.src, SITE).href },
   ],
 };

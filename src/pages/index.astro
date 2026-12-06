@@ -36,7 +36,7 @@ const faqs = [
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE, logo: `${SITE}favicon.svg`, email: 'hello@towinggrowth.com', founder: { '@type': 'Person', '@id': `${SITE}about/#ratul-roy`, name: 'Ratul Roy', jobTitle: 'Founder, Local SEO Specialist', url: `${SITE}about/` } },
+    { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE, logo: `${SITE}icon-512.png`, email: 'hello@towinggrowth.com', founder: { '@type': 'Person', '@id': `${SITE}about/#ratul-roy`, name: 'Ratul Roy', jobTitle: 'Founder, Local SEO Specialist', url: `${SITE}about/` } },
     { '@type': 'WebSite', '@id': `${SITE}#website`, url: SITE, name: 'TowingGrowth', publisher: { '@id': `${SITE}#org` } },
     { '@type': 'ProfessionalService', '@id': `${SITE}#agency`, name: 'TowingGrowth', url: SITE, email: 'hello@towinggrowth.com', serviceType: 'Local SEO for towing companies', areaServed: 'US', parentOrganization: { '@id': `${SITE}#org` } },
     { '@type': 'Service', '@id': `${SITE}#towing-seo`, name: 'Towing SEO', serviceType: 'Local SEO for towing companies', provider: { '@id': `${SITE}#org` }, areaServed: 'US', url: SITE },

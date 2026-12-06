@@ -45,7 +45,7 @@ const schema = {
   ],
 };
 ---
-<Base {title} {description} canonical={URL_} {schema}>
+<Base {title} {description} canonical={URL_} {schema} ogType="article">
   <PageHero crumb={post.data.title} trail={[['Blog', '/blog/']]} labelledby="h-hero">
     <span class="eyebrow">{fmt(post.data.pubDate)} · Towing SEO</span>
     <h1 id="h-hero" class="display-l">{post.data.title}</h1>
