@@ -5,6 +5,9 @@ pubDate: 2026-10-27
 updatedDate: 2026-12-06
 keyword: "towing company not getting calls"
 related: "towing-seo"
+cover: "../../assets/img/blog/covers/towing-company-not-getting-calls.jpg"
+coverAlt: "Cover for Towing Company Not Getting Calls? 3 Google Fixes: driver reaching for the steering wheel of a stopped car"
+coverCredit: "Photo: Vitaly Gariev on Unsplash"
 excerpt: "Trucks ready, drivers ready, phone silent. Here are the most common reasons, in the order we usually find them."
 answer: "A towing company usually isn't getting calls from Google for one of three reasons: the Google Business Profile has wrong categories, hours or service area; the website has no pages for the cities and services you cover; or reviews and citations are too thin to compete. Most towing companies have more than one at once."
 faqs:

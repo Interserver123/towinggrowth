@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
+import { Image } from 'astro:assets';
 
 const title = 'Towing SEO Blog | Tips for More Calls | TowingGrowth';
 const description = 'Towing SEO tips on the Google Maps pack, Google Business Profile, keywords and reviews. Written for towing company owners, not marketers.';
@@ -37,6 +38,9 @@ const schema = {
         {posts.map((post, i) => (
           <li data-reveal style={`--i:${i % 3}`}>
             <article class="card">
+              {post.data.cover && (
+                <Image class="bl-cover" src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[400, 640, 800]} sizes="(min-width:1100px) 380px, (min-width:768px) 50vw, 100vw" loading={i < 3 ? 'eager' : 'lazy'} />
+              )}
               <span class="tag">{fmt(post.data.pubDate)}</span>
               <h3 class="h3"><a class="stretch" href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
               <p>{post.data.excerpt}</p>
@@ -54,6 +58,9 @@ const schema = {
 @media(min-width:768px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){.bl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .bl-grid .card{height:100%}
+.bl-grid :global(.bl-cover){display:block;width:100%;height:auto;border-radius:var(--radius-md,12px);margin-bottom:var(--space-3,12px);transition:transform .4s ease}
+.bl-grid .card:hover :global(.bl-cover){transform:scale(1.015)}
+@media (prefers-reduced-motion:reduce){.bl-grid .card:hover :global(.bl-cover){transform:none}}
 .bl-read{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--accent-text)}
 .bl-read :global(svg){width:16px;height:16px}
 </style>

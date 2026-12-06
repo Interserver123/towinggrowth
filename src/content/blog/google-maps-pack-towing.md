@@ -5,6 +5,9 @@ pubDate: 2026-10-06
 updatedDate: 2026-12-06
 keyword: "google maps pack for towing companies"
 related: "gbp"
+cover: "../../assets/img/blog/covers/google-maps-pack-towing.jpg"
+coverAlt: "Cover for How the Google Maps Pack Works for Towing Companies: emergency vehicles and police at a roadside incident"
+coverCredit: "Photo: Carl Tronders on Unsplash"
 excerpt: "The map pack is the 3-listing block Google shows above the websites for a towing near me search. Here is what decides who's in it."
 answer: "The Google Maps pack ranks towing companies on three factors: relevance (does your profile match the search), distance (how close you are to the driver) and prominence (how trusted your business looks online). You can't move your yard, but you can fix relevance and prominence with the right categories, a real service area, reviews and citations."
 faqs:

@@ -68,7 +68,7 @@ const schema = {
         </div>
         {cover && (
           <figure class="post-cover">
-            <Image src={cover} alt={post.data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(min-width:1024px) 720px, 100vw" loading="eager" />
+            <Image src={cover} alt={post.data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(min-width:1024px) 720px, 100vw" loading="eager" fetchpriority="high" />
             {post.data.coverCredit && <figcaption>{post.data.coverCredit}</figcaption>}
           </figure>
         )}
@@ -109,7 +109,7 @@ const schema = {
 .post-grid{display:grid;gap:var(--space-8)}
 .post-faq{margin-top:var(--space-8)}
 .post-cover{margin:0 0 var(--space-7)}
-.post-cover :global(img){display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-lg)}
+.post-cover :global(img){display:block;width:100%;height:auto;border-radius:var(--radius-lg);box-shadow:0 18px 40px -24px rgba(14,38,9,.55)}
 .post-cover figcaption{margin-top:8px;font-size:13px;color:var(--text-muted,inherit);opacity:.75}
 .prose :global(figure.ig){margin:var(--space-5) 0;max-width:100%}
 .prose :global(figure.ig svg){display:block;width:100%;height:auto;border-radius:var(--radius-lg)}

@@ -5,6 +5,9 @@ pubDate: 2026-10-20
 updatedDate: 2026-12-06
 keyword: "how to get more google reviews towing company"
 related: "reviews"
+cover: "../../assets/img/blog/covers/more-google-reviews-towing.jpg"
+coverAlt: "Cover for How to Get More Google Reviews for Your Towing Company: red vintage tow truck by a Route 66 sign"
+coverCredit: "Photo: Urvish Oza on Unsplash"
 excerpt: "Review count and review score both factor into map pack ranking. Here's a system that gets more of them without breaking Google's rules."
 answer: "To get more Google reviews for your towing company, text a direct review link to every customer right after the job, while the relief is still fresh, and reply to every review, good or bad. Buying reviews, review swaps or staff posting as customers break Google's rules and can get your profile suspended."
 faqs:
