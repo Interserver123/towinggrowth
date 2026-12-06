@@ -33,6 +33,13 @@ Google's help pages on local ranking list reviews as part of prominence. More go
 
 But the bigger effect is on the driver. When three towing companies show in the map pack, the rating and review count are what they compare in the few seconds before they call. A 4.8 with recent reviews beats a 4.1 with nothing new since last year.
 
+<figure class="shot">
+
+![Google search listing for Hawk Towing and Auto showing 4.9 stars from 130 reviews and a quoted review](../../assets/img/blog/shots/reviews-snippet.png)
+
+<figcaption>Hawk Towing & Auto in Google Search. <b>1</b> 4.9 stars from 130 reviews. <b>2</b> Google quotes a review that names the job (“tow”) right in the listing. Reviews that describe the job sell the next call.</figcaption>
+</figure>
+
 ## How to get more Google reviews: the 4-step system
 
 ### 1. Ask every customer, by text, right after the job

@@ -31,6 +31,13 @@ That block is the Google Maps pack, and for towing companies it decides more cal
 
 The Google Maps pack (also called the map pack or local pack) is the block of three business listings with a map that Google shows near the top of local searches. For towing, it appears on almost every "towing near me" or "tow truck [city]" search. Each listing shows your name, rating, hours and a Call button, all pulled from your Google Business Profile.
 
+<figure class="shot">
+
+![Google search results for tow truck beaumont tx showing the three-business map pack beside the map, annotated](../../assets/img/blog/shots/maps-pack-serp.png)
+
+<figcaption>I searched “tow truck beaumont tx” in December 2026. <b>1</b> Only three tow companies make the pack. <b>2</b> The map decides who gets those spots. Competitor names and phone numbers blurred.</figcaption>
+</figure>
+
 ## How Google ranks towing companies in the map pack
 
 Google's own help pages on local ranking name three factors: relevance, distance and prominence. Here's what each one means for a towing company.

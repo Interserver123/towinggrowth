@@ -45,6 +45,13 @@ They're short, local and urgent. Your Google Business Profile, home page and ser
 
 **Map pack tip:** for "near me" searches, Google leans on your profile first. Your categories, service area and hours do more here than any word on your website.
 
+<figure class="shot">
+
+![Google autocomplete suggestions for tow truck, marked as calling or non-calling searches](../../assets/img/blog/shots/keywords-autocomplete.png)
+
+<figcaption>Google autocomplete for “tow truck”. Green: people who need a tow now. Red: gamers, toy shoppers and students who will never call you. My own search history blurred.</figcaption>
+</figure>
+
 ## Researching keywords: blog posts, not money pages
 
 These come from someone who isn't stranded, or isn't stranded yet:

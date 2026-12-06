@@ -39,6 +39,13 @@ This is the most common issue we find, and usually the fastest to fix.
 
 **Owner check:** open your listing on your phone right now. Does it show you as open?
 
+<figure class="shot">
+
+![Hawk Towing and Auto Google Maps profile with rating, 24 hour hours and phone number highlighted](../../assets/img/blog/shots/profile-call-checks.png)
+
+<figcaption>Hawk Towing & Auto on Google Maps. <b>1</b> Rating and category. <b>2</b> Hours that match a 24/7 operation. <b>3</b> A phone number one tap away. If any of these is wrong on your profile, the driver calls the next listing.</figcaption>
+</figure>
+
 ## 2. Your website has no page built for the search
 
 A home page that mentions every service in passing rarely ranks for any single one.

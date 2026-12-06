@@ -61,6 +61,13 @@ A good towing profile photo is real, recent and clear. It shows your marked truc
 <figcaption>Six shots that prove you're real. Have drivers take them on safe, suitable jobs.</figcaption>
 </figure>
 
+<figure class="shot">
+
+![Google Maps profile showing an owner post with a Call now button, owner photos and the Add photos button](../../assets/img/blog/shots/gbp-photos.png)
+
+<figcaption>Hawk Towing & Auto on Google Maps. <b>1</b> An owner post with a “Call now” button. <b>2</b> Photos the owner uploaded: real trucks, real jobs. <b>3</b> Where new photos go.</figcaption>
+</figure>
+
 ## The photos to post first
 
 ### 1. Your trucks, marked

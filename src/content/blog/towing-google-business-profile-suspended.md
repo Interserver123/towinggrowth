@@ -81,6 +81,13 @@ Check these first. Most towing suspensions we see trace back to one of them:
 
 **Watch out:** a suspension can also follow a burst of suspicious reviews, even ones you didn't ask for. Never buy reviews or swap them.
 
+<figure class="shot">
+
+![Google Business Profile Help page titled Fix suspended or disabled profiles, annotated](../../assets/img/blog/shots/suspended-help.png)
+
+<figcaption>Google’s help page for suspended profiles. <b>1</b> Google suspends profiles that break its guidelines, and you can appeal. Fix the cause before you submit the appeal.</figcaption>
+</figure>
+
 ## How to fix and appeal, step by step
 
 ### 1. Don't panic-edit

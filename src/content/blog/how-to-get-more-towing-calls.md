@@ -71,6 +71,13 @@ Your Google Business Profile decides whether you're in it. The fixes that usuall
 
 **Owner check:** search "towing near me" from your yard right now. If you're not in the top three, this is your first job.
 
+<figure class="shot">
+
+![Google Maps towing profile with rating, hours and phone number highlighted](../../assets/img/blog/shots/profile-call-checks.png)
+
+<figcaption>What a call-ready listing looks like (Hawk Towing & Auto, Beaumont, TX). <b>1</b> Rating and category. <b>2</b> Open 24 hours. <b>3</b> One tap to call.</figcaption>
+</figure>
+
 ## 2. Get a steady flow of reviews
 
 Reviews help map pack position and decide which of the three listings a driver calls. Text a review link after every job, and reply to every review. Our guide to [getting more Google reviews](/blog/more-google-reviews-towing/) has the full system.

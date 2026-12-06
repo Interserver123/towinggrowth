@@ -89,6 +89,13 @@ Don't use a fake or virtual address to look closer to a city. It's against Googl
 
 Your website should name the same towns. If your profile lists a town, there should be a reason on your site to believe you serve it: a city page, a mention on the service area page, or both.
 
+<figure class="shot">
+
+![Google Business Profile Help page about managing service areas, annotated](../../assets/img/blog/shots/service-area-help.png)
+
+<figcaption>Google’s own help page on service areas. <b>1</b> Google’s explanation of what the setting does. <b>2</b> “Manage your business” opens your profile, where you edit the areas.</figcaption>
+</figure>
+
 ## How to win towns farther from your yard
 
 Distance is the one factor you can't change. For towns at the edge:

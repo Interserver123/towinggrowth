@@ -62,6 +62,13 @@ Set it to a near-miss, like an auto repair category when you mostly tow, and Goo
 
 **Map pack tip:** pick the primary that matches where most of your revenue comes from, not the one you think gets more searches.
 
+<figure class="shot">
+
+![Hawk Towing and Auto Google Maps listing with the Towing service primary category highlighted](../../assets/img/blog/shots/gbp-category.png)
+
+<figcaption>Hawk Towing & Auto in Beaumont, TX, a TowingGrowth client. <b>1</b> The primary category, “Towing service”, sits right under the rating. It is the first thing Google and drivers read.</figcaption>
+</figure>
+
 ## How to choose your towing categories, step by step
 
 ### 1. Set "Towing service" as primary
