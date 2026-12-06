@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import { Image } from 'astro:assets';
+import ratulImg from '../../assets/img/ratul-roy.webp';
+import { CATEGORY, readMins, fmtDate } from '../../data/blog';
 
 const title = 'Towing SEO Blog | Tips for More Calls | TowingGrowth';
 const description = 'Towing SEO tips on the Google Maps pack, Google Business Profile, keywords and reviews. Written for towing company owners, not marketers.';
@@ -11,7 +13,8 @@ const SITE = 'https://towinggrowth.com/';
 const URL_ = `${SITE}blog/`;
 
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const [lead, ...rest] = posts;
+const cat = (p: (typeof posts)[number]) => CATEGORY[p.data.related] ?? 'Towing SEO';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -31,20 +34,48 @@ const schema = {
     <p class="body-l muted">Short, specific posts that back up our <a class="ulink" href="/">towing SEO</a> work: the Google Maps pack, Google Business Profile, keywords and reviews, written for towing owners, not marketers. Want it done for you? <a class="ulink" href="/free-audit/">Get a free map pack audit</a>.</p>
   </PageHero>
 
-  <section class="sec" data-theme="cream" aria-labelledby="h-posts">
+  <section class="sec bl" data-theme="cream" aria-labelledby="h-posts">
     <div class="wrap">
       <h2 id="h-posts" class="sr-only">All posts</h2>
+
+      {lead && (
+        <article class="bl-lead">
+          {lead.data.cover && (
+            <div class="bl-media">
+              <Image src={lead.data.cover} alt={lead.data.coverAlt ?? ''} widths={[640, 960, 1280]} sizes="(min-width:1024px) 58vw, 100vw" loading="eager" />
+            </div>
+          )}
+          <div class="bl-lead-body">
+            <span class="bl-new">Latest guide</span>
+            <p class="bl-meta"><span class="bl-cat">{cat(lead)}</span><span>{readMins(lead.body)} min read</span></p>
+            <h3 class="bl-lead-t"><a class="stretch" href={`/blog/${lead.id}/`}>{lead.data.title}</a></h3>
+            <p class="bl-ex">{lead.data.excerpt}</p>
+            <div class="bl-foot">
+              <span class="bl-by"><Image src={ratulImg} alt="" widths={[40, 80]} sizes="32px" loading="lazy" />Ratul Roy · {fmtDate(lead.data.pubDate)}</span>
+              <span class="bl-go" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+            </div>
+          </div>
+        </article>
+      )}
+
       <ol class="bl-grid">
-        {posts.map((post, i) => (
-          <li data-reveal style={`--i:${i % 3}`}>
-            <article class="card">
+        {rest.map((post, i) => (
+          <li data-reveal style={`--i:${i % 2}`}>
+            <article class="bl-card">
               {post.data.cover && (
-                <Image class="bl-cover" src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[400, 640, 800]} sizes="(min-width:1100px) 380px, (min-width:768px) 50vw, 100vw" loading={i < 3 ? 'eager' : 'lazy'} />
+                <div class="bl-media">
+                  <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[480, 720, 960]} sizes="(min-width:1024px) 600px, (min-width:768px) 50vw, 100vw" loading={i < 2 ? 'eager' : 'lazy'} />
+                </div>
               )}
-              <span class="tag">{fmt(post.data.pubDate)}</span>
-              <h3 class="h3"><a class="stretch" href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
-              <p>{post.data.excerpt}</p>
-              <span class="bl-read">Read the post <Icon name="arrow-up-right" /></span>
+              <div class="bl-body">
+                <p class="bl-meta"><span class="bl-cat">{cat(post)}</span><span>{readMins(post.body)} min read</span></p>
+                <h3 class="bl-t"><a class="stretch" href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+                <p class="bl-ex">{post.data.excerpt}</p>
+                <div class="bl-foot">
+                  <span class="bl-date">{fmtDate(post.data.pubDate)}</span>
+                  <span class="bl-go" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+                </div>
+              </div>
             </article>
           </li>
         ))}
@@ -54,13 +85,50 @@ const schema = {
 </Base>
 
 <style>
-.bl-grid{display:grid;gap:var(--space-5)}
+.bl{--card:#FFFDF3}
+.bl-media{position:relative;overflow:hidden;border-radius:var(--radius-md);background:var(--forest-900);aspect-ratio:1600/840}
+.bl-media :global(img){display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out-quart,ease)}
+article:hover .bl-media :global(img){transform:scale(1.03)}
+
+.bl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;font-size:13px;color:var(--text-muted)}
+.bl-cat{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-800)}
+.bl-cat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-500)}
+.bl-meta span+span::before{content:"·";margin-right:10px;color:var(--border-strong)}
+.bl-ex{margin:0;font-size:15px;line-height:1.6;color:var(--text-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bl-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-top:auto;padding-top:var(--space-4);border-top:1px solid var(--border)}
+.bl-date{font-size:13px;color:var(--text-muted)}
+.bl-go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--border-strong);color:var(--forest-900);transition:background .25s,color .25s,transform .25s}
+.bl-go :global(svg){width:16px;height:16px}
+article:hover .bl-go{background:var(--forest-900);color:var(--gold-400);transform:rotate(45deg)}
+.stretch::after{content:"";position:absolute;inset:0;z-index:1}
+
+/* lead */
+.bl-lead{position:relative;display:grid;gap:var(--space-6);padding:var(--space-4);border-radius:var(--radius-xl);background:var(--forest-900);color:var(--cream-50);box-shadow:0 30px 60px -36px rgba(14,38,9,.6);margin-bottom:var(--space-8)}
+.bl-lead .bl-media{border-radius:var(--radius-lg)}
+.bl-lead-body{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-4) var(--space-4) var(--space-3)}
+.bl-new{align-self:flex-start;padding:6px 12px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.bl-lead .bl-meta,.bl-lead .bl-ex{color:var(--sage-300)}
+.bl-lead .bl-cat{color:var(--gold-400)}
+.bl-lead .bl-cat::before{background:var(--gold-400)}
+.bl-lead-t{font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:0;text-wrap:balance}
+.bl-lead-t a{color:inherit;text-decoration:none}
+.bl-lead .bl-ex{-webkit-line-clamp:3;font-size:16px}
+.bl-lead .bl-foot{border-color:rgba(255,251,234,.14)}
+.bl-by{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--sage-300)}
+.bl-by :global(img){width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold-400)}
+.bl-lead .bl-go{border-color:rgba(229,205,130,.5);color:var(--gold-400)}
+.bl-lead:hover .bl-go{background:var(--gold-400);color:var(--forest-950)}
+@media(min-width:1024px){.bl-lead{grid-template-columns:7fr 5fr;align-items:stretch;padding:var(--space-5)}.bl-lead-body{padding:var(--space-5) var(--space-5) var(--space-3) var(--space-3)}}
+
+/* grid */
+.bl-grid{display:grid;gap:var(--space-7) var(--space-6);padding:0;margin:0;list-style:none}
 @media(min-width:768px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1100px){.bl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.bl-grid .card{height:100%}
-.bl-grid :global(.bl-cover){display:block;width:100%;height:auto;border-radius:var(--radius-md,12px);margin-bottom:var(--space-3,12px);transition:transform .4s ease}
-.bl-grid .card:hover :global(.bl-cover){transform:scale(1.015)}
-@media (prefers-reduced-motion:reduce){.bl-grid .card:hover :global(.bl-cover){transform:none}}
-.bl-read{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--accent-text)}
-.bl-read :global(svg){width:16px;height:16px}
+.bl-grid li{display:flex}
+.bl-card{position:relative;display:flex;flex-direction:column;gap:var(--space-4);width:100%;padding:12px 12px var(--space-5);border-radius:var(--radius-lg);background:var(--card);border:1px solid var(--border);transition:transform .35s var(--ease-out-quart,ease),box-shadow .35s,border-color .35s}
+.bl-card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 24px 48px -30px rgba(14,38,9,.45)}
+.bl-body{display:flex;flex-direction:column;gap:var(--space-3);flex:1;padding:0 var(--space-3)}
+.bl-t{font-size:21px;line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:0;text-wrap:balance}
+.bl-t a{color:var(--text);text-decoration:none}
+.bl-card:hover .bl-t a{color:var(--forest-800)}
+@media(prefers-reduced-motion:reduce){.bl-card,.bl-card:hover,article:hover .bl-media :global(img),article:hover .bl-go{transform:none}}
 </style>

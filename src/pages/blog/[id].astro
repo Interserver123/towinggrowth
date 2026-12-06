@@ -6,6 +6,10 @@ import Button from '../../components/Button.astro';
 import Icon from '../../components/Icon.astro';
 import FAQ from '../../components/FAQ.astro';
 import { Image, getImage } from 'astro:assets';
+import AuthorBox from '../../components/AuthorBox.astro';
+import { AUTHOR } from '../../data/author';
+import ratulImg from '../../assets/img/ratul-roy.webp';
+import { CATEGORY, readMins } from '../../data/blog';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -35,6 +39,9 @@ const updated = post.data.updatedDate;
 const cover = post.data.cover;
 const ogImage = cover ? (await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : undefined;
 
+const cat = CATEGORY[post.data.related] ?? 'Towing SEO';
+const mins = readMins(post.body);
+
 const posts = await getCollection('blog');
 const more = posts.filter((p) => p.id !== post.id).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 2);
 
@@ -47,16 +54,42 @@ const schema = {
       author: { '@id': `${SITE}about/#ratul-roy` }, publisher: { '@id': `${SITE}#org` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': URL_ }, isPartOf: { '@id': `${SITE}blog/#blog` },
     },
-    { '@type': 'Person', '@id': `${SITE}about/#ratul-roy`, name: 'Ratul Roy', jobTitle: 'Founder, Local SEO Specialist', url: `${SITE}about/`, worksFor: { '@id': `${SITE}#org` } },
+    {
+      '@type': 'Person', '@id': `${SITE}about/#ratul-roy`, name: AUTHOR.name, jobTitle: 'Founder, Local SEO Specialist', url: `${SITE}about/`,
+      description: AUTHOR.bio[0], image: new URL(ratulImg.src, SITE).href, worksFor: { '@id': `${SITE}#org` },
+      knowsAbout: AUTHOR.knowsAbout, sameAs: [AUTHOR.website, AUTHOR.story, AUTHOR.linkedin],
+    },
     ...(faqs.length ? [{ '@type': 'FAQPage', '@id': `${URL_}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : []),
   ],
 };
 ---
 <Base {title} {description} canonical={URL_} {schema} {ogImage} ogType="article">
-  <PageHero crumb={post.data.title} trail={[['Blog', '/blog/']]} labelledby="h-hero">
-    <span class="eyebrow">{updated ? `Updated ${fmt(updated)}` : fmt(post.data.pubDate)} · Towing SEO</span>
-    <h1 id="h-hero" class="display-l">{post.data.title}</h1>
-    <p class="body-l muted">By <strong>Ratul Roy</strong>, Founder · <a class="tlink" href="/about/">About Ratul</a></p>
+  <PageHero crumb={post.data.title} trail={[['Blog', '/blog/']]} labelledby="h-hero" media={!!cover}>
+    <span class="ph-cat">{cat}</span>
+    <h1 id="h-hero" class="ph-title">{post.data.title}</h1>
+    <p class="ph-lede">{post.data.excerpt}</p>
+    <div class="ph-meta">
+      <a class="ph-by" href="#author">
+        <Image src={ratulImg} alt="" widths={[48, 96]} sizes="48px" loading="eager" />
+        <span><strong>Ratul Roy</strong><small>Founder · Local SEO specialist</small></span>
+      </a>
+      <span class="ph-sep" aria-hidden="true"></span>
+      <span class="ph-facts">
+        <span>{updated ? `Updated ${fmt(updated)}` : fmt(post.data.pubDate)}</span>
+        <span>{mins} min read</span>
+      </span>
+    </div>
+    {cover && (
+      <figure class="ph-cover" slot="aside">
+        <span class="ph-back" aria-hidden="true"></span>
+        <span class="ph-ring" aria-hidden="true"></span>
+        <div class="ph-frame">
+          <Image src={cover} alt={post.data.coverAlt ?? ''} widths={[480, 720, 960, 1200]} sizes="(min-width:1024px) 46vw, 100vw" loading="eager" fetchpriority="high" />
+        </div>
+        <span class="ph-badge"><Icon name="clock" /> {mins} min guide</span>
+        {post.data.coverCredit && <figcaption>{post.data.coverCredit}</figcaption>}
+      </figure>
+    )}
   </PageHero>
 
   <section class="sec post" data-theme="cream" aria-labelledby="h-hero">
@@ -66,12 +99,6 @@ const schema = {
           <span class="ab-q">A</span>
           <p>{post.data.answer}</p>
         </div>
-        {cover && (
-          <figure class="post-cover">
-            <Image src={cover} alt={post.data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(min-width:1024px) 720px, 100vw" loading="eager" fetchpriority="high" />
-            {post.data.coverCredit && <figcaption>{post.data.coverCredit}</figcaption>}
-          </figure>
-        )}
         <div class="prose"><Content /></div>
         {faqs.length > 0 && (
           <section class="post-faq" aria-labelledby="h-post-faq">
@@ -79,6 +106,8 @@ const schema = {
             <FAQ items={faqs} />
           </section>
         )}
+
+        <AuthorBox />
 
         <div class="post-cta">
           <div><p class="h4">Want this done for your towing company?</p><p class="muted">{rel.detail}</p></div>
@@ -108,9 +137,34 @@ const schema = {
 <style>
 .post-grid{display:grid;gap:var(--space-8)}
 .post-faq{margin-top:var(--space-8)}
-.post-cover{margin:0 0 var(--space-7)}
-.post-cover :global(img){display:block;width:100%;height:auto;border-radius:var(--radius-lg);box-shadow:0 18px 40px -24px rgba(14,38,9,.55)}
-.post-cover figcaption{margin-top:8px;font-size:13px;color:var(--text-muted,inherit);opacity:.75}
+/* hero */
+.ph-cat{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 12px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-400)}
+.ph-cat::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-400);box-shadow:0 0 0 4px rgba(229,205,130,.18)}
+.ph-title{font-size:clamp(34px,4.6vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:600;margin:0;text-wrap:balance}
+.ph-lede{margin:0;font-size:19px;line-height:1.55;color:var(--text-muted);max-width:48ch}
+.ph-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-5);margin-top:var(--space-2)}
+.ph-by{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.ph-by :global(img){width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-400)}
+.ph-by strong{display:block;font-size:16px;font-weight:600}
+.ph-by small{display:block;font-size:13px;color:var(--text-muted)}
+.ph-by:hover strong{color:var(--gold-400)}
+.ph-sep{width:1px;height:32px;background:var(--border)}
+.ph-facts{display:flex;gap:var(--space-4);font-size:14px;color:var(--text-muted)}
+.ph-facts span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--gold-400);margin-right:var(--space-4);vertical-align:middle}
+
+.ph-cover{position:relative;margin:0;padding:18px 18px 0 0}
+.ph-back{position:absolute;inset:0 0 34px 18px;border-radius:var(--radius-xl);border:1px solid var(--border-strong);background:linear-gradient(135deg,rgba(229,205,130,.10),rgba(229,205,130,0) 60%)}
+.ph-ring{position:absolute;right:-40px;bottom:-30px;width:180px;height:180px;border-radius:50%;border:18px solid var(--gold-400);opacity:.08}
+.ph-frame{position:relative;border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.65),0 0 0 1px rgba(229,205,130,.35);transform:rotate(-1.2deg);transition:transform .6s var(--ease-out-quart,ease)}
+.ph-cover:hover .ph-frame{transform:rotate(0)}
+.ph-frame :global(img){display:block;width:100%;height:auto}
+.ph-badge{position:absolute;right:-8px;top:0;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--radius-pill);background:var(--gold-400);color:var(--forest-950);font-size:14px;font-weight:700;box-shadow:0 14px 30px -12px rgba(0,0,0,.55)}
+.ph-badge :global(svg){width:16px;height:16px}
+.ph-cover figcaption{margin-top:14px;font-size:12px;color:var(--text-muted);text-align:right}
+@media(prefers-reduced-motion:reduce){.ph-frame,.ph-cover:hover .ph-frame{transform:none}}
+@media(max-width:1023px){.ph-cover{max-width:640px}.ph-badge{right:0}}
+@media(max-width:639px){.ph-sep{display:none}.ph-lede{font-size:17px}}
+@media(min-width:1024px){.ph-title{font-size:clamp(34px,3.6vw,52px)}}
 .prose :global(figure.ig){margin:var(--space-5) 0;max-width:100%}
 .prose :global(figure.ig svg){display:block;width:100%;height:auto;border-radius:var(--radius-lg)}
 .prose :global(figure.ig figcaption){margin-top:8px;font-size:14px;opacity:.8;max-width:68ch}
