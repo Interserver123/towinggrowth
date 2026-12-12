@@ -4,8 +4,8 @@ import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import AdsProof from '../components/service/AdsProof.astro';
 
-const title = 'Google Ads for Towing Companies | Towing PPC | TowingGrowth';
-const description = 'Google Ads for towing companies, built for calls, not clicks. Tight service-area targeting and no wasted spend on job seekers. A fast win while SEO builds.';
+const title = 'Google Ads for Towing: PPC Built for Calls | TowingGrowth';
+const description = 'Google Ads for towing, managed for calls, not clicks. Towing PPC with service-radius targeting, call ads and negative keywords. Get a free audit.';
 const SITE = 'https://towinggrowth.com/';
 const URL_ = `${SITE}towing-google-ads/`;
 
@@ -82,7 +82,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'WebPage', '@id': `${URL_}#webpage`, url: URL_, name: title, description, isPartOf: { '@id': `${SITE}#website` }, about: { '@id': `${URL_}#service` } },
-    { '@type': 'Service', '@id': `${URL_}#service`, name: 'Google Ads Management for Towing Companies', serviceType: 'Google Ads management', url: URL_, areaServed: 'US', provider: { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE } },
+    { '@type': 'Service', '@id': `${URL_}#service`, name: 'Google Ads Management for Towing Companies', alternateName: ['Google Ads for towing', 'Towing PPC', 'Tow truck ads'], serviceType: 'Google Ads management', description, url: URL_, areaServed: 'US', provider: { '@type': 'Organization', '@id': `${SITE}#org`, name: 'TowingGrowth', url: SITE } },
     { '@type': 'FAQPage', '@id': `${URL_}#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ],
 };
@@ -91,9 +91,9 @@ const schema = {
   {title} {description} canonical={URL_} {schema}
   breadcrumb="Google Ads"
   eyebrow="Towing PPC · Add-on"
-  h1="Google Ads for towing companies that bring"
+  h1="Google Ads for towing, built for"
   h1Accent="calls, not clicks"
-  promise={'Calls from day one while your <a href="/">towing SEO</a> builds. We run towing PPC with tight service-area targeting and no budget wasted on job seekers, buyers or drivers you can\'t reach.'}
+  promise={'Google Ads for towing pays off when it rings your dispatch phone. We manage towing PPC for tow truck companies: call ads by job type, geo targeting set to your real service radius, and negative keywords that block job seekers and equipment buyers. You get calls now, measured in cost per call, while your <a href="/">towing SEO</a> builds.'}
   heroVisual="ads"
   proof={[
     { v: 'Towing only', t: 'No other trades, no generic agency work', icon: 'truck' },
@@ -101,10 +101,10 @@ const schema = {
     { v: '50+', t: 'local business projects', icon: 'chart-up' },
     { v: 'Founder-led', t: 'Ratul Roy runs your account', icon: 'shield' },
   ]}
-  problemsTitle="Why most towing ads waste spend"
+  problemsTitle="Why most tow truck ads waste ad spend"
   problemsLead="Where the money leaks, and what we do about each leak."
   {problems}
-  answer={{ q: 'When do Google Ads make sense for a towing company?', a: 'Google Ads make sense for a towing company when you need calls before rankings exist: a new business, a new city, a slow season, or the months while your map pack position builds. Ads buy calls today and stop when the budget stops, so we treat them as a short-term add-on to towing SEO, not a replacement.' }}
+  answer={{ q: 'When does Google Ads for towing make sense?', a: 'Google Ads makes sense for a towing company when you need calls before rankings exist: a new business, a new city, a slow season, or the months while your map pack position builds. Ads buy calls today and stop when the budget stops, so we treat them as a short-term add-on to towing SEO, not a replacement.' }}
   {answerPoints}
   includedTitle="Everything we run inside your ad account"
   {included}
@@ -127,7 +127,7 @@ const schema = {
     { title: 'Local Services Ads', href: '/local-services-ads-for-towing/', tag: 'Add-on', icon: 'phone', detail: "Pay per lead, at the top of the page, once you pass Google's screening." },
   ]}
   {faqs}
-  faqTitle="Google Ads questions towing owners ask"
+  faqTitle="Google Ads for towing: questions owners ask"
   ctaTitle="Get calls now. Build"
   ctaAccent="rankings for later."
 >
