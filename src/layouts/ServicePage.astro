@@ -25,6 +25,8 @@ interface Props {
   breadcrumb: string; eyebrow: string; h1: string; h1Accent?: string; promise: string;
   heroVisual: 'gbp' | 'ads' | 'lsa' | 'web' | 'reviews';
   proof: { v?: string; t: string; icon: string }[];
+  heroCta?: { label: string; href: string };
+  heroAlt?: { label: string; href: string };
   problems: Problem[]; problemsTitle?: string; problemsLead?: string;
   answer: { q: string; a: string; more?: string }; answerPoints?: Item[];
   included: Item[]; includedTitle?: string;
@@ -37,8 +39,9 @@ interface Props {
 const p = Astro.props;
 ---
 <Base title={p.title} description={p.description} canonical={p.canonical} schema={p.schema}>
-  <SvHero crumb={p.breadcrumb} eyebrow={p.eyebrow} h1={p.h1} accent={p.h1Accent} promise={p.promise} visual={p.heroVisual} />
+  <SvHero crumb={p.breadcrumb} eyebrow={p.eyebrow} h1={p.h1} accent={p.h1Accent} promise={p.promise} visual={p.heroVisual} cta={p.heroCta} alt={p.heroAlt}><slot name="hero-trust" slot="trust" /></SvHero>
   <ProofStrip items={p.proof} />
+  <slot name="top" />
   <ProblemFix items={p.problems} title={p.problemsTitle} lead={p.problemsLead} />
   <AnswerBlock q={p.answer.q} a={p.answer.a} more={p.answer.more} points={p.answerPoints} />
   <Included items={p.included} title={p.includedTitle}><slot name="included-aside" /></Included>

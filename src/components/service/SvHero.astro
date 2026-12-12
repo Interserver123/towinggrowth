@@ -3,8 +3,9 @@
 import Breadcrumbs from '../Breadcrumbs.astro';
 import Button from '../Button.astro';
 import HeroVisual from './HeroVisual.astro';
-interface Props { crumb: string; eyebrow: string; h1: string; accent?: string; promise: string; visual: 'gbp' | 'ads' | 'lsa' | 'web' | 'reviews' }
-const { crumb, eyebrow, h1, accent, promise, visual } = Astro.props;
+type Link = { label: string; href: string };
+interface Props { crumb: string; eyebrow: string; h1: string; accent?: string; promise: string; visual: 'gbp' | 'ads' | 'lsa' | 'web' | 'reviews'; cta?: Link; alt?: Link }
+const { crumb, eyebrow, h1, accent, promise, visual, cta = { label: 'Get Your Free Map Pack Audit', href: '/free-audit/' }, alt = { label: 'See How Towing SEO Works', href: '/#how-it-works' } } = Astro.props;
 ---
 <div class="hero-wrap">
   <section class="panel grain guides svh" data-theme="forest" data-hero aria-labelledby="h-hero">
@@ -19,9 +20,10 @@ const { crumb, eyebrow, h1, accent, promise, visual } = Astro.props;
           <h1 id="h-hero" class="svh-h1">{h1}{accent && <> <span class="acc">{accent}</span></>}</h1>
           <p class="body-l svh-promise" set:html={promise} />
           <div class="hero-ctas">
-            <Button href="/free-audit/">Get Your Free Map Pack Audit</Button>
-            <a class="tlink" href="/#how-it-works">See How Towing SEO Works</a>
+            <Button href={cta.href}>{cta.label}</Button>
+            <a class="tlink" href={alt.href}>{alt.label}</a>
           </div>
+          <slot name="trust" />
         </div>
         <div class="svh-vis"><HeroVisual kind={visual} /></div>
       </div>

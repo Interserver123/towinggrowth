@@ -3,6 +3,8 @@ import ServicePage from '../layouts/ServicePage.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import AdsProof from '../components/service/AdsProof.astro';
+import { Image } from 'astro:assets';
+import ratulImg from '../assets/img/ratul-roy.webp';
 
 const title = 'Google Ads for Towing: PPC Built for Calls | TowingGrowth';
 const description = 'Google Ads for towing, managed for calls, not clicks. Towing PPC with service-radius targeting, call ads and negative keywords. Get a free audit.';
@@ -95,11 +97,13 @@ const schema = {
   h1Accent="calls, not clicks"
   promise={'Google Ads for towing pays off when it rings your dispatch phone. We manage towing PPC for tow truck companies: call ads by job type, geo targeting set to your real service radius, and negative keywords that block job seekers and equipment buyers. You get calls now, measured in cost per call, while your <a href="/">towing SEO</a> builds.'}
   heroVisual="ads"
+  heroCta={{ label: 'Get Your Free Ads + Map Pack Audit', href: '/free-audit/' }}
+  heroAlt={{ label: 'See real ad results', href: '#ads-results' }}
   proof={[
-    { v: 'Towing only', t: 'No other trades, no generic agency work', icon: 'truck' },
-    { v: '5+ years', t: 'in local SEO and paid search', icon: 'clock' },
-    { v: '50+', t: 'local business projects', icon: 'chart-up' },
-    { v: 'Founder-led', t: 'Ratul Roy runs your account', icon: 'shield' },
+    { v: '1,712% → 2,517%', t: 'ROAS on a client account we manage', icon: 'chart-up' },
+    { v: '+103%', t: 'conversion value in one month', icon: 'arrow-up-right' },
+    { v: '$6.59', t: 'cost per conversion on launch day', icon: 'tag' },
+    { v: 'You own it', t: 'your ad account, data and history', icon: 'shield' },
   ]}
   problemsTitle="Why most tow truck ads waste ad spend"
   problemsLead="Where the money leaks, and what we do about each leak."
@@ -136,8 +140,14 @@ const schema = {
     <ul>{never.map(([h, p]) => <li><Icon name="close" /><div><b>{h}</b><span>{p}</span></div></li>)}</ul>
   </div>
 
+  <div slot="hero-trust" class="htrust">
+    <Image src={ratulImg} alt="" widths={[48, 96]} sizes="44px" loading="eager" />
+    <p><b>Run by Ratul Roy, not a junior.</b> 5+ years in local SEO and paid search, 50+ local business projects. You own the ad account from day one.</p>
+  </div>
+
+  <AdsProof slot="top" />
+
   <Fragment slot="extra">
-    <AdsProof />
 
     <section id="ads-vs-lsa-vs-seo" class="sec" data-theme="forest" aria-labelledby="h-cmp">
       <div class="wrap">
@@ -201,6 +211,11 @@ const schema = {
 </ServicePage>
 
 <style>
+.htrust{display:flex;gap:var(--space-3);align-items:center;max-width:56ch;padding:12px 16px 12px 12px;border-radius:var(--radius-pill);background:rgba(255,251,234,.06);border:1px solid var(--border)}
+.htrust :global(img){width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--gold-400)}
+.htrust p{margin:0;font-size:14px;line-height:1.45;color:var(--sage-300)}
+.htrust b{color:var(--cream-50)}
+@media(max-width:639px){.htrust{border-radius:var(--radius-lg)}}
 /* never list (inside "What's included" head) */
 .never{margin-top:var(--space-5);display:grid;gap:var(--space-3);padding:var(--space-5);border-radius:var(--radius-lg);border:1px dashed var(--border-strong)}
 .nv-l{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
